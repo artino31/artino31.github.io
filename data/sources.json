@@ -764,7 +764,7 @@
    }
   },
   {
-   "name": "Narlıca / Antakya–Reyhanlı yolu çıkmacıları",
+   "name": "Narlıca · Antakya–Reyhanlı yolu çıkmacıları",
    "district": "Antakya (Narlıca Mah.)",
    "url": "https://www.google.com/maps/search/?api=1&query=oto+%C3%A7%C4%B1kma+Narl%C4%B1ca+Antakya+Hatay",
    "verified": true,
@@ -804,7 +804,7 @@
    }
   },
   {
-   "name": "Belen çıkmacı",
+   "name": "Belen çıkmacıları",
    "district": "Belen",
    "url": "https://www.google.com/maps/search/?api=1&query=Haber+Otomotiv+Belen+Hatay",
    "verified": true,
@@ -814,7 +814,7 @@
    }
   },
   {
-   "name": "Samandağ çıkmacı",
+   "name": "Samandağ çıkmacıları",
    "district": "Samandağ",
    "url": "https://www.google.com/maps/search/?api=1&query=Seyhan+Oto+%C3%87%C4%B1kma+Samanda%C4%9F",
    "verified": true,
@@ -824,7 +824,7 @@
    }
   },
   {
-   "name": "Dörtyol sanayi sitesi",
+   "name": "Dörtyol Sanayi Sitesi",
    "district": "Dörtyol",
    "url": "https://www.google.com/maps/search/?api=1&query=D%C3%B6rtyol+oto+sanayi+sitesi+Hatay",
    "verified": false,
@@ -834,7 +834,7 @@
    }
   },
   {
-   "name": "Defne oto sanayi",
+   "name": "Defne Oto Sanayi",
    "district": "Defne",
    "url": "https://www.google.com/maps/search/?api=1&query=Defne+oto+sanayi+Hatay",
    "verified": false,
@@ -844,7 +844,7 @@
    }
   },
   {
-   "name": "Reyhanlı sanayi sitesi",
+   "name": "Reyhanlı Sanayi Sitesi",
    "district": "Reyhanlı",
    "url": "https://www.google.com/maps/search/?api=1&query=Reyhanl%C4%B1+sanayi+sitesi+Hatay",
    "verified": false,
@@ -854,8 +854,11 @@
    }
   },
   {
-   "name": "Armut · kaporta boya Hatay",
-   "district": "Hatay (all)",
+   "name": "Armut · Hatay kaporta ve boya",
+   "district": {
+    "sv": "Hela Hatay",
+    "tr": "Tüm Hatay"
+   },
    "url": "https://armut.com/hatay-oto-kaporta-boya",
    "verified": true,
    "note": {
@@ -864,7 +867,7 @@
    }
   },
   {
-   "name": "Armut · kaporta İskenderun",
+   "name": "Armut · İskenderun kaporta",
    "district": "İskenderun",
    "url": "https://armut.com/iskenderun-kaporta-tamiri",
    "verified": true,
@@ -874,8 +877,11 @@
    }
   },
   {
-   "name": "otocikma.com · çıkmacılar i Hatay",
-   "district": "Hatay (all)",
+   "name": "otocikma.com · Hatay çıkmacıları",
+   "district": {
+    "sv": "Hela Hatay",
+    "tr": "Tüm Hatay"
+   },
    "url": "https://www.otocikma.com/oto-cikma/hatay",
    "verified": true,
    "note": {
@@ -884,7 +890,7 @@
    }
   },
   {
-   "name": "Motor rektifiye · Antakya och İskenderun",
+   "name": "Motor rektifiye · Antakya ve İskenderun",
    "district": "Antakya, İskenderun",
    "url": "https://www.google.com/maps/search/?api=1&query=motor+rektifiye+Antakya+Hatay",
    "verified": false,
