@@ -553,6 +553,7 @@
   }
   const evl = (a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
   const adLink = (url, label) => { const a = evl(Object.assign(el("a", "", label || t("topp.ev.ad")), { href: url })); if (DEAD[url]) { a.classList.add("ad-dead"); a.title = t("ad.gone"); } return a; };
+  const adThumb = (ad, alt) => { if (!ad || !ad.img) return null; const a = adLink(ad.url, ""); a.className = "pt-thumb"; const im = el("img"); im.src = ad.img; im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onerror = () => a.remove(); a.append(im); return a; };
   function dialog() {
     let dlg = $("#mDlg");
     if (!dlg) {
@@ -636,7 +637,7 @@
       const ul = el("ul", "m-ev-parts");
       for (const p of x.parts) {
         const li2 = el("li", p.ev ? "" : "m-ev-no"), nm2 = lang === "tr" ? p.tr : p.sv + " (" + p.tr + ")";
-        if (p.ev && p.ev.ad) li2.append(document.createTextNode(t(p.ev.n > 1 ? "topp.ev.needAd" : "topp.ev.needAd1", { part: nm2, v: tl(p.p), n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max), d: p.ev.ad.title, c: p.ev.ad.city || "–" }) + " "), adLink(p.ev.ad.url), ...(p.ev.ad.ok ? [el("small", "m-okat", " " + t("ad.okAt", { v: when(p.ev.ad.ok) }))] : []));
+        if (p.ev && p.ev.ad) li2.append(...[adThumb(p.ev.ad, nm2)].filter(Boolean), document.createTextNode(t(p.ev.n > 1 ? "topp.ev.needAd" : "topp.ev.needAd1", { part: nm2, v: tl(p.p), n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max), d: p.ev.ad.title, c: p.ev.ad.city || "–" }) + " "), adLink(p.ev.ad.url), ...(p.ev.ad.ok ? [el("small", "m-okat", " " + t("ad.okAt", { v: when(p.ev.ad.ok) }))] : []));
         else li2.textContent = t("topp.ev.needNo", { part: nm2, v: tl(p.p) });
         ul.append(li2);
       }
@@ -844,7 +845,7 @@
       plist = el("ul", "m-parts");
       for (const p of x.parts) {
         const li2 = el("li", p.ev ? "" : "m-est"), nm2 = (lang === "tr" ? p.tr : p.sv) + " " + tl(p.p);
-        if (p.ev && p.ev.ad) li2.append(adLink(p.ev.ad.url, nm2 + " ↗")); else li2.append(el("span", "", nm2 + " · " + t("topp.estShort")));
+        if (p.ev && p.ev.ad) li2.append(...[adThumb(p.ev.ad, nm2)].filter(Boolean), adLink(p.ev.ad.url, nm2 + " ↗")); else li2.append(el("span", "", nm2 + " · " + t("topp.estShort")));
         plist.append(li2);
       }
     }
