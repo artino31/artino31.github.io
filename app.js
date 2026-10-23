@@ -3,7 +3,7 @@
    (lägsta pris först där sajten tillåter det) för bilar, delar och marknadspris, verkstäder på kartan, en färdig delförfrågan och
    annonstext på turkiska, kalkylen med riskbuffert, känslighet och vinst per månad, och bilregistret med vad som lönar sig.
    Sidan söker inte själv på andra sajter: den bygger länkar som öppnas i webbläsaren. Källorna, avgifterna och reglerna läses ur
-   data/sources.json, de elva lönsammaste matchningarna ur data/matches.json, växelkursen ur data/kur.xml (TCMB, hämtas dagligen av Serenity). Bilarna sparas i webbläsarens lagring. */
+   data/sources.json, riktiga vrak ur data/wrecks.json och uppgraderingar ur data/upgrades.json (marknadspriserna ur data/matches.json), växelkursen ur data/kur.xml (TCMB, hämtas dagligen av Serenity). Bilarna sparas i webbläsarens lagring. */
 "use strict";
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -18,7 +18,7 @@
   const trTL = (v) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(v)) + " TL";
   const pct = (v) => (v == null || !isFinite(v) ? "–" : lang === "tr" ? "%" + nf(v, 1) : nf(v, 1) + " %");
   const n = (x) => { const v = Number(String(x == null ? "" : x).replace(/\s/g, "").replace(",", ".")); return isFinite(v) ? v : 0; };
-  let SRC = null, FX = null, SEED = null, MATCH = null, PARTS = null;
+  let SRC = null, FX = null, SEED = null, MATCH = null, PARTS = null, WRECKS = null, UPG = null, COMPS = null;
 
   const VIEWS = ["kopa", "delar", "verkstad", "salja", "kalkyl", "bilar", "regler"];
   const BUILD = { kopa: vKopa, delar: vDelar, verkstad: vVerkstad, salja: vSalja, kalkyl: vKalkyl, bilar: vBilar, regler: vRegler };
@@ -26,8 +26,11 @@
   /* ---------- Data ---------- */
   async function getText(f) { try { const r = await fetch("data/" + f, { cache: "no-store" }); return r.ok ? await r.text() : null; } catch (_) { return null; } }
   async function load() {
-    const [s, x, seed, mt, pj] = await Promise.all([getText("sources.json"), getText("kur.xml"), getText("cars-seed.json"), getText("matches.json"), getText("parts.json")]);
+    const [s, x, seed, mt, pj, wj, uj, cj] = await Promise.all([getText("sources.json"), getText("kur.xml"), getText("cars-seed.json"), getText("matches.json"), getText("parts.json"), getText("wrecks.json"), getText("upgrades.json"), getText("comps.json")]);
     try { PARTS = pj ? JSON.parse(pj) : null; } catch (_) { PARTS = null; }
+    try { COMPS = cj ? JSON.parse(cj) : null; } catch (_) { COMPS = null; }
+    try { WRECKS = wj ? JSON.parse(wj) : null; } catch (_) { WRECKS = null; }
+    try { UPG = uj ? JSON.parse(uj) : null; } catch (_) { UPG = null; }
     try { SRC = s ? JSON.parse(s) : null; } catch (_) { SRC = null; }
     try { MATCH = mt ? JSON.parse(mt) : null; } catch (_) { MATCH = null; }
     try { SEED = seed ? JSON.parse(seed) : null; } catch (_) { SEED = null; }
@@ -245,11 +248,56 @@
     return { sale, repair, fees, hammer: lo, allIn: r.buy - n(c.tow) - n(c.ekspertizBuy), dealer: r.dealer, worst: at(lo, sale * 0.95, repair * 1.2).left, ok: lo > 0 };
   }
 
-  /* ---------- De 11 lönsammaste matchningarna ----------
-     Varje bil i data/matches.json mot varje skada: vrakpriset (en typisk andel av marknadspriset), delarna (çıkma, efter bilens
-     klass), arbetet och lacken med bufferten för dolda skador, och avgifterna, räknat med samma kalkyl som Kalkyl. Ordnade efter
-     vinsten per bil, högst två per modell i varje omgång. Ladda nya läser databasen igen och tar
-     nästa elva som inte visats än (runt till början när alla visats); Ångra går tillbaka till förra omgången. */
+  /* ---------- Finns annonsen kvar? ----------
+     Ett klick på en annons (otocikma, Pert Dünyası, otosor) frågar först länkkontrollen på servern (netlify/functions/check.mjs)
+     om annonsen finns kvar. Är den borta öppnas ingenting: sidan säger det, länken stryks och annonsen göms i fortsättningen.
+     Svarar kontrollen inte inom tre sekunder (eller sidan körs utan den, här på datorn) öppnas annonsen som förut; alla länkar
+     är dessutom kontrollerade när datan byggdes (tiden står i belägget). */
+  const AD_HOST = /^https:\/\/www\.(otocikma\.com|pertdunyasi\.com|otosor\.com\.tr)\//;
+  const DEAD = (() => { try { return JSON.parse(localStorage.getItem("hb-dead") || "{}"); } catch (_) { return {}; } })();
+  function notice(msg) {
+    let n = $("#hbNotice");
+    if (!n) { n = el("div", "hb-notice"); n.id = "hbNotice"; n.setAttribute("role", "status"); document.body.append(n); }
+    n.textContent = msg;
+    n.dataset.on = "true";
+    clearTimeout(notice.t);
+    notice.t = setTimeout(() => { n.dataset.on = "false"; }, 4200);
+  }
+  async function openAd(url, from) {
+    if (DEAD[url]) { notice(t("ad.gone")); return; }
+    if (from) from.classList.add("ad-checking");
+    let ok = null;
+    try {
+      const r = await fetch("/.netlify/functions/check?u=" + encodeURIComponent(url), { signal: AbortSignal.timeout(3000) });
+      if (r.ok) ok = (await r.json()).ok;
+    } catch (_) {}
+    if (from) from.classList.remove("ad-checking");
+    if (ok === false) {
+      DEAD[url] = Date.now();
+      try { localStorage.setItem("hb-dead", JSON.stringify(DEAD)); } catch (_) {}
+      if (from) from.classList.add("ad-dead");
+      notice(t("ad.gone"));
+      return;
+    }
+    window.open(url, "_blank", "noopener");
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !AD_HOST.test(a.href) || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openAd(a.href, a);
+  }, true);
+
+  /* ---------- Riktiga vrak, sida för sida ----------
+     Bara riktiga bilar ur data/wrecks.json: vrak med pris i annonsen (otocikma, Pert Dünyasıs Hemen Al) räknas med just det priset,
+     Pert Dünyasıs auktioner (budet syns bara för medlemmar) med budtaket: det högsta bud som ändå lämnar målvinsten från Kalkyl.
+     Marknadspriset är medianen av riktiga annonser för modellen och årsmodellen, huvuddelen i skadan riktiga çıkma-annonser;
+     arbete, lack, buffert, transport och avgifter är uppskattningar. En tung skada (çekme belgeli, ağır hasar) räknas till minst
+     hälften av försäkringens skadebelopp, eller utan belopp till minst 30 % av marknadspriset. Elva per sida, högst två av samma
+     modell på en sida. ‹ › eller ett svep i sidled (två fingrar på pekplattan, fingret på en pekskärm, piltangenterna) bläddrar;
+     Ladda nya läser datan igen och går vidare en sida; Ångra tar tillbaka det senaste steget. Uppgraderingar, till höger om Ångra,
+     visar riktiga bilar där ett utseendepaket höjer priset, med delarna och prisskillnaden ur riktiga annonser (data/upgrades.json). */
   const TOPN = 11;
   const TP = (() => { try { return JSON.parse(localStorage.getItem("hb-topp") || "{}"); } catch (_) { return {}; } })();
   function saveTopp() { try { localStorage.setItem("hb-topp", JSON.stringify(TP)); } catch (_) {} }
@@ -266,88 +314,177 @@
     const a = (PARTS.ads || {})[r[2]];
     return { med: r[0], n: r[1], min: r[3], max: r[4], yr: !!r[5], src: PARTS.src || "otocikma", date: PARTS.date, ad: a ? { title: a[0], url: a[1], img: a[2], price: a[3], date: a[4], city: a[5] } : null };
   }
-  function deal(m, d) {
+  /* En bil med en skada, räknad som i Kalkyl. o: bid (vrakpriset), year, vat / vatIncl, fees (Pert Dünyasıs avgifter vid fast pris),
+     storage (deras avgifter vid auktion), tow (transport hit), floor (lägsta reparation vid tung skada), buffer */
+  function deal(m, d, o) {
+    o = o || {};
     const cls = (MATCH.classes || {})[m.class] || { parts: 1, labor: 1 }, f = MATCH.fees || {};
-    const pe = partEv(m, d);
-    const parts = d.parts.map(([tr, sv, p]) => {
-      const lead = pe && (p === "motor" ? d.id === "engine" : tr === LEAD_PART[d.id]);
-      return { tr: p === "motor" ? "çıkma " + m.engine + " komple motor" : tr, sv, p: lead ? pe.med : p === "motor" ? m.motor : Math.round((p * cls.parts) / 100) * 100, ev: lead ? pe : null };
-    });
-    const partsSum = parts.reduce((a, p) => a + p.p, 0), labor = Math.round((d.labor * cls.labor) / 100) * 100, paint = Math.round((d.paint * cls.labor) / 100) * 100;
-    const buffer = Math.round(((partsSum + labor + paint) * d.buffer) / 10000) * 100;
+    const r100 = (v) => Math.round(v / 100) * 100;
+    let pe = partEv(m, d), parts, labor, paint;
+    if (Array.isArray(o.need) && o.need.length) {
+      // Vrakets egna delar (ur skadebeskrivningen): var och en med sitt pris ur riktiga annonser som passar bilen exakt, annars
+      // uppskattad efter bilens klass; arbete och lack per del
+      parts = o.need.map((q) => {
+        const ev = q.price != null && q.ad ? { med: q.price, n: q.n, min: q.min, max: q.max, yr: true, src: "otocikma", date: q.date, ad: q.ad } : null;
+        return { tr: q.tr, sv: q.sv, k: q.k, p: q.price != null ? q.price : q.k === "motor" ? m.motor : r100(q.est * cls.parts), ev, est: q.price == null };
+      });
+      labor = r100(o.need.reduce((a, q) => a + (q.lab || 0), 0) * cls.labor);
+      paint = r100(o.need.reduce((a, q) => a + (q.paint || 0), 0) * cls.labor);
+      const withAd = parts.filter((p) => p.ev).sort((a, b) => b.p - a.p);
+      pe = withAd.length ? withAd[0].ev : null;
+    } else {
+      parts = d.parts.map(([tr, sv, p]) => {
+        const lead = pe && (p === "motor" ? d.id === "engine" : tr === LEAD_PART[d.id]);
+        return { tr: p === "motor" ? "çıkma " + m.engine + " komple motor" : tr, sv, p: lead ? pe.med : p === "motor" ? m.motor : r100(p * cls.parts), ev: lead ? pe : null };
+      });
+      labor = r100(d.labor * cls.labor);
+      paint = r100(d.paint * cls.labor);
+    }
+    const partsSum = parts.reduce((a, p) => a + p.p, 0);
+    // (en tung skada: minst golvet, hälften av försäkringens skadebelopp eller 30 % av marknadspriset)
+    const work = partsSum + labor + paint, extra = o.floor > work ? Math.round((o.floor - work) / 1000) * 1000 : 0;
+    const bufPct = o.buffer != null ? o.buffer : d.buffer, buffer = Math.round(((work + extra) * bufPct) / 10000) * 100;
     const base = n(ST.bud.discount) || 20, disc = d.discount != null ? Math.min(d.discount, base) : base;
-    // (moms på vrakfakturan: 1 % på personbilar, 20 % på lätta lastbilar och pickuper, enligt AXA:s villkor)
-    const vat = m.body === "van" || m.body === "pickup" ? 20 : 1, months = Math.round((d.months + m.sell) * 10) / 10;
+    // (moms på vrakfakturan: 1 % på personbilar, 20 % på lätta lastbilar och pickuper, enligt AXA:s villkor; privat säljare: ingen)
+    const vat = o.vat != null ? o.vat : m.body === "van" || m.body === "pickup" ? 20 : 1, months = Math.round((d.months + m.sell) * 10) / 10;
+    const bid = o.bid != null ? o.bid : Math.round((m.market * d.salvage) / 1000) * 1000;
     const c = Object.assign(blankCalc(), {
-      name: m.make + " " + m.model + " " + m.engine, year: String(m.year), damage: d.kind, market: String(m.market), months, status: "bevakar",
-      bid: String(Math.round((m.market * d.salvage) / 1000) * 1000), commission: "0", vat, vatIncl: true,
-      tow: String(f.tow || ""), ekspertizBuy: String(f.ekspertizBuy || ""), notaryBuy: String(f.notaryBuy || ""), inspection: String(f.inspection || ""), insurance: String(f.insurance || ""), mtv: String(f.mtv || ""),
-      listing: String(f.listing || ""), notarySell: String(f.notarySell || ""), ekspertizSell: String(f.ekspertizSell || ""),
-      parts: parts.map((p) => ({ n: p.tr + " (" + p.sv + ")", p: String(p.p) })), labor: String(labor), paint: String(paint), other: String(buffer),
+      name: m.make + " " + m.model + " " + m.engine, year: String(o.year || m.year), damage: d.kind, market: String(m.market), months, status: "bevakar",
+      bid: String(bid), commission: o.fees && bid ? String((o.fees / bid) * 100) : "0", vat, vatIncl: o.vatIncl != null ? o.vatIncl : true,
+      tow: String(o.tow != null ? o.tow : f.tow || ""), ekspertizBuy: String(f.ekspertizBuy || ""), notaryBuy: String(f.notaryBuy || ""), inspection: String(f.inspection || ""), insurance: String(f.insurance || ""), mtv: String(f.mtv || ""),
+      storage: String(o.storage || ""), listing: String(f.listing || ""), notarySell: String(f.notarySell || ""), ekspertizSell: String(f.ekspertizSell || ""),
+      parts: parts.map((p) => ({ n: p.tr + " (" + p.sv + ")", p: String(p.p) })), labor: String(labor), paint: String(paint), other: String(buffer + extra),
       salePrice: String(Math.round((m.market * (1 - disc / 100)) / 1000) * 1000), taxMode: "privat",
     });
     const r = totals(c), dealer = totals(Object.assign({}, c, { taxMode: "handlare" }));
-    return { id: m.id + "/" + d.id, m, d, c, r, net: dealer.left, parts, pe, partsSum, labor, paint, buffer, disc, vat, months, capital: r.cost - r.sellCost };
+    return { id: m.id + "/" + d.id, m, d, c, r, net: dealer.left, parts, pe, partsSum, labor, paint, buffer, bufPct, extra, disc, vat, months, capital: r.cost - r.sellCost };
   }
-  function ranked() {
-    if (!MATCH || !Array.isArray(MATCH.models) || !Array.isArray(MATCH.damages)) return [];
-    const all = [];
-    for (const m0 of MATCH.models) for (const d of MATCH.damages) { const x = deal(priced(m0), d); if (x.r.left > 0) all.push(x); }
-    return all.sort((a, b) => b.r.left - a.r.left);
+  let MODELS = null, WBYID = null;
+  function modelOf(id) {
+    if (!MATCH || !Array.isArray(MATCH.models)) return null;
+    if (!MODELS || MODELS.of !== MATCH) MODELS = { of: MATCH, map: new Map(MATCH.models.map((m) => [m.id, m])) };
+    return MODELS.map.get(id) || null;
   }
-  // (bara alternativ inom vald insats)
-  // (från början högst 1 000 000 ₺ i insats, ungefär din storlek på affär; Alla visar allt)
+  const damageOf = (id) => ((MATCH && MATCH.damages) || []).find((d) => d.id === id) || null;
+  const wrecksAll = () => (WRECKS && Array.isArray(WRECKS.wrecks) ? WRECKS.wrecks : []);
+  function wreckById(id) { if (!WBYID || WBYID.of !== WRECKS) WBYID = { of: WRECKS, map: new Map(wrecksAll().map((w) => [w.id, w])) }; return WBYID.map.get(id) || null; }
+  // Långt bort (inte Hatay eller grannarna): biltransport hit i stället för en vanlig bärgning (uppskattning)
+  const NEAR_CITY = /hatay|antakya|iskenderun|defne|kırıkhan|adana|osmaniye|gaziantep|kahramanmaraş|mersin|kilis/i;
+  const LONG_TOW = 25000;
+  // (Pert Dünyasıs tjänsteavgift och akt vid auktion, som på auktionssidorna: 4 625 + 4 500 ₺ för ett litet bud, mer för ett stort)
+  const PD_FEES = 12000;
+  const goal = () => n(ST.bud && ST.bud.target) || 100000;
+  const SRCN = { otocikma: "otocikma", pertdunyasi: "Pert Dünyası", otosor: "otosor" };
+  const endsAt = (w) => (w.end ? Date.parse(w.end.replace(" ", "T") + ":00+03:00") : NaN);
+  const live = (w) => !w.auction || !(endsAt(w) <= Date.now());
+  const nameOf = (x) => carName(x.m, x.w ? x.w.year : x.upg ? x.u.year : null);
+  // (annonsen säger inte var skadan sitter: då står det så, fast den räknas som en frontskada)
+  const dmgLabel = (x) => (x.w && !x.w.dmgKnown ? t("topp.dmgUnknown") : x.w && x.w.sum ? t("zone." + (x.w.nodmg ? "none" : x.w.dmg)) : tx(x.d));
+  const endText = (w) => { const d = new Date(endsAt(w)); return isFinite(d) ? d.toLocaleString(loc(), { timeZone: "Europe/Istanbul", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : w.end || ""; };
+  function wreckDeal(w) {
+    const m0 = modelOf(w.model), d = damageOf(w.dmg) || damageOf("front");
+    if (!m0 || !d) return null;
+    const m = priced(m0), heavy = !!w.heavy;
+    const o = { year: w.year, need: w.need, floor: w.insured ? w.insured * 0.5 : heavy ? m.market * 0.3 : 0, buffer: heavy ? Math.max(d.buffer, 20) : d.buffer, tow: NEAR_CITY.test(w.city || "") ? undefined : LONG_TOW };
+    if (w.src === "pertdunyasi") o.vatIncl = false; else o.vat = 0;
+    if (!w.auction) {
+      if (!(w.price > 0)) return null;
+      return Object.assign(deal(m, d, Object.assign(o, { bid: w.price, fees: w.fees ? n(w.fees.pd) + n(w.fees.file) : 0 })), { id: "w:" + w.id, w, heavy });
+    }
+    // En auktion: budtaket, det högsta klubbade priset som ändå lämnar målvinsten (samma räkning som Budtak under Kalkyl)
+    o.storage = PD_FEES;
+    const x0 = deal(m, d, Object.assign({}, o, { bid: 0 }));
+    const b = maxBid({ market: m.market, discount: x0.disc, repairEst: x0.partsSum + x0.labor + x0.paint + x0.extra, buffer: x0.bufPct, months: x0.months, target: goal() }, x0.c);
+    if (!b.ok) return null;
+    const ceil = Math.floor(b.hammer / 1000) * 1000;
+    return Object.assign(deal(m, d, Object.assign(o, { bid: ceil })), { id: "w:" + w.id, w, heavy, ceil, auction: true });
+  }
+  let WSTAT = { priced: 0, loss: 0, auct: 0, gone: 0 };
+  function wreckList() {
+    const sold = [], auct = [];
+    WSTAT = { priced: 0, loss: 0, auct: 0, gone: 0 };
+    for (const w of wrecksAll()) {
+      if (!live(w) || DEAD[w.url]) { WSTAT.gone++; continue; }
+      const x = wreckDeal(w);
+      if (!x) continue;
+      if (x.auction) { auct.push(x); WSTAT.auct++; } else { WSTAT.priced++; if (x.r.left > 0) sold.push(x); else WSTAT.loss++; }
+    }
+    sold.sort((a, b) => b.r.left - a.r.left);
+    // (auktionerna: mest utrymme först, budtaket som andel av marknadspriset)
+    auct.sort((a, b) => b.ceil / b.m.market - a.ceil / a.m.market);
+    return sold.concat(auct);
+  }
+  /* ---------- Uppgraderingar ----------
+     En riktig bil (en annons på otosor utan paketet, eller ett av vraken med pris) plus paketets delar (riktiga annonser på
+     otocikma som passar årsmodellen), sålda för så mycket mer som paketbilarna kostar i riktiga annonser för samma modell,
+     årsmodell och bränsle. Montering och lack per del är uppskattningar ur verkstadspriserna (stötfångarlack 5 000–15 000 ₺). */
+  const FIT = { body: 30000, front: 12000, rear: 12000, grill: 1500 };
+  function upgDeal(u) {
+    const pk = UPG && UPG.packs && UPG.packs[u.key];
+    if (!pk || !Array.isArray(u.kit) || !u.kit.length || !MATCH) return null;
+    const f = MATCH.fees || {}, kit = u.kit.map((k) => Object.assign({ p: k.price }, k));
+    const fit = kit.reduce((a, k) => a + (FIT[k.part] || 5000), 0), kitSum = kit.reduce((a, k) => a + k.p, 0);
+    const line = (k) => ({ n: (lang === "tr" ? k.tr : k.tr + " (" + k.sv + ")") + " · " + pk.name, p: String(k.p) });
+    let c, base = null, credit = 0, from;
+    if (u.kind === "wreck") {
+      const w = wreckById(u.wreck);
+      base = w && live(w) ? wreckDeal(w) : null;
+      if (!base || base.auction) return null;
+      // (stötfångaren som skadan ändå byter: dess vanliga pris dras av från paketets)
+      const swap = { front: "front", rear: "rear" }[base.d.id];
+      if (swap && kit.some((k) => k.part === swap || k.part === "body")) { const old = base.parts.find((p) => p.tr === LEAD_PART[base.d.id]); credit = old ? old.p : 0; }
+      c = JSON.parse(JSON.stringify(base.c));
+      c.parts = c.parts.concat(kit.map(line), credit ? [{ n: t("upg.d.credit"), p: String(-credit) }] : []);
+      c.labor = String(n(c.labor) + fit);
+      from = n(base.c.salePrice);
+    } else {
+      const a = u.ad;
+      if (!a || !(a.price > 0)) return null;
+      from = a.price;
+      c = Object.assign(blankCalc(), { name: u.make + " " + u.name + " " + u.year, year: String(u.year), damage: "kaza", months: 1, status: "bevakar",
+        bid: String(a.price), commission: "0", vat: 0, vatIncl: true, tow: NEAR_CITY.test(a.city || "") ? "0" : String(f.tow || ""), ekspertizBuy: String(f.ekspertizBuy || ""),
+        notaryBuy: String(f.notaryBuy || ""), inspection: "0", insurance: String(f.insurance || ""), mtv: "0", storage: "0", listing: String(f.listing || ""),
+        notarySell: String(f.notarySell || ""), ekspertizSell: String(f.ekspertizSell || ""), parts: kit.map(line), labor: String(fit), paint: "0", other: "0", taxMode: "privat" });
+    }
+    const sale = Math.round((from * (1 + u.premium)) / 1000) * 1000;
+    c.salePrice = String(sale);
+    c.market = String(sale);
+    const r = totals(c), dealer = totals(Object.assign({}, c, { taxMode: "handlare" }));
+    const careful = totals(Object.assign({}, c, { salePrice: String(Math.round((from * (1 + u.premium / 2)) / 1000) * 1000) })).left;
+    const m = modelOf(u.model) || { id: u.model, make: u.make, model: u.name, year: u.year, engine: "", market: sale, check: null };
+    return { id: "u:" + u.id, upg: true, u, pk, m, w: base && base.w, base, c, r, net: dealer.left, careful, kit, kitSum, fit, credit, from, sale, capital: r.cost - r.sellCost, months: n(c.months) || 1 };
+  }
+  function upgList() {
+    const out = [];
+    for (const u of UPG && Array.isArray(UPG.cars) ? UPG.cars : []) { const x = upgDeal(u); if (x && x.r.left > 0) out.push(x); }
+    // (ordnade efter den försiktiga vinsten: om köparna bara betalar halva premien)
+    return out.sort((a, b) => b.careful - a.careful);
+  }
+  // (bara alternativ inom vald insats; från början högst 1 000 000 ₺, ungefär din storlek på affär; Alla visar allt)
   if (TP.max == null) TP.max = 1000000;
-  const pool = () => { const mx = n(TP.max); return mx > 0 ? ranked().filter((x) => x.capital <= mx) : ranked(); };
+  const toppMode = () => (TP.mode === "upg" ? "upg" : "vrak");
+  // (insatsen väljs för varje läge för sig: uppgraderingarna börjar med Alla, eftersom bilarna där är hela bilar i trafik)
+  const maxOf = (mode) => n(mode === "upg" ? TP.maxU : TP.max);
+  const pool = (mode) => { const all = mode === "upg" ? upgList() : wreckList(), mx = maxOf(mode); return mx > 0 ? all.filter((x) => x.capital <= mx) : all; };
   const MAXES = [0, 400000, 600000, 800000, 1000000, 1500000, 2000000, 3000000];
-  // The next eleven not yet shown, at most two of one model (filled up past that rule only when too few are left)
-  function nextPage(list) {
-    let seen = new Set(TP.seen || []);
-    if (list.filter((x) => !seen.has(x.id)).length < TOPN) seen = new Set();
-    const pool = list.filter((x) => !seen.has(x.id)), page = [], per = {};
-    const key = (x) => x.m.make + " " + x.m.model;
-    for (const x of pool) { if (page.length >= TOPN) break; if ((per[key(x)] || 0) >= 2) continue; per[key(x)] = (per[key(x)] || 0) + 1; page.push(x); }
-    for (const x of pool) { if (page.length >= TOPN) break; if (!page.includes(x)) page.push(x); }
-    for (const x of page) seen.add(x.id);
-    TP.seen = [...seen];
-    return page.map((x) => x.id);
+  // Sidorna: elva i taget i rangordning, högst två av samma märke och modell på en sida (en tredje flyttar till nästa sida med plats)
+  function paginate(list) {
+    const pages = [], key = (x) => x.m.make + " " + x.m.model;
+    for (const x of list) {
+      let p = pages.find((pg) => pg.length < TOPN && pg.filter((y) => key(y) === key(x)).length < 2);
+      if (!p) { p = []; pages.push(p); }
+      p.push(x);
+    }
+    return pages;
   }
 
-  // Bilden av bilen (från sidan, fronten åt höger) med skadan markerad, och bilden av delarna
-  const SVGNS = "http://www.w3.org/2000/svg";
-  function svg(box, html) { const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("viewBox", box); s.setAttribute("aria-hidden", "true"); s.innerHTML = html; return s; }
-  const BODY = {
-    sedan: ["M10 62 L10 50 Q12 43 30 42 L52 41 L74 23 Q80 19 92 19 L124 19 Q134 19 141 26 L156 40 L184 44 Q194 46 194 54 L194 62 Z", "M60 40 L77 25 Q82 22 92 22 L104 22 L104 40 Z M108 22 L123 22 Q131 22 137 28 L149 40 L108 40 Z"],
-    hatch: ["M12 62 L12 36 Q13 24 30 22 L112 20 Q124 20 134 30 L150 42 L184 46 Q194 48 194 56 L194 62 Z", "M20 38 L22 28 Q24 25 32 25 L70 24 L70 38 Z M74 24 L110 23 Q120 23 128 31 L137 40 L74 40 Z"],
-    suv: ["M12 64 L12 30 Q14 17 30 16 L122 15 Q132 15 140 25 L152 38 L184 42 Q194 44 194 54 L194 64 Z", "M20 36 L22 23 Q24 19 32 19 L76 18 L76 36 Z M80 18 L120 18 Q129 18 135 26 L144 37 L80 37 Z"],
-    van: ["M10 64 L10 15 Q10 10 16 10 L128 10 Q138 10 144 20 L156 36 L186 40 Q194 42 194 52 L194 64 Z", "M16 16 L60 16 L60 32 L16 32 Z M66 16 L104 16 L104 32 L66 32 Z M110 16 L128 16 Q135 16 139 23 L146 34 L110 34 Z"],
-    pickup: ["M10 62 L10 38 L72 38 L74 22 Q76 18 86 18 L124 18 Q132 18 138 26 L150 38 L184 42 Q194 44 194 52 L194 62 Z", "M80 36 L81 24 Q82 21 88 21 L104 21 L104 36 Z M108 21 L123 21 Q130 21 134 27 L142 36 L108 36 Z"],
-  };
-  const ZONE = {
-    front: '<circle class="hit" cx="186" cy="48" r="20"/><path class="crack" d="M194 40 L182 47 L188 51 L176 56 M184 44 L176 40"/>',
-    rear: '<circle class="hit" cx="16" cy="46" r="19"/><path class="crack" d="M10 38 L20 45 L14 49 L25 54 M18 42 L26 38"/>',
-    side: '<ellipse class="hit" cx="100" cy="47" rx="34" ry="16"/><path class="crack" d="M78 40 L92 48 L86 52 L104 55 M98 44 L112 41 L120 50"/>',
-    engine: '<circle class="hit" cx="170" cy="40" r="17"/><path class="smoke" d="M166 32 Q160 24 168 18 Q176 12 170 4 M176 32 Q172 26 178 20"/>',
-    hail: [[40, 30], [62, 22], [84, 17], [100, 24], [118, 18], [132, 27], [150, 40], [166, 44], [30, 40], [74, 30], [110, 32], [180, 47]].map(([x, y]) => '<circle class="dent" cx="' + x + '" cy="' + y + '" r="2.6"/>').join(""),
-  };
-  function carSvg(m, d) {
-    const [body, win] = BODY[m.body] || BODY.sedan, tall = m.body === "suv" || m.body === "van", wy = tall ? 66 : 64, wr = tall ? 15 : 13;
-    const h = m.hue || 210, g = "g" + m.id;
-    return svg("0 0 204 84", '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(' + h + ' 32% 64%)"/><stop offset="1" stop-color="hsl(' + h + ' 30% 34%)"/></linearGradient></defs>' +
-      '<ellipse cx="102" cy="' + (wy + wr - 1) + '" rx="92" ry="4" fill="rgba(0,0,0,.45)"/>' +
-      '<path d="' + body + '" fill="url(#' + g + ')" stroke="rgba(255,255,255,.18)"/><path d="' + win + '" fill="rgba(170,200,230,.35)"/>' +
-      [44, 160].map((x) => '<circle cx="' + x + '" cy="' + wy + '" r="' + wr + '" fill="#111318"/><circle cx="' + x + '" cy="' + wy + '" r="' + (wr - 6) + '" fill="#5a606c"/>').join("") +
-      '<g class="zone">' + (ZONE[d.zone] || "") + "</g>");
+  // Ingen riktig bild: märket på en bricka med sidans logga (aldrig en ritad bil)
+  function logoTile(make, sub) {
+    const f = el("figure", "m-photo m-logo");
+    f.append(el("span", "mark"), el("b", "", make || "—"));
+    if (sub) f.append(el("small", "", sub));
+    return f;
   }
-  const PART = {
-    front: '<path class="p" d="M10 56 Q10 42 28 40 L92 40 Q110 42 110 56 L110 64 Q110 72 100 72 L20 72 Q10 72 10 64 Z"/><path class="l" d="M24 58 L96 58 M30 64 L90 64"/><path class="p2" d="M18 22 Q20 12 40 12 L58 14 Q66 16 64 26 Q60 34 40 33 L26 32 Q16 30 18 22 Z"/><circle class="glow" cx="34" cy="22" r="6"/><rect class="p" x="72" y="12" width="36" height="22" rx="3"/><path class="l" d="M76 17 L104 17 M76 23 L104 23 M76 29 L104 29"/>',
-    airbag: '<circle class="p" cx="60" cy="44" r="30" fill="none" stroke-width="7"/><circle class="p2" cx="60" cy="44" r="9"/><path class="bag" d="M36 30 Q30 10 52 12 Q60 2 72 12 Q92 8 88 30 Q100 44 86 56 Q90 74 70 70 Q60 82 48 70 Q28 74 32 56 Q20 44 36 30 Z"/>',
-    rear: '<path class="p" d="M14 22 L106 22 Q112 22 112 30 L112 62 Q112 70 104 70 L16 70 Q8 70 8 62 L8 30 Q8 22 14 22 Z"/><rect class="tail" x="14" y="30" width="22" height="14" rx="3"/><rect class="tail" x="84" y="30" width="22" height="14" rx="3"/><path class="l" d="M44 52 L76 52"/>',
-    side: '<path class="p" d="M14 16 L80 16 Q100 16 106 36 L106 74 L14 74 Z"/><path class="win" d="M22 22 L78 22 Q92 22 97 40 L22 40 Z"/><rect class="p2" x="78" y="48" width="16" height="5" rx="2"/>',
-    engine: '<rect class="p" x="22" y="30" width="72" height="40" rx="5"/><rect class="p2" x="30" y="16" width="56" height="16" rx="3"/><path class="l" d="M38 16 L38 32 M52 16 L52 32 M66 16 L66 32 M80 16 L80 32"/><circle class="p2" cx="104" cy="50" r="12"/><path class="l" d="M104 40 L104 60 M94 50 L114 50"/><rect class="p2" x="8" y="42" width="14" height="16" rx="3"/>',
-    hail: '<path class="win" d="M14 70 L28 20 L92 20 L106 70 Z"/><path class="l" d="M28 20 L92 20"/>' + [[34, 34], [56, 28], [78, 36], [46, 50], [70, 54], [88, 60], [30, 60]].map(([x, y]) => '<circle class="dent" cx="' + x + '" cy="' + y + '" r="3"/>').join(""),
-  };
-  const partSvg = (d) => svg("0 0 120 84", '<g class="part">' + (PART[d.id] || PART[d.zone] || PART.front) + "</g>");
 
   // Gå till en vy och visa den (den byggs om med det nya läget)
   function go(k) {
@@ -355,26 +492,32 @@
     setTimeout(() => window.scrollTo({ top: mainTop(), behavior: "smooth" }), 60);
   }
   function toCar(x) {
-    Object.assign(ST.scan, { make: x.m.make, model: x.m.model, yearMin: String(x.m.year - 1), yearMax: String(x.m.year + 1), damage: x.d.kind, maxPrice: "" });
+    const y = x.w ? x.w.year : x.m.year;
+    Object.assign(ST.scan, { make: x.m.make, model: x.m.model, yearMin: String(y - 1), yearMax: String(y + 1), damage: x.d ? x.d.kind : "kaza", maxPrice: "" });
     save();
     go("kopa");
   }
   function toParts(x) {
+    if (x.upg) {
+      Object.assign(ST.part, { make: x.m.make, model: x.m.model, year: String(x.u.year), pick: "", free: x.pk.name + " tampon", kind: "used", list: x.kit.map((k) => k.tr + " " + x.pk.name), listFor: x.pk.name });
+      save(); go("delar"); return;
+    }
     const free = x.d.id === "engine" ? x.m.engine + " " + x.d.search : x.d.search;
-    Object.assign(ST.part, { make: x.m.make, model: x.m.model, year: String(x.m.year), pick: "", free, kind: "used", list: x.parts.map((p) => p.tr), listFor: free });
+    Object.assign(ST.part, { make: x.m.make, model: x.m.model, year: String(x.w ? x.w.year : x.m.year), pick: "", free, kind: "used", list: x.parts.map((p) => p.tr), listFor: free });
     save();
     go("delar");
   }
   function toCalc(x) {
     const mode = (ST.calc && ST.calc.taxMode) || "handlare";
-    ST.calc = Object.assign(JSON.parse(JSON.stringify(x.c)), { taxMode: mode, parts: x.parts.map((p) => ({ n: partLabel([p.tr, p.sv]), p: String(p.p) })) });
-    Object.assign(ST.bud, { market: String(x.m.market), discount: x.disc, repairEst: String(x.partsSum + x.labor + x.paint), buffer: x.d.buffer, months: x.months, damage: x.d.kind });
+    ST.calc = Object.assign(JSON.parse(JSON.stringify(x.c)), { taxMode: mode });
+    if (!x.upg) ST.calc.parts = x.parts.map((p) => ({ n: partLabel([p.tr, p.sv]), p: String(p.p) }));
+    if (x.d) Object.assign(ST.bud, { market: String(x.m.market), discount: x.disc, repairEst: String(x.partsSum + x.labor + x.paint + (x.extra || 0)), buffer: x.bufPct != null ? x.bufPct : x.d.buffer, months: x.months, damage: x.d.kind });
     save();
     go("kalkyl");
   }
-  const carName = (m) => m.make + " " + m.model + " " + m.year;
+  const carName = (m, y) => m.make + " " + m.model + " " + (y || m.year);
 
-  // Annonsens egen bild (länkad från annonsen, inte kopierad hit); faller tillbaka på ritningen om den inte går att visa
+  // Annonsens egen bild (länkad från annonsen, inte kopierad hit); utan bild sidans logga med märket
   // (ett tryck på bilden öppnar just den annonsen; resten av rutan söker som förut)
   function photo(img, src, alt, fallback, url) {
     if (!img) return fallback();
@@ -383,11 +526,23 @@
     i.addEventListener("error", () => f.replaceWith(fallback()));
     f.append(i, el("figcaption", "", src + (url ? " ↗" : "")));
     f.title = url ? t("topp.photoOpen", { s: src }) : t("topp.photo", { s: src });
-    if (url) f.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.open(url, "_blank", "noopener"); });
+    if (url) f.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openAd(url, f); });
+    if (url && DEAD[url]) f.classList.add("ad-dead");
     return f;
   }
-  const carPhoto = (x) => photo(x.m.check && x.m.check.img, x.m.check && x.m.check.src, carName(x.m), () => carSvg(x.m, x.d), x.m.check && x.m.check.url);
-  const partPhoto = (x) => photo(x.pe && x.pe.ad && x.pe.ad.img, x.pe && x.pe.src, x.pe && x.pe.ad ? x.pe.ad.title : "", () => partSvg(x.d), x.pe && x.pe.ad && x.pe.ad.url);
+  function carPhoto(x) {
+    if (x.upg && x.u.kind === "ad") return photo(x.u.ad.img, "otosor", x.u.ad.title, () => logoTile(x.m.make, x.m.model), x.u.ad.url);
+    const w = x.w;
+    if (w) return photo(w.img || (w.imgs || [])[0], SRCN[w.src] || w.src, w.title, () => logoTile(x.m.make, x.m.model), w.url);
+    return photo(x.m.check && x.m.check.img, x.m.check && x.m.check.src, nameOf(x), () => logoTile(x.m.make, x.m.model), x.m.check && x.m.check.url);
+  }
+  function partPhoto(x) {
+    if (x.upg) {
+      const k = x.kit.find((k) => k.ad && k.ad.img) || x.kit[0];
+      return photo(k && k.ad && k.ad.img, "otocikma", k && k.ad ? k.ad.title : "", () => logoTile(x.m.make, x.pk.name), k && k.ad && k.ad.url);
+    }
+    return photo(x.pe && x.pe.ad && x.pe.ad.img, x.pe && x.pe.src, x.pe && x.pe.ad ? x.pe.ad.title : "", () => logoTile(x.m.make, tx(x.d)), x.pe && x.pe.ad && x.pe.ad.url);
+  }
   // Stor bild med länk till annonsen, i belägget
   function evPhoto(img, url, alt, src) {
     const pa = Object.assign(el("a", "m-ev-ph"), { href: url, target: "_blank", rel: "noopener noreferrer" }), pi = el("img");
@@ -396,8 +551,9 @@
     pa.append(pi, el("span", "", t("topp.photo", { s: src })));
     return pa;
   }
-  // Hela alternativet: kalkylen rad för rad
-  function showDeal(x) {
+  const evl = (a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+  const adLink = (url, label) => { const a = evl(Object.assign(el("a", "", label || t("topp.ev.ad")), { href: url })); if (DEAD[url]) { a.classList.add("ad-dead"); a.title = t("ad.gone"); } return a; };
+  function dialog() {
     let dlg = $("#mDlg");
     if (!dlg) {
       dlg = el("dialog", "m-dlg");
@@ -406,9 +562,15 @@
       document.body.append(dlg);
     }
     dlg.textContent = "";
+    return dlg;
+  }
+  // Hela alternativet: kalkylen rad för rad, och vad som är riktiga annonser och vad som är uppskattning
+  function showDeal(x) {
+    if (x.upg) { showUpg(x); return; }
+    const dlg = dialog(), w = x.w;
     const r = x.r, head = el("div", "m-dlg-h");
     const ttl = el("div");
-    ttl.append(el("h3", "", carName(x.m) + " · " + x.m.engine), el("p", "", tx(x.d) + " · " + tx(x.d.what)));
+    ttl.append(el("h3", "", nameOf(x) + " · " + x.m.engine), el("p", "", dmgLabel(x) + (x.heavy ? " · " + t("topp.heavy") : "") + (w && w.city ? " · " + w.city : "") + (w && !w.dmgKnown ? "" : " · " + tx(x.d.what))));
     head.append(ttl, button("×", "m-x", () => dlg.close()));
     head.lastChild.setAttribute("aria-label", t("topp.d.close"));
     const pics = el("div", "m-dlg-pics");
@@ -421,39 +583,68 @@
     pics.append(pc, pp);
     const tb = el("table", "m-tb"), body = el("tbody");
     const line = (k, v, cls) => { const tr = el("tr", cls || ""); tr.append(el("td", "", k), el("td", "", v)); body.append(tr); };
-    line(t("topp.d.buy", { p: pct(x.vat) }), tl(n(x.c.bid)));
+    const com = (n(x.c.bid) * n(x.c.commission)) / 100;
+    line(t(x.auction ? "topp.d.ceil" : w ? "topp.d.buyAd" : "topp.d.buy", { p: pct(x.vat) }), tl(n(x.c.bid)), x.auction ? "" : "m-r-ev");
+    if (com) line(t("topp.d.pdfees"), tl(com));
     for (const p of x.parts) line("· " + (lang === "tr" ? p.tr : p.tr + " (" + p.sv + ")") + (p.ev ? " · " + t("topp.ev.real") : ""), tl(p.p), "m-r-sub" + (p.ev ? " m-r-ev" : ""));
     line(t("topp.d.parts"), tl(x.partsSum));
     line(t("topp.d.labor"), tl(x.labor));
     if (x.paint) line(t("topp.d.paint"), tl(x.paint));
-    line(t("topp.d.buffer", { p: pct(x.d.buffer) }), tl(x.buffer));
-    line(t("topp.d.fees"), tl(r.run + r.sellCost + n(x.c.tow) + n(x.c.ekspertizBuy)));
+    if (x.extra) line(t("topp.d.extra"), tl(x.extra));
+    line(t("topp.d.buffer", { p: pct(x.bufPct) }), tl(x.buffer));
+    line(t(x.auction ? "topp.d.fees2" : "topp.d.fees"), tl(r.run + r.sellCost + n(x.c.tow) + n(x.c.ekspertizBuy)));
     line(t("topp.d.sale", { p: pct(x.disc), m: tl(x.m.market) }), tl(r.sale), "m-r-sum");
-    line(t("topp.d.profit"), tl(r.left), "m-r-big");
+    line(t(x.auction ? "topp.d.profitAt" : "topp.d.profit"), tl(r.left), "m-r-big");
     line(t("topp.d.capital"), tl(x.capital));
     line(t("topp.d.net"), tl(x.net));
     if (r.worse) line(t("topp.d.worst"), tl(r.worse.both), r.worse.both < 0 ? "m-r-neg" : "");
     tb.append(body);
     const row = el("div", "row");
     row.append(button(t("topp.d.calc"), "btn", () => { dlg.close(); toCalc(x); }), button(t("topp.d.car"), "btn ghost", () => { dlg.close(); toCar(x); }), button(t("topp.d.part"), "btn ghost", () => { dlg.close(); toParts(x); }));
-    // (belägg: vad som är jämfört med en riktig annons och vad som är uppskattning)
-    const ev = el("div", "m-ev"), ck = x.m.check, cq = x.m.make + " " + x.m.model + " " + x.m.year;
-    const evl = (a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+    // (belägg: vad som är riktiga annonser och vad som är uppskattning)
+    const ev = el("div", "m-ev"), ck = x.m.check, cq = x.m.make + " " + x.m.model + " " + (w ? w.year : x.m.year);
+    const rows = [];
+    if (w) {
+      const r0 = el("p", "m-ev-ok");
+      const date = w.date || (WRECKS && WRECKS.date) || "";
+      if (x.auction) r0.append(document.createTextNode(t("topp.ev.auct", { s: SRCN[w.src] || w.src, e: endText(w), v: tl(x.ceil), g: tl(goal()) }) + " "), adLink(w.url));
+      else r0.append(document.createTextNode(t("topp.ev.wreck", { p: tl(w.price), s: SRCN[w.src] || w.src, d: w.title, c: w.city || "–", dt: date }) + " "), adLink(w.url));
+      if (w.ok) r0.append(el("small", "m-okat", " " + t("ad.okAt", { v: when(w.ok) })));
+      rows.push(r0);
+      if (w.insured) rows.push(el("p", "m-ev-ok", t("topp.ev.ins", { v: tl(w.insured), f: tl(Math.round(w.insured * 0.5)) })));
+      else if (x.heavy) rows.push(el("p", "m-ev-no", t("topp.ev.heavyNo", { f: tl(Math.round(x.m.market * 0.3)) })));
+      if (w.sum) rows.push(el("p", "m-ev-ok", t("topp.ev.sum", { v: tx(w.sum) })));
+      else if (!w.dmgKnown) rows.push(el("p", "m-ev-no", t("topp.ev.dmgGuess")));
+      if (w.desc) rows.push(el("p", "m-ev-q", "“" + w.desc + "”"));
+    }
     const row1 = el("p", ck ? "m-ev-ok" : "m-ev-no");
     if (ck) {
       const k = ck.n > 1 ? "topp.ev.med" : ck.n === 1 ? "topp.ev.one" : "topp.ev.ok";
-      row1.append(document.createTextNode(t(k, { v: tl(x.m.market), p: tl(ck.price), d: ck.desc, s: ck.src, n: ck.n, lo: tl(ck.min), hi: tl(ck.max), dt: ck.date }) + " "), evl(Object.assign(el("a", "", t("topp.ev.ad")), { href: ck.url })));
+      row1.append(document.createTextNode(t(k, { v: tl(x.m.market), p: tl(ck.price), d: ck.desc, s: ck.src, n: ck.n, lo: tl(ck.min), hi: tl(ck.max), dt: ck.date }) + " "), adLink(ck.url));
     } else row1.textContent = t("topp.ev.no", { v: tl(x.m.market) });
     const own = x.m.own, ag = ck ? ageDays(ck.date) : null;
     if (own) row1.textContent = t("topp.ev.own", { v: tl(own.market), d: own.date });
     else if (ck && ag != null && ag > 30) row1.append(document.createTextNode(" " + t("topp.ev.old", { n: ag })));
+    if (w && !w.exact) row1.append(document.createTextNode(" " + t("topp.ev.near", { y: x.m.year })));
     // (delen: riktiga çıkma-annonser för den här bilen och årsmodellen)
     const pe = x.pe, lp = x.parts.find((p) => p.ev), pn = lp ? (lang === "tr" ? lp.tr : lp.sv) : "";
     const prow = el("p", pe ? "m-ev-ok" : "m-ev-no");
-    if (pe && pe.ad) {
-      prow.append(document.createTextNode(t(pe.n > 1 ? "topp.ev.part" : "topp.ev.part1", { fit: t(pe.yr ? "topp.ev.fitY" : "topp.ev.fitN"), part: pn, v: tl(pe.med), n: pe.n, lo: tl(pe.min), hi: tl(pe.max), d: pe.ad.title, p: tl(pe.ad.price), c: pe.ad.city, s: pe.src }) + " "), evl(Object.assign(el("a", "", t("topp.ev.ad")), { href: pe.ad.url })));
+    if (w && w.need && w.need.length) {
+      // (varje del som skadan kräver: den riktiga annonsen som passar bilen exakt, eller att ingen sådan hittades)
+      prow.className = "m-ev-ok";
+      prow.append(el("b", "", t("topp.ev.need", { n: x.parts.length })));
+      const ul = el("ul", "m-ev-parts");
+      for (const p of x.parts) {
+        const li2 = el("li", p.ev ? "" : "m-ev-no"), nm2 = lang === "tr" ? p.tr : p.sv + " (" + p.tr + ")";
+        if (p.ev && p.ev.ad) li2.append(document.createTextNode(t(p.ev.n > 1 ? "topp.ev.needAd" : "topp.ev.needAd1", { part: nm2, v: tl(p.p), n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max), d: p.ev.ad.title, c: p.ev.ad.city || "–" }) + " "), adLink(p.ev.ad.url), ...(p.ev.ad.ok ? [el("small", "m-okat", " " + t("ad.okAt", { v: when(p.ev.ad.ok) }))] : []));
+        else li2.textContent = t("topp.ev.needNo", { part: nm2, v: tl(p.p) });
+        ul.append(li2);
+      }
+      prow.append(ul);
+    } else if (pe && pe.ad) {
+      prow.append(document.createTextNode(t(pe.n > 1 ? "topp.ev.part" : "topp.ev.part1", { fit: t(pe.yr ? "topp.ev.fitY" : "topp.ev.fitN"), part: pn, v: tl(pe.med), n: pe.n, lo: tl(pe.min), hi: tl(pe.max), d: pe.ad.title, p: tl(pe.ad.price), c: pe.ad.city, s: pe.src }) + " "), adLink(pe.ad.url));
     } else prow.textContent = t("topp.ev.partNo");
-    const row2 = el("p", "m-ev-no", t(pe ? "topp.ev.rest2" : "topp.ev.rest"));
+    const row2 = el("p", "m-ev-no", t(w ? "topp.ev.rest3" : pe ? "topp.ev.rest2" : "topp.ev.rest"));
     const fm = el("form", "m-ev-f"), inp = el("input");
     inp.type = "text"; inp.inputMode = "numeric"; inp.placeholder = t("topp.ev.ph"); inp.setAttribute("aria-label", t("topp.ev.set"));
     const sv = button(t("topp.ev.save"), "btn", () => {});
@@ -468,99 +659,369 @@
       savePrices(); dlg.close(); drawTopp(true);
     });
     const ls = el("p", "m-ev-l");
-    ls.append(evl(Object.assign(el("a", "", t("topp.ev.market")), { href: "https://www.sahibinden.com/arama?query_text=" + encodeURIComponent(cq) })), evl(Object.assign(el("a", "", t("topp.ev.salv")), { href: "https://www.arabam.com/ikinci-el/hasarli-araclar-hatay?sort=price.asc" })), evl(Object.assign(el("a", "", t("topp.ev.parts")), { href: "https://www.otocikma.com/cikma-parca-ilan-ara?kelime=" + encodeURIComponent(x.m.make + " " + x.m.model) + "&order=priceAsc" })));
+    ls.append(adLink("https://www.sahibinden.com/arama?query_text=" + encodeURIComponent(cq), t("topp.ev.market")), adLink("https://www.arabam.com/ikinci-el/hasarli-araclar-hatay?sort=price.asc", t("topp.ev.salv")), adLink("https://www.otocikma.com/cikma-parca-ilan-ara?kelime=" + encodeURIComponent(x.m.make + " " + x.m.model) + "&order=priceAsc", t("topp.ev.parts")));
     ev.append(el("h4", "", t("topp.ev.h")));
     const phs = el("div", "m-ev-phs");
+    if (w) for (const im of (w.imgs && w.imgs.length ? w.imgs : w.img ? [w.img] : []).slice(0, 2)) phs.append(evPhoto(im, w.url, w.title, SRCN[w.src] || w.src));
     if (ck && ck.img) phs.append(evPhoto(ck.img, ck.url, carName(x.m), ck.src));
     if (pe && pe.ad && pe.ad.img) phs.append(evPhoto(pe.ad.img.replace("/thumbs/", "/view/"), pe.ad.url, pe.ad.title, pe.src));
     if (phs.childNodes.length) ev.append(phs);
-    ev.append(row1, prow, row2, ls, fm);
-    dlg.append(head, pics, tb, ev, row, el("p", "note", t("topp.d.est")));
+    ev.append(...rows, row1, prow, row2, ls, fm);
+    dlg.append(head, pics, tb, ev, row, el("p", "note", t(w ? "topp.d.est2" : "topp.d.est")));
+    dlg.showModal();
+  }
+  // En uppgradering: bilen, paketets delar och vad paketbilarna kostar i riktiga annonser
+  function showUpg(x) {
+    const dlg = dialog(), u = x.u, pk = x.pk, r = x.r, head = el("div", "m-dlg-h"), ttl = el("div");
+    ttl.append(el("h3", "", nameOf(x) + " → " + t("upg.look", { p: pk.name })), el("p", "", t(u.kind === "ad" ? "upg.fromAd" : "upg.fromWreck") + (u.ad && u.ad.city ? " · " + u.ad.city : x.w && x.w.city ? " · " + x.w.city : "")));
+    head.append(ttl, button("×", "m-x", () => dlg.close()));
+    head.lastChild.setAttribute("aria-label", t("topp.d.close"));
+    const pics = el("div", "m-dlg-pics");
+    const pc = el("div", "m-sub m-car"), pp = el("div", "m-sub m-part");
+    pc.append(carPhoto(x), el("span", "", t("upg.car")));
+    pp.append(partPhoto(x), el("span", "", t("upg.parts", { p: pk.name })));
+    pics.append(pc, pp);
+    const tb = el("table", "m-tb"), body = el("tbody");
+    const line = (k, v, cls) => { const tr = el("tr", cls || ""); tr.append(el("td", "", k), el("td", "", v)); body.append(tr); };
+    // (ett vrak: vrakpriset och lagningen som i vrakets egen kalkyl, i en rad)
+    if (x.base) line(t("upg.d.wreck", { p: tl(x.w.price) }), tl(x.base.r.buy + x.base.r.fix), "m-r-ev");
+    else line(t("upg.d.car"), tl(x.from), "m-r-ev");
+    for (const k of x.kit) line("· " + (lang === "tr" ? k.tr : k.tr + " (" + k.sv + ")") + " · " + pk.name + " · " + t("topp.ev.real"), tl(k.p), "m-r-sub m-r-ev");
+    if (x.credit) line("· " + t("upg.d.credit"), tl(-x.credit), "m-r-sub");
+    line(t("upg.d.fit"), tl(x.fit));
+    line(t("topp.d.fees"), tl(r.run + r.sellCost + (x.base ? 0 : n(x.c.tow) + n(x.c.ekspertizBuy))));
+    line(t("upg.d.sale", { p: pct(u.premium * 100) }), tl(r.sale), "m-r-sum");
+    line(t("topp.d.profit"), tl(r.left), "m-r-big");
+    line(t("upg.d.careful"), tl(x.careful), x.careful < 0 ? "m-r-neg" : "");
+    line(t("topp.d.capital"), tl(x.capital));
+    line(t("topp.d.net"), tl(x.net));
+    tb.append(body);
+    const ev = el("div", "m-ev");
+    ev.append(el("h4", "", t("topp.ev.h")));
+    const phs = el("div", "m-ev-phs");
+    const ex = (pk.pairs || []).find((p) => p.img && p.url);
+    if (ex) phs.append(evPhoto(ex.img, ex.url, ex.title, "otosor"));
+    for (const k of x.kit.slice(0, 2)) if (k.ad && k.ad.img) phs.append(evPhoto(k.ad.img.replace("/thumbs/", "/view/"), k.ad.url, k.ad.title, "otocikma"));
+    if (phs.childNodes.length) ev.append(phs);
+    ev.append(el("p", "m-ev-ok", t("upg.ev.prem", { p: pk.name, n: u.pn, v: pct(u.premium * 100), nb: pk.nb, all: pct(pk.premium * 100), m: pk.n })));
+    for (const p of (pk.pairs || []).slice(0, 3)) {
+      const q = el("p", "m-ev-ok");
+      q.append(document.createTextNode("· " + t("upg.ev.pair", { t: p.title, a: tl(p.pack), b: tl(p.base), nb: p.nb, y: p.year, c: p.city || "–" }) + " "));
+      if (p.url) q.append(adLink(p.url));
+      ev.append(q);
+    }
+    for (const k of x.kit) {
+      const q = el("p", k.fit ? "m-ev-ok" : "m-ev-no");
+      q.append(document.createTextNode(t(k.n > 1 ? "upg.ev.part" : "upg.ev.part1", { part: lang === "tr" ? k.tr : k.sv, p: pk.name, v: tl(k.price), n: k.n, lo: tl(k.min), hi: tl(k.max), d: k.ad.title, c: k.ad.city || "–", fit: t(k.fit ? "topp.ev.fitY" : "topp.ev.fitN") }) + " "), adLink(k.ad.url));
+      ev.append(q);
+    }
+    if (u.ad) { const q = el("p", "m-ev-ok"); q.append(document.createTextNode(t("upg.ev.car", { d: u.ad.title, p: tl(u.ad.price), km: u.ad.km ? nf(u.ad.km) : "–", c: u.ad.city || "–" }) + " "), adLink(u.ad.url)); ev.append(q); }
+    ev.append(el("p", "m-ev-no", t("upg.ev.rest")), el("p", "m-ev-warn", t("upg.honest", { p: pk.name })));
+    const row = el("div", "row");
+    row.append(button(t("topp.d.calc"), "btn", () => { dlg.close(); toCalc(x); }), button(t("upg.d.parts"), "btn ghost", () => { dlg.close(); toParts(x); }));
+    dlg.append(head, pics, tb, ev, row, el("p", "note", t("upg.d.est")));
     dlg.showModal();
   }
 
-  function matchCard(x, i) {
-    const li = el("li", "match");
+  /* ---------- Jämför: riktiga exempel för just den bilen ----------
+     Knappen Jämför på kortet visar riktiga annonser på otosor för samma märke, modell, årsmodell och bränsle (de närmaste
+     årsmodellerna när de är få), med alla specifikationer, ordnade efter hur lika de är bilen på kortet (motor, hästkrafter,
+     utrustning, växellåda, årsmodell), och annonser som försvunnit sedan förra hämtningen: troligen sålda, till ungefär sitt
+     sista pris (slutpriser publiceras inte). Varje annons är kontrollerad (finns kvar, eller är verkligen borta) med tiden. */
+  const compsOf = (x) => (COMPS && COMPS.models && COMPS.models[x.upg ? x.u.model : x.m.id]) || null;
+  function specOf(title) {
+    const s = String(title || "").toUpperCase().replace(/İ/g, "I");
+    const cc = s.match(/\b(\d)\.(\d)\b/), hp = s.match(/\((\d{2,3})\)|\b(\d{2,3})\s*(?:HP|PS|BG)\b/);
+    const auto = /\b(DSG|OTOMATIK|OTM|TIPTRONIC|EDC|EAT\d?|CVT|AT\d|S[ -]?TRONIC|STEPTRONIC|POWERSHIFT|DCT|ECVT|AMT)\b/.test(s);
+    const manual = /\b(MANUEL|\dMT)\b/.test(s);
+    return { cc: cc ? Number(cc[1] + cc[2]) * 100 : null, hp: hp ? Number(hp[1] || hp[2]) : null, gear: auto ? "Otomatik" : manual ? "Manuel" : "", words: s.split(/[^A-Z0-9]+/).filter((w) => w.length >= 3 && !/^\d+$/.test(w)) };
+  }
+  function closeness(me, a, year) {
+    let sc = 0;
+    if (a.y === year) sc += 3;
+    if (me.cc && a.cc && Math.abs(a.cc - me.cc) <= 60) sc += 3;
+    if (me.hp && a.hp && Math.abs(a.hp - me.hp) <= 8) sc += 2;
+    if (me.gear && a.g && a.g.startsWith(me.gear)) sc += 1;
+    const tw = String(a.t || "").toUpperCase().replace(/İ/g, "I");
+    for (const w of me.words) if (tw.includes(w)) sc += 0.5;
+    return sc;
+  }
+  const median = (v) => { const s = v.slice().sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+  const when = (iso) => { const d = new Date(iso); return isFinite(d) ? d.toLocaleString(loc(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : iso || ""; };
+  function compRow(a, me, year, gone) {
+    const li = el("li", "cmp-row"), ph = el("a", "cmp-ph");
+    ph.href = a.url; ph.target = "_blank"; ph.rel = "noopener noreferrer";
+    if (a.img) { const i = el("img"); i.src = a.img; i.alt = a.t; i.loading = "lazy"; i.referrerPolicy = "no-referrer"; i.addEventListener("error", () => i.remove()); ph.append(i); }
+    const body = el("div", "cmp-b"), head = el("div", "cmp-h");
+    const sc = closeness(me, a, year), exact = a.y === year && sc >= 6;
+    head.append(el("b", "", a.t || "–"), el("span", "cmp-tag" + (exact ? " on" : ""), t(exact ? "cmp.exact" : "cmp.like")));
+    const chips = el("div", "cmp-chips");
+    // (ur annonssidan vid kontrollen: lackerade och bytta delar, och hur länge annonsen legat ute)
+    const body2 = a.paint != null ? (a.paint || a.repl ? t("cmp.paint", { p: a.paint, r: a.repl }) : t("cmp.orig")) : "";
+    const days = a.since ? Math.max(0, Math.round((Date.now() - Date.parse(a.since)) / 864e5)) : null;
+    for (const c of [String(a.y), a.km != null ? nf(a.km) + " km" : "", a.cc ? nf(a.cc) + " cm³" : "", a.hp ? a.hp + " hk" : "", a.g, a.f, a.col, a.dr, a.c, body2, a.severe ? t("cmp.severe") : "", days != null ? t("cmp.since", { n: days }) : "", a.w ? t("cmp.warranty") : ""]) if (c) chips.append(el("span", "", c));
+    const foot = el("div", "cmp-f");
+    const price = el("b", "cmp-p", tl(a.p));
+    foot.append(price);
+    if (a.was) foot.append(el("small", "", t("cmp.was", { v: tl(a.was) })));
+    foot.append(el("small", "cmp-ok", gone ? t("cmp.goneAt", { v: when(a.gone) }) : t("cmp.okAt", { v: when(a.ok) })));
+    if (!gone) foot.append(adLink(a.url, t("topp.toAd")));
+    body.append(head, chips, foot);
+    li.append(ph, body);
+    return li;
+  }
+  function showComps(x) {
+    const c = compsOf(x);
+    if (!c) return;
+    const dlg = dialog(), head = el("div", "m-dlg-h"), ttl = el("div");
+    const year = x.w ? x.w.year : x.upg ? x.u.year : x.m.year, src = x.w ? x.w.title : x.upg && x.u.ad ? x.u.ad.title : x.m.engine;
+    const me = specOf(src + " " + (x.m.engine || ""));
+    ttl.append(el("h3", "", t("cmp.t", { car: x.m.make + " " + x.m.model + " " + year })), el("p", "", t("cmp.mine", { v: src + (x.w && x.w.km ? ", " + nf(x.w.km) + " km" : "") })));
+    head.append(ttl, button("×", "m-x", () => dlg.close()));
+    head.lastChild.setAttribute("aria-label", t("topp.d.close"));
+    const sorted = (l) => l.slice().sort((a, b) => closeness(me, b, year) - closeness(me, a, year) || Math.abs(a.y - year) - Math.abs(b.y - year) || a.p - b.p);
+    const act = sorted(c.act || []), gone = sorted(c.gone || []);
+    const box = el("div", "cmp");
+    const same = act.filter((a) => a.y === year);
+    box.append(el("h4", "", t("cmp.now", { n: act.length })));
+    if (act.length) {
+      box.append(el("p", "m-ev-ok", t("cmp.med", { v: tl(median((same.length ? same : act).map((a) => a.p))), n: (same.length ? same : act).length, y: same.length ? year : year + " ±1" })));
+      const ul = el("ul", "cmp-list");
+      for (const a of act) ul.append(compRow(a, me, year, false));
+      box.append(ul);
+    } else box.append(el("p", "m-ev-no", t("cmp.noneNow")));
+    box.append(el("h4", "", t("cmp.sold", { n: gone.length })));
+    if (gone.length) {
+      box.append(el("p", "m-ev-ok", t("cmp.soldMed", { v: tl(median(gone.map((a) => a.p))), n: gone.length })));
+      const ul = el("ul", "cmp-list");
+      for (const a of gone) ul.append(compRow(a, me, year, true));
+      box.append(ul);
+    } else box.append(el("p", "m-ev-no", t("cmp.noneSold", { a: when(COMPS.before), b: when(COMPS.after) })));
+    dlg.append(head, box, el("p", "note", t("cmp.note", { a: when(COMPS.before), b: when(COMPS.after) })));
+    dlg.showModal();
+  }
+  function compButton(x) {
+    const c = compsOf(x), n = c ? (c.act || []).length + (c.gone || []).length : 0;
+    if (!n) return null;
+    const b = button(t("cmp.btn", { n }), "m-cmp", (e) => { e.stopPropagation(); showComps(x); });
+    b.title = t("cmp.btnTitle");
+    return b;
+  }
+
+  function cardShell(x, i, label) {
+    const li = el("li", "match" + (x.auction ? " m-auct" : "") + (x.upg ? " m-upg" : ""));
     li.style.setProperty("--i", i);
     const all = el("button", "m-all");
     all.type = "button";
-    all.setAttribute("aria-label", t("topp.all", { v: carName(x.m) + ", " + tx(x.d) }));
+    all.setAttribute("aria-label", t("topp.all", { v: label }));
     all.addEventListener("click", () => showDeal(x));
+    li.append(all);
+    return li;
+  }
+  const cap = (k, v, s) => { const d = el("div", "m-cap"); d.append(el("span", "", k), el("b", "", v), el("small", "", s)); return d; };
+  function matchCard(x, i, rank) {
+    const w = x.w, li = cardShell(x, i, nameOf(x) + ", " + dmgLabel(x));
     const head = el("div", "m-head"), nm = el("div", "m-name"), pr = el("div", "m-profit");
-    nm.append(el("b", "", carName(x.m)), el("small", "", tx(x.d)));
-    pr.append(el("b", "", tl(x.r.left)), el("small", "", t("topp.profit")));
-    head.append(el("span", "m-rank", String(i + 1)), nm, pr);
+    nm.append(el("b", "", nameOf(x)), el("small", "", dmgLabel(x) + (x.heavy ? " · " + t("topp.heavy") : "") + (w && w.city ? " · " + w.city.split(" / ")[0] : "")));
+    if (x.auction) pr.append(el("b", "", tl(x.ceil)), el("small", "", t("topp.ceil")));
+    else pr.append(el("b", "", tl(x.r.left)), el("small", "", t("topp.profit")));
+    head.append(el("span", "m-rank", String(rank)), nm, pr);
     const pair = el("div", "m-pair");
     const car = el("button", "m-sub m-car"), part = el("button", "m-sub m-part");
     car.type = part.type = "button";
-    car.setAttribute("aria-label", t("topp.d.car") + ": " + carName(x.m));
+    car.setAttribute("aria-label", t("topp.d.car") + ": " + nameOf(x));
     part.setAttribute("aria-label", t("topp.d.part") + ": " + x.parts.map((p) => p.tr).join(", "));
-    const cap = (k, v, s) => { const d = el("div", "m-cap"); d.append(el("span", "", k), el("b", "", v), el("small", "", s)); return d; };
-    car.append(carPhoto(x), cap(t("topp.car"), t("topp.salvage", { v: tl(n(x.c.bid)) }), x.m.engine));
+    car.append(carPhoto(x), cap(t(x.auction ? "topp.auctCar" : "topp.car"), x.auction ? t("topp.ends", { v: endText(w) }) : t("topp.salvage", { v: tl(n(x.c.bid)) }), (SRCN[w.src] || w.src) + " · " + x.m.engine));
     const names = x.parts.map((p) => p.tr), more = names.length > 2 ? " " + t("topp.moreN", { n: names.length - 2 }) : "";
     part.append(partPhoto(x), cap(t("topp.part"), "çıkma " + tl(x.partsSum), names.slice(0, 2).join(", ") + more));
     car.addEventListener("click", () => toCar(x));
     part.addEventListener("click", () => toParts(x));
     pair.append(car, el("span", "m-plus", "+"), part);
-    // (fler bilder finns på annonssidorna: länkar dit, inget kopieras hit)
-    const lk = (txt, q, img) => { const a = el("a", "", txt); a.href = img ? "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q) : "https://www.sahibinden.com/arama?query_text=" + encodeURIComponent(q); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
-    const cq = x.m.make + " " + x.m.model + " " + x.m.year, pq = (x.parts[0] ? x.parts[0].tr : "çıkma") + " " + x.m.make + " " + x.m.model;
+    // (skadan i korthet, ur annonsen och bilderna, och varje del den kräver med sin egen annons)
+    const sum = w.sum ? el("p", "m-dmg", tx(w.sum)) : null;
+    let plist = null;
+    if (w.need && w.need.length) {
+      plist = el("ul", "m-parts");
+      for (const p of x.parts) {
+        const li2 = el("li", p.ev ? "" : "m-est"), nm2 = (lang === "tr" ? p.tr : p.sv) + " " + tl(p.p);
+        if (p.ev && p.ev.ad) li2.append(adLink(p.ev.ad.url, nm2 + " ↗")); else li2.append(el("span", "", nm2 + " · " + t("topp.estShort")));
+        plist.append(li2);
+      }
+    }
     const links = el("div", "m-links"), l1 = el("span"), l2 = el("span");
-    l1.append(lk(t("topp.photos"), cq + " " + tx(x.d), true), lk(t("topp.ads"), cq));
-    l2.append(lk(t("topp.photos"), pq, true), lk(t("topp.ads"), pq));
+    l1.append(adLink(w.url, t(x.auction ? "topp.toAuct" : "topp.toAd")));
+    const cb = compButton(x);
+    if (cb) l1.append(cb);
+    const pq = (x.parts[0] ? x.parts[0].tr : "çıkma") + " " + x.m.make + " " + x.m.model;
+    l2.append(adLink("https://www.otocikma.com/cikma-parca-ilan-ara?kelime=" + encodeURIComponent(pq) + "&order=priceAsc", t("topp.ads")));
     links.append(l1, el("i"), l2);
     const foot = el("div", "m-foot");
-    foot.append(el("span", "", t("topp.sale", { v: tl(x.r.sale) })), el("span", "", t("topp.capital", { v: tl(x.capital) })), el("span", "", t("topp.months", { v: nf(x.months, 1) })), el("span", "", t("topp.net", { v: tl(x.net) })));
-    li.append(all, head, pair, links, foot);
+    if (x.auction) foot.append(el("span", "", t("topp.goal", { v: tl(x.r.left) })), el("span", "", t("topp.sale", { v: tl(x.r.sale) })), el("span", "", t("topp.capital", { v: tl(x.capital) })), el("span", "", t("topp.months", { v: nf(x.months, 1) })));
+    else foot.append(el("span", "", t("topp.sale", { v: tl(x.r.sale) })), el("span", "", t("topp.capital", { v: tl(x.capital) })), el("span", "", t("topp.months", { v: nf(x.months, 1) })), el("span", "", t("topp.net", { v: tl(x.net) })));
+    li.append(...[head, sum, pair, plist, links, foot].filter(Boolean));
     return li;
   }
-  function drawTopp(fresh) {
+  function upgCard(x, i, rank) {
+    const u = x.u, pk = x.pk, li = cardShell(x, i, nameOf(x) + " → " + t("upg.look", { p: pk.name }));
+    const head = el("div", "m-head"), nm = el("div", "m-name"), pr = el("div", "m-profit");
+    nm.append(el("b", "", nameOf(x)), el("small", "", "→ " + t("upg.look", { p: pk.name }) + " · " + t(u.kind === "ad" ? "upg.ad" : "upg.wreck")));
+    pr.append(el("b", "", tl(x.r.left)), el("small", "", t("topp.profit")));
+    head.append(el("span", "m-rank", String(rank)), nm, pr);
+    const pair = el("div", "m-pair"), car = el("div", "m-sub m-car"), part = el("div", "m-sub m-part");
+    car.append(carPhoto(x), cap(t("upg.car"), u.kind === "ad" ? tl(u.ad.price) : t("topp.salvage", { v: tl(x.w.price) }), u.kind === "ad" ? (u.ad.city || "") + (u.ad.km ? " · " + nf(u.ad.km) + " km" : "") : (x.w.city || "")));
+    const names = x.kit.map((k) => k.tr);
+    part.append(partPhoto(x), cap(t("upg.parts", { p: pk.name }), tl(x.kitSum), names.join(", ")));
+    pair.append(car, el("span", "m-plus", "+"), part);
+    const links = el("div", "m-links"), l1 = el("span"), l2 = el("span");
+    l1.append(adLink(u.kind === "ad" ? u.ad.url : x.w.url, t("topp.toAd")));
+    const cb = compButton(x);
+    if (cb) l1.append(cb);
+    const k0 = x.kit.find((k) => k.ad && k.ad.url);
+    if (k0) l2.append(adLink(k0.ad.url, t("upg.partAd")));
+    links.append(l1, el("i"), l2);
+    const foot = el("div", "m-foot");
+    foot.append(el("span", "", t("upg.prem", { v: pct(u.premium * 100), n: u.pn })), el("span", "", t("topp.sale", { v: tl(x.r.sale) })), el("span", "", t("topp.capital", { v: tl(x.capital) })), el("span", "", t("upg.careful", { v: tl(x.careful) })));
+    li.append(head, pair, links, foot);
+    return li;
+  }
+
+  // Ett steg i topplistan som Ångra kan ta tillbaka: läget, sidan i varje läge och insatsen
+  function pushTopp() {
+    TP.hist = (TP.hist || []).concat([JSON.stringify({ mode: toppMode(), pg: TP.pg || {}, max: TP.max, maxU: TP.maxU })]).slice(-30);
+  }
+  // Bläddra en sida (d = 1 framåt, -1 bakåt); vid första eller sista sidan gungar listan bara till
+  function turn(d) {
+    const mode = toppMode(), count = Math.max(1, paginate(pool(mode)).length);
+    TP.pg = TP.pg || {};
+    const at = Math.min(Math.max(0, TP.pg[mode] | 0), count - 1), to = at + d;
+    if (to < 0 || to >= count) {
+      const g = $("#topp .topp-grid");
+      if (g) { g.classList.remove("edge-next", "edge-prev"); void g.offsetWidth; g.classList.add(d > 0 ? "edge-next" : "edge-prev"); }
+      return false;
+    }
+    pushTopp();
+    TP.pg[mode] = to;
+    saveTopp();
+    drawTopp(false, d);
+    return true;
+  }
+  /* Svep i sidled över topplistan: två fingrar på pekplattan (eller musens sidhjul) eller fingret på en pekskärm bläddrar en sida
+     per svep; piltangenterna gör detsamma när listan har fokus. Det lodräta scrollet är som vanligt, och webbläsaren går inte
+     bakåt eller framåt i historiken av svepet över listan. */
+  function toppSwipe(box) {
+    if (box.dataset.swipe) return;
+    box.dataset.swipe = "1";
+    let acc = 0, last = 0, lock = false;
+    box.addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return;
+      const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1, dx = e.deltaX * k, dy = e.deltaY * k;
+      if (Math.abs(dx) <= Math.abs(dy)) return;
+      if (e.target.closest && e.target.closest("dialog, select")) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - last > 350) { acc = 0; lock = false; }
+      last = now;
+      if (lock) return; // (en sida per svep: pekplattans utrullning bläddrar inte vidare)
+      acc += dx;
+      if (Math.abs(acc) >= 80) { lock = true; turn(acc > 0 ? 1 : -1); acc = 0; }
+    }, { passive: false });
+    let sx = 0, sy = 0, on = false;
+    box.addEventListener("touchstart", (e) => { if (e.touches.length !== 1) { on = false; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; on = true; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      const c = e.changedTouches[0];
+      if (!on || !c) return;
+      on = false;
+      const dx = c.clientX - sx, dy = c.clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    box.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target.closest && e.target.closest("input, select, textarea, dialog"))) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); turn(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+    });
+  }
+  function drawTopp(fresh, dir) {
     const box = $("#topp");
     if (!box) return;
+    toppSwipe(box);
     box.textContent = "";
+    const mode = toppMode(), upg = mode === "upg";
     const inner = el("div", "topp-in"), bar = el("div", "topp-bar"), info = el("div");
-    const h = el("h2", "", t("topp.t"));
+    const h = el("h2", "", t(upg ? "upg.t" : "topp.t"));
     h.id = "toppT";
-    const list = pool(), byId = new Map(list.map((x) => [x.id, x]));
-    if (!list.length) { info.append(h, el("p", "", t("topp.none"))); bar.append(info); inner.append(bar); box.append(inner); return; }
-    // (the page as it was left; a new set when the database changed under it)
-    if (!Array.isArray(TP.cur) || !TP.cur.length || TP.cur.some((id) => !byId.has(id))) { TP.seen = []; TP.hist = []; TP.round = 1; TP.cur = nextPage(list); saveTopp(); }
-    const nm = MATCH.models.length, nd = MATCH.damages.length;
-    info.append(h, el("p", "", t("topp.s", { cars: nm, dmg: nd, all: nm * nd })), el("p", "topp-round", t("topp.round", { r: TP.round || 1, seen: (TP.seen || []).length, all: list.length, d: MATCH.updated || "" })));
+    const list = MATCH ? pool(mode) : [], pages = paginate(list), count = Math.max(1, pages.length);
+    TP.pg = TP.pg || {};
+    const at = Math.min(Math.max(0, TP.pg[mode] | 0), count - 1);
+    TP.pg[mode] = at;
+    const date = upg ? (UPG && UPG.date) || "" : (WRECKS && WRECKS.date) || "";
+    if (upg) info.append(h, el("p", "", t("upg.s", { n: list.length })));
+    else info.append(h, el("p", "", t("topp.s", { n: WSTAT.priced + WSTAT.auct, p: WSTAT.priced, a: WSTAT.auct, d: date, g: tl(goal()) })));
+    info.append(el("p", "topp-round", t("topp.page", { p: at + 1, n: count, all: list.length, d: date })));
     const acts = el("div", "topp-acts");
+    const mx = el("label", "topp-max"), ms = el("select");
+    for (const v of MAXES) { const o = el("option", "", v ? tl(v) : t("topp.maxAll")); o.value = String(v); ms.append(o); }
+    ms.value = String(maxOf(mode) || 0);
+    ms.addEventListener("change", () => { pushTopp(); if (upg) TP.maxU = n(ms.value); else TP.max = n(ms.value); TP.pg[mode] = 0; saveTopp(); drawTopp(true); });
+    mx.append(el("span", "", t("topp.max")), ms);
+    // ‹ Sida 2 / 6 ›
+    const nav = el("div", "topp-nav"), prev = button("‹", "btn ghost", () => turn(-1)), next = button("›", "btn ghost", () => turn(1));
+    prev.setAttribute("aria-label", t("topp.prev")); prev.title = t("topp.prev");
+    next.setAttribute("aria-label", t("topp.next")); next.title = t("topp.next");
+    prev.disabled = at <= 0; next.disabled = at >= count - 1;
+    nav.append(prev, el("span", "topp-pn", (at + 1) + " / " + count), next);
     const more = button(t("topp.more"), "btn", async () => {
       more.disabled = true;
-      // (the database read again, so a change to it shows at once)
-      const mt = await getText("matches.json");
+      // (datan läses igen, så en ändring i den syns på en gång; sedan nästa sida, runt till den första)
+      const [mt, pj, wj, uj, cj] = await Promise.all([getText("matches.json"), getText("parts.json"), getText("wrecks.json"), getText("upgrades.json"), getText("comps.json")]);
+      try { if (cj) COMPS = JSON.parse(cj); } catch (_) {}
       try { if (mt) MATCH = JSON.parse(mt); } catch (_) {}
-      const pj = await getText("parts.json");
       try { if (pj) PARTS = JSON.parse(pj); } catch (_) {}
-      const now = pool();
-      TP.hist = (TP.hist || []).concat([TP.cur]).slice(-30);
-      TP.cur = nextPage(now);
-      TP.round = (TP.round || 1) + 1;
+      try { if (wj) WRECKS = JSON.parse(wj); } catch (_) {}
+      try { if (uj) UPG = JSON.parse(uj); } catch (_) {}
+      const c2 = Math.max(1, paginate(pool(mode)).length);
+      pushTopp();
+      TP.pg[mode] = ((TP.pg[mode] | 0) + 1) % c2;
       saveTopp();
-      drawTopp(true);
+      drawTopp(false, 1);
     });
     const undo = button(t("topp.undo"), "btn ghost", () => {
       if (!(TP.hist || []).length) return;
-      TP.cur = TP.hist.pop();
-      TP.round = Math.max(1, (TP.round || 1) - 1);
+      try { const s = JSON.parse(TP.hist.pop()); TP.mode = s.mode; TP.pg = s.pg || {}; TP.max = s.max; TP.maxU = s.maxU; } catch (_) {}
       saveTopp();
       drawTopp(true);
     });
     undo.disabled = !(TP.hist || []).length;
-    const mx = el("label", "topp-max"), ms = el("select");
-    for (const v of MAXES) { const o = el("option", "", v ? tl(v) : t("topp.maxAll")); o.value = String(v); ms.append(o); }
-    ms.value = String(n(TP.max) || 0);
-    ms.addEventListener("change", () => { TP.max = n(ms.value); TP.cur = []; saveTopp(); drawTopp(true); });
-    mx.append(el("span", "", t("topp.max")), ms);
-    acts.append(mx, more, undo);
+    // Uppgraderingar: till höger om Ångra, växlar mellan vraken och bilarna där paketdelar höjer priset
+    const up = button(t("upg.btn"), "btn ghost topp-upg", () => { pushTopp(); TP.mode = upg ? "vrak" : "upg"; saveTopp(); drawTopp(true); });
+    up.setAttribute("aria-pressed", String(upg));
+    up.title = t(upg ? "upg.off" : "upg.on");
+    acts.append(mx, nav, more, undo, up);
     bar.append(info, acts);
-    const ol = el("ol", "topp-grid" + (fresh ? " fresh" : ""));
-    TP.cur.map((id) => byId.get(id)).filter(Boolean).sort((a, b) => b.r.left - a.r.left).forEach((x, i) => ol.append(matchCard(x, i)));
-    inner.append(bar, ol, el("p", "note", tx(MATCH.about)));
-    if (PARTS && PARTS.m) inner.append(el("p", "note", t("topp.partsAbout", { n: Object.keys(PARTS.m).length, a: Object.keys(PARTS.ads || {}).length, d: PARTS.date || "" })));
+    const ol = el("ol", "topp-grid" + (dir > 0 ? " go-next" : dir < 0 ? " go-prev" : fresh ? " fresh" : ""));
+    ol.tabIndex = 0;
+    ol.setAttribute("aria-label", t("topp.swipe"));
+    const page = pages[at] || [];
+    page.forEach((x, i) => ol.append((upg ? upgCard : matchCard)(x, i, at * TOPN + i + 1)));
+    inner.append(bar);
+    if (!page.length) inner.append(el("p", "empty", t(!MATCH ? "topp.none" : upg ? "upg.none" : "topp.none2")));
+    else inner.append(ol);
+    // Prickarna under listan: en per sida, ett tryck går dit
+    if (count > 1) {
+      // (många sidor: ett fönster av prickar kring sidan du är på)
+      const dots = el("div", "topp-dots"), lo = Math.max(0, Math.min(at - 6, count - 13)), hi = Math.min(count, lo + 13);
+      for (let k = lo; k < hi; k++) {
+        const b = button("", "topp-dot" + (k === at ? " on" : ""), () => { if (k !== at) { pushTopp(); TP.pg[mode] = k; saveTopp(); drawTopp(false, k > at ? 1 : -1); } });
+        b.setAttribute("aria-label", t("topp.pageN", { p: k + 1 }));
+        if (k === at) b.setAttribute("aria-current", "page");
+        dots.append(b);
+      }
+      inner.append(dots);
+    }
+    inner.append(el("p", "note", t("topp.swipeHint")));
+    if (upg) inner.append(el("p", "note", tx(UPG && UPG.about)));
+    else {
+      inner.append(el("p", "note", tx(WRECKS && WRECKS.about) + (WRECKS && WRECKS.seen ? " " + t("topp.sorted", { seen: WRECKS.seen, ok: wrecksAll().length }) : "") + (WSTAT.loss ? " " + t("topp.lossN", { n: WSTAT.loss }) : "") + (WSTAT.gone ? " " + t("topp.goneN", { n: WSTAT.gone }) : "") + (WRECKS && WRECKS.notyet ? " " + t("topp.notyet", { n: WRECKS.notyet }) : "") + (WRECKS && WRECKS.checked ? " " + t("topp.checked", { v: when(WRECKS.checked) }) : "")));
+      if (PARTS && PARTS.m) inner.append(el("p", "note", t("topp.partsAbout", { n: Object.keys(PARTS.m).length, a: Object.keys(PARTS.ads || {}).length, d: PARTS.date || "" })));
+    }
     box.append(inner);
   }
 

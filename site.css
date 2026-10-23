@@ -316,3 +316,73 @@ textarea.msg:focus-visible { outline: 2px solid var(--amber); outline-offset: 0;
 .m-photo.m-link:hover img { filter: brightness(1.12); transform: scale(1.03); }
 .m-photo.m-link:hover figcaption { background: var(--amber); color: #111; }
 .m-ev-ph:hover img { filter: brightness(1.1); }
+
+/* ---------- Topplistan sida för sida: ‹ › och svep i sidled, prickarna, uppgraderingarna ---------- */
+.topp { overscroll-behavior-x: contain; }
+.topp-acts { flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.topp-grid { touch-action: pan-y; outline: none; }
+.topp-grid:focus-visible { outline: 2px solid var(--amber); outline-offset: 6px; border-radius: var(--r); }
+.topp-nav { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); }
+.topp-nav .btn { border: 0; padding: 6px 13px; font-size: 18px; line-height: 1; border-radius: 9px; }
+.topp-nav .btn:not(:disabled):hover { background: var(--surface-2); color: var(--amber-2); }
+.topp-pn { min-width: 52px; text-align: center; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.topp-upg[aria-pressed="true"] { border-color: var(--amber); color: var(--amber-2); background: rgba(255, 179, 64, 0.08); }
+.topp-dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 2px; flex-wrap: wrap; }
+.topp-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--axis); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.topp-dot:hover { background: var(--muted); transform: scale(1.25); }
+.topp-dot.on { background: var(--amber); width: 22px; border-radius: 5px; }
+.go-next .match { animation: m-next 0.38s ease-out both; animation-delay: calc(var(--i) * 18ms); }
+.go-prev .match { animation: m-prev 0.38s ease-out both; animation-delay: calc(var(--i) * 18ms); }
+@keyframes m-next { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+@keyframes m-prev { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+.edge-next { animation: edge-n 0.32s ease-out; }
+.edge-prev { animation: edge-p 0.32s ease-out; }
+@keyframes edge-n { 35% { transform: translateX(-10px); } }
+@keyframes edge-p { 35% { transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .go-next .match, .go-prev .match, .edge-next, .edge-prev { animation: none; } }
+/* (auktion: budtaket i bärnsten i stället för vinsten i grönt; uppgradering: en blå ton) */
+.m-auct .m-profit b { color: var(--amber-2); }
+.m-upg .m-rank { border-color: rgba(106, 168, 255, 0.4); }
+.m-upg:first-child .m-rank { background: var(--info); color: #06101f; }
+/* Ingen riktig bild: märket på en bricka med sidans logga */
+.m-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; background: radial-gradient(120% 90% at 30% 20%, rgba(255, 179, 64, 0.12), rgba(255, 179, 64, 0) 60%), #111318; text-align: center; }
+.m-logo .mark { width: 22px; height: 22px; flex: none; }
+.m-logo .mark::after { inset: 6px; background: #111318; }
+.m-logo b { font-family: var(--f-soft); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; color: var(--ink); }
+.m-logo small { font-size: 10.5px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-ev-q { color: var(--ink-2); font-style: italic; font-size: 12.5px; border-left: 2px solid var(--hair); padding-left: 8px; }
+.m-ev-warn { color: var(--amber-2); }
+/* Skadan i korthet och varje del den kräver, med sin egen annons */
+.m-dmg { position: relative; z-index: 2; margin: -2px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+.m-parts { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.m-parts li { font-size: 11px; line-height: 1.3; border: 1px solid var(--hair); border-radius: 6px; padding: 2px 6px; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+.m-parts li a { color: var(--amber-2); text-decoration: none; }
+.m-parts li a:hover { text-decoration: underline; }
+.m-parts li.m-est { color: var(--muted); border-style: dashed; }
+.m-ev-parts { margin: 4px 0 0; padding-left: 18px; }
+.m-ev-parts li { margin: 2px 0; }
+/* Länkkontrollen: meddelandet, en länk som kontrolleras och en som är borta */
+.hb-notice { position: fixed; left: 50%; bottom: 22px; z-index: 50; transform: translate(-50%, 20px); max-width: min(560px, calc(100vw - 32px)); padding: 10px 16px; border-radius: 12px; border: 1px solid var(--hair); background: rgba(21, 23, 28, 0.96); color: var(--ink); font-size: 13px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+.hb-notice[data-on="true"] { opacity: 1; transform: translate(-50%, 0); }
+.ad-checking { cursor: progress; opacity: 0.7; }
+a.ad-dead { color: var(--muted) !important; text-decoration: line-through; }
+.m-photo.ad-dead { filter: grayscale(1); opacity: 0.6; }
+.m-okat { color: var(--good); font-size: 11.5px; }
+/* Jämför: knappen på kortet och listan med riktiga annonser */
+.m-cmp { position: relative; z-index: 2; border: 1px solid rgba(106, 168, 255, 0.45); background: rgba(106, 168, 255, 0.08); color: #a9c9ff; border-radius: 999px; padding: 0 8px; font-size: 11.5px; line-height: 20px; cursor: pointer; white-space: nowrap; }
+.m-cmp:hover { background: rgba(106, 168, 255, 0.18); color: #d6e6ff; }
+.cmp h4 { margin: 14px 0 6px; font-size: 13.5px; color: var(--amber-2); }
+.cmp-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cmp-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 8px; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface-2); }
+.cmp-ph { display: block; width: 96px; height: 72px; border-radius: 7px; overflow: hidden; background: #111318; }
+.cmp-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cmp-b { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cmp-h { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.cmp-h b { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-tag { flex: none; font-size: 10.5px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--hair); color: var(--muted); }
+.cmp-tag.on { border-color: var(--good); color: var(--good); }
+.cmp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cmp-chips span { font-size: 11px; padding: 0 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); color: var(--ink-2); }
+.cmp-f { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 11.5px; }
+.cmp-p { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cmp-ok { color: var(--good); }

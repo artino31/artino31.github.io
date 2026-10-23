@@ -1,6 +1,10 @@
-# Netlify publicerar mappen som den är: ingen byggsteg, ingen kod på servern
+# Netlify publicerar mappen som den är (inget byggsteg). Den enda koden på servern är länkkontrollen
+# (netlify/functions/check.mjs): finns annonsen kvar innan sidan öppnar den
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
 
 # Priserna och växelkursen hämtas alltid färska
 [[headers]]
