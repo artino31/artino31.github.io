@@ -553,6 +553,7 @@
   }
   const evl = (a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
   const adLink = (url, label) => { const a = evl(Object.assign(el("a", "", label || t("topp.ev.ad")), { href: url })); if (DEAD[url]) { a.classList.add("ad-dead"); a.title = t("ad.gone"); } return a; };
+  const cap = (v) => (v ? v.charAt(0).toLocaleUpperCase(lang === "tr" ? "tr" : "sv") + v.slice(1) : v);
   const adThumb = (ad, alt) => { if (!ad || !ad.img) return null; const a = adLink(ad.url, ""); a.textContent = ""; a.className = "pt-thumb"; const im = el("img"); im.src = ad.img.replace("/thumbs/", "/view/"); const t0 = ad.img; im.addEventListener("error", () => { if (im.src !== t0) im.src = t0; else a.remove(); }, { once: false }); im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; a.append(im); return a; };
   function dialog() {
     let dlg = $("#mDlg");
@@ -640,7 +641,7 @@
         if (p.ev && p.ev.ad) {
           li2.className = "pc";
           const ad = p.ev.ad, th = adThumb(ad, nm2), tx2 = el("div", "pc-t");
-          const hd = el("div", "pc-h"); hd.append(el("span", "pc-n", lang === "tr" ? p.tr : p.sv), el("b", "pc-p", tl(p.p)));
+          const hd = el("div", "pc-h"); hd.append(el("span", "pc-n", cap(lang === "tr" ? p.tr : p.sv)), el("b", "pc-p", tl(p.p)));
           const meta = el("div", "pc-m", (p.ev.n > 1 ? t("topp.ev.cm", { n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max) }) : t("topp.ev.c1")) + " · " + (ad.city || "–"));
           const ttl = el("div", "pc-d", ad.title);
           tx2.append(hd, meta, ttl);
@@ -854,7 +855,7 @@
     if (w.need && w.need.length) {
       plist = el("ul", "m-parts");
       for (const p of x.parts) {
-        const li2 = el("li", p.ev ? "" : "m-est"), nm2 = (lang === "tr" ? p.tr : p.sv) + " " + tl(p.p);
+        const li2 = el("li", p.ev ? "" : "m-est"), nm2 = cap(lang === "tr" ? p.tr : p.sv) + " " + tl(p.p);
         if (p.ev && p.ev.ad) li2.append(...[adThumb(p.ev.ad, nm2)].filter(Boolean), adLink(p.ev.ad.url, nm2 + " ↗")); else li2.append(el("span", "", nm2 + " · " + t("topp.estShort")));
         plist.append(li2);
       }
