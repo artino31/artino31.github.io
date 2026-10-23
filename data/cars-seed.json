@@ -1,0 +1,15 @@
+{
+  "about": "Exempelbilen från din egen beskrivning (22 oktober 2026). Läggs in i Mina bilar första gången sidan öppnas; inköpspriset är härlett och ska ändras till det verkliga.",
+  "cars": [
+    {
+      "id": "corsa-2016", "example": true,
+      "name": "Opel Corsa 1.6", "year": "2016", "plate": "", "status": "salu", "damage": "kaza", "km": "", "heavy": false,
+      "market": "1000000", "months": 1, "rate": "", "deadline": "",
+      "bid": "480000", "commission": "0", "vat": "0", "vatIncl": true, "tow": "", "ekspertizBuy": "",
+      "parts": [{ "n": "", "p": "" }], "labor": "160000", "paint": "", "other": "",
+      "notaryBuy": "", "inspection": "", "insurance": "", "mtv": "", "storage": "",
+      "listing": "", "notarySell": "", "ekspertizSell": "", "salePrice": "800000",
+      "taxMode": "privat", "saleVat": 20, "fixVatIn": true, "fixedYear": 40000, "carsYear": 12
+    }
+  ]
+}

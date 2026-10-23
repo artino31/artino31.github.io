@@ -1,0 +1,9 @@
+# Netlify publicerar mappen som den är: ingen byggsteg, ingen kod på servern
+[build]
+  publish = "."
+
+# Priserna och växelkursen hämtas alltid färska
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

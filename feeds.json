@@ -1,0 +1,7 @@
+{
+  "about": "Växelkursen för kalkylen: Turkiets centralbanks (TCMB) dagliga kurser, hämtade av Serenity en gång per dygn.",
+  "every": 24,
+  "feeds": [
+    { "id": "kur", "url": "https://www.tcmb.gov.tr/kurlar/today.xml", "out": "data/kur.xml" }
+  ]
+}

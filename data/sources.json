@@ -1,0 +1,2126 @@
+{
+ "updated": "2026-10-23",
+ "about": "Kanaler, sökningar, avgifter och regler för skadebilar i Turkiet, kontrollerade 22–23 oktober 2026.",
+ "cityCodes": {
+  "hatay": "31",
+  "adana": "1",
+  "osmaniye": "80",
+  "gaziantep": "27",
+  "kahramanmaras": "46"
+ },
+ "buy": [
+  {
+   "name": "AXA Sigorta · Hasarlı Oto Pazarı",
+   "kind": "insurer",
+   "url": "https://www.hasarliotopazari.com/hasarliotopazari/VehicleListNoLogin.aspx",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://www.hasarliotopazari.com/hasarliotopazari/VehicleListNoLogin.aspx",
+    "sortAsc": false
+   },
+   "who": {
+    "sv": "Privatpersoner och företag. Registrera dig på sajten och sätt in 50 000 ₺ i återbetalbar deposition (kontonumret står bara på AXA:s egen registreringssida).",
+    "tr": "Bireysel ve kurumsal. Sitede kayıt olun ve 50.000 ₺ iade edilebilir geçici teminat yatırın (IBAN sadece AXA'nın kendi kayıt sayfasında yazar)."
+   },
+   "fees": {
+    "sv": "Ingen medlemsavgift. Köparen betalar parkering och expertarvode från skadedagen. Moms 1 % på personbilar och 20 % på lätta lastbilar när säljaren är ett företag.",
+    "tr": "Üyelik ücreti yok. Hasar tarihinden itibaren otopark ve eksper ücretleri alıcıya aittir. Satıcı şirketse KDV binekte %1, hafif ticaride %20."
+   },
+   "howto": {
+    "sv": "Slutna anbud online, bindande i 7 dagar. Vinnaren betalar allt inom 7 dagar och hämtar bilen. Se bilen på plats först: drar du dig ur förlorar du depositionen och kontot stängs. Listan syns utan inloggning; filtrera på sidan.",
+    "tr": "Online kapalı teklif, 7 gün bağlayıcı. Kazanan 7 gün içinde tamamını öder ve aracı teslim alır. Önce aracı yerinde görün: vazgeçerseniz teminat yanar, hesap kapanır. Liste girişsiz görünür; sayfada filtreleyin."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "Sompo Sigorta",
+   "kind": "insurer",
+   "url": "https://www.somposigorta.com.tr/",
+   "public": false,
+   "verified": false,
+   "note": {
+    "sv": "Sompos egen vrakportal finns inte längre. Deras bilar säljs troligen via e-Sovtaj (Cesar Group) och mellanled som Pert Dünyası, men Sompo har inte bekräftat det. Fråga Sompo vilken kanal som gäller nu.",
+    "tr": "Sompo'nun kendi pert portalı artık yok. Araçları büyük olasılıkla e-Sovtaj (Cesar Group) ve Pert Dünyası gibi aracılar üzerinden satılıyor; Sompo bunu doğrulamadı. Güncel kanalı Sompo'ya sorun."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "ENKA (en-ka.com.tr)",
+   "kind": "aggregator",
+   "url": "https://en-ka.com.tr/",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://en-ka.com.tr/",
+    "sortAsc": false
+   },
+   "who": {
+    "sv": "Privatpersoner och företag: två av ENKA:s blanketter bestyrkta hos notarie, originalen skickas till Istanbul, inloggningen kommer med sms. Cirka 40 försäkringsbolag (Anadolu, Allianz, AXA, HDI, Türkiye Sigorta, Ray, Quick, Neova m.fl.), inte Sompo.",
+    "tr": "Bireysel ve kurumsal: ENKA'nın iki formu noterden onaylanır, asılları İstanbul'a gönderilir, giriş bilgisi SMS ile gelir. Yaklaşık 40 sigorta şirketi (Anadolu, Allianz, AXA, HDI, Türkiye Sigorta, Ray, Quick, Neova vb.), Sompo yok."
+   },
+   "fees": {
+    "sv": "7 500 ₺ per år för öppna auktioner. Slutna auktioner: 80 000 ₺ i återbetalbar deposition och 9 600 ₺ per vunnen bil under 150 000 ₺, annars 19 495 ₺. Moms, notarie och parkering tillkommer.",
+    "tr": "Açık ihale için yıllık 7.500 ₺. Kapalı ihale: 80.000 ₺ iade edilebilir teminat; kazanılan araç başına 150.000 ₺ altı 9.600 ₺, üstü 19.495 ₺. KDV, noter ve otopark ayrıca."
+   },
+   "howto": {
+    "sv": "Öppna auktioner varje dag (över 300 bilar, slutligt köp) och slutna anbud över cirka tre dagar. Bilarna står i Istanbul och Ankara: räkna in bärgningen till Hatay.",
+    "tr": "Her gün açık ihale (300'den fazla araç, kesin satış) ve yaklaşık üç gün süren kapalı ihale. Araçlar İstanbul ve Ankara'da: Hatay'a çekici masrafını hesaba katın."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "Autogong",
+   "kind": "aggregator",
+   "url": "https://autogong.com/",
+   "public": false,
+   "verified": false,
+   "search": {
+    "pattern": "https://autogong.com/",
+    "sortAsc": false
+   },
+   "who": {
+    "sv": "Över 50 försäkringsbolag. Alla bilar syns bara för registrerade företag (även enskild firma): 20 000 ₺ plus revers på 500 000 ₺ eller bankgaranti på 100 000 ₺. Privatperson: 10 000 ₺ och bara 250–350 bilar. Villkor från januari 2025, kontrollera.",
+    "tr": "50'den fazla sigorta şirketi. Tüm araçları sadece vergi mükellefleri görür (şahıs şirketi dahil): 20.000 ₺ + 500.000 ₺ senet veya 100.000 ₺ teminat mektubu. Bireysel: 10.000 ₺, sadece 250-350 araç. Ocak 2025 şartları, kontrol edin."
+   },
+   "fees": {
+    "sv": "Drar du dig ur en vunnen bil betalar du förlusten plus två extra avgifter; sen betalning kostar 5 % ränta per månad. Avtalet förbjuder automatisk hämtning.",
+    "tr": "Kazanılan araçtan vazgeçerseniz zarar artı iki ek hizmet bedeli ödenir; geç ödemede aylık %5 faiz. Sözleşme otomatik veri çekmeyi yasaklar."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "e-Sovtaj (Cesar Group)",
+   "kind": "aggregator",
+   "url": "https://www.e-sovtaj.com.tr/ESP/Landing",
+   "public": false,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.e-sovtaj.com.tr/ESP/Landing",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Cesar Groups vrakportal med slutna och sedan öppna auktioner, troligen Sompos kanal (inte bekräftat). Medlemskap krävs; avgifterna publiceras inte, så fråga innan du går med.",
+    "tr": "Cesar Group'un sovtaj portalı: önce kapalı, sonra açık ihale; büyük olasılıkla Sompo'nun kanalı (doğrulanmadı). Üyelik zorunlu; ücretler yayınlanmıyor, katılmadan önce sorun."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "Pert Dünyası",
+   "kind": "aggregator",
+   "url": "https://www.pertdunyasi.com/",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://www.pertdunyasi.com/advert/Index?showcaseType=0",
+    "sortAsc": false
+   },
+   "who": {
+    "sv": "Privatpersoner och företag: avtalet begärs via WhatsApp och originalen skickas till İzmir. För att buda krävs en återbetalbar deposition (beloppet publiceras inte).",
+    "tr": "Bireysel ve kurumsal: sözleşme WhatsApp'tan istenir, asılları İzmir'e gönderilir. Teklif için iade edilebilir cayma bedeli gerekir (tutar yayınlanmıyor)."
+   },
+   "fees": {
+    "sv": "Ingen medlemsavgift. Per vunnen bil: dossieravgift, serviceavgift, notarie och ombud, plus 0,2 % av kaskovärdet i notarieavgift utan yetki belgesi.",
+    "tr": "Üyelik ücreti yok. Kazanılan araç başına dosya masrafı, hizmet bedeli, noter ve müşavirlik; yetki belgesi yoksa kasko değerinin binde ikisi noter harcı."
+   },
+   "howto": {
+    "sv": "Mellanled som lägger ut bilar från ENKA, Autogong och e-Sovtaj (även Sompo). Betala inom tre dagar; överlåtelsen görs i Istanbul. De flesta bilar har ağır hasar-registrering, och 'hurda belgeli' kan aldrig registreras igen.",
+    "tr": "ENKA, Autogong ve e-Sovtaj araçlarını (Sompo dahil) yeniden listeleyen aracı. 3 gün içinde ödeme; devir İstanbul'da. Çoğu araç ağır hasar kayıtlı; 'hurda belgeli' araçlar asla trafiğe çıkamaz."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "Otopert",
+   "kind": "aggregator",
+   "url": "https://www.otopert.com.tr/",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://www.otopert.com.tr/",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Öppna och slutna auktioner av medel och svårt skadade bilar, mest dyrare märken. Deposition krävs (beloppet publiceras inte).",
+    "tr": "Orta ve ağır hasarlı araçların açık ve kapalı ihaleleri, çoğunlukla üst segment. Teminat gerekir (tutar yayınlanmıyor)."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "arabam.com · hasarlı araçlar",
+   "kind": "marketplace",
+   "url": "https://www.arabam.com/ikinci-el/hasarli-araclar",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://www.arabam.com/ikinci-el/hasarli-araclar/otomobil[/{make-}][-{model-}]?sort=price.asc[&city={city!}][&minYear={yearMin}][&maxYear={yearMax}][&maxPrice={maxPrice}][&searchText={damage}]",
+    "cities": {
+     "hatay": "31",
+     "adana": "1",
+     "osmaniye": "80",
+     "gaziantep": "27",
+     "kahramanmaras": "46"
+    },
+    "cityJoin": "&city="
+   },
+   "who": {
+    "sv": "Alla: kontakta säljaren direkt, ingen deposition.",
+    "tr": "Herkes: satıcıyla doğrudan görüşülür, teminat yok."
+   },
+   "note": {
+    "sv": "Kategorin har krockskadade, çekme belgeli och hurda belgeli bilar: läs annonsen. Kolla TRAMER (sms 'HASAR PLAKA' till 5664) innan du åker.",
+    "tr": "Kategoride kazalı, çekme belgeli ve hurda belgeli araçlar var: ilanı okuyun. Yola çıkmadan TRAMER sorgulayın (5664'e 'HASAR PLAKA' SMS)."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "arabam.com · motor arızalı",
+   "kind": "marketplace",
+   "url": "https://www.arabam.com/ikinci-el/otomobil",
+   "public": true,
+   "verified": true,
+   "search": {
+    "pattern": "https://www.arabam.com/ikinci-el/otomobil[/{make-}][-{model-}]?sort=price.asc&searchText={damage}[&city={city!}][&minYear={yearMin}][&maxYear={yearMax}][&maxPrice={maxPrice}]",
+    "cities": {
+     "hatay": "31",
+     "adana": "1",
+     "osmaniye": "80",
+     "gaziantep": "27",
+     "kahramanmaras": "46"
+    },
+    "cityJoin": "&city=",
+    "when": [
+     "motor",
+     "both"
+    ]
+   },
+   "note": {
+    "sv": "Bilar med motorskador ligger ofta bland vanliga bilar: sökordet 'motor arızalı' hittar dem.",
+    "tr": "Motor arızalı araçlar çoğunlukla normal otomobil ilanlarında: 'motor arızalı' aramasıyla bulunur."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "sahibinden.com · hasarlı araçlar",
+   "kind": "marketplace",
+   "url": "https://www.sahibinden.com/hasarli-araclar",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.sahibinden.com/hasarli-araclar-otomobil[-{make-}][-{model-}][/{city}]?sorting=price_asc[&a5_min={yearMin}][&a5_max={yearMax}][&price_max={maxPrice}][&query_text={damage}]",
+    "cities": {
+     "hatay": "hatay",
+     "adana": "adana",
+     "osmaniye": "osmaniye",
+     "gaziantep": "gaziantep",
+     "kahramanmaras": "kahramanmaras"
+    }
+   },
+   "who": {
+    "sv": "Alla: kontakta säljaren. Störst utbud i Turkiet.",
+    "tr": "Herkes: satıcıyla görüşülür. Türkiye'nin en geniş seçeneği."
+   },
+   "note": {
+    "sv": "Kategori och ort är kontrollerade; sortering och filter är sajtens vanliga men kunde inte provas (inloggning krävs utanför Turkiet). Sajten förbjuder automatisk hämtning.",
+    "tr": "Kategori ve il doğrulandı; sıralama ve filtreler sitenin olağan parametreleri ama Türkiye dışından giriş gerektiği için denenemedi. Site otomatik veri çekmeyi yasaklar."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "sahibinden.com · motor arızalı",
+   "kind": "marketplace",
+   "url": "https://www.sahibinden.com/otomobil",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.sahibinden.com/{make-}[-{model-}][/{city}]?sorting=price_asc&query_text={damage}[&a5_min={yearMin}][&a5_max={yearMax}][&price_max={maxPrice}]",
+    "cities": {
+     "hatay": "hatay",
+     "adana": "adana",
+     "osmaniye": "osmaniye",
+     "gaziantep": "gaziantep",
+     "kahramanmaras": "kahramanmaras"
+    },
+    "when": [
+     "motor",
+     "both"
+    ]
+   },
+   "note": {
+    "sv": "Motorskadade bilar bland vanliga bilannonser, lägsta pris först (ej provat).",
+    "tr": "Normal ilanlar arasında motor arızalı araçlar, en düşük fiyat önce (denenmedi)."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "sahibinden.com · çekme belgeli / pert kayıtlı",
+   "kind": "private",
+   "url": "https://www.sahibinden.com/otomobil",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.sahibinden.com/{make-}[-{model-}][/{city}]?sorting=price_asc&query_text=%C3%A7ekme+belgeli[&a5_min={yearMin}][&a5_max={yearMax}][&price_max={maxPrice}]",
+    "cities": {
+     "hatay": "hatay",
+     "adana": "adana",
+     "osmaniye": "osmaniye",
+     "gaziantep": "gaziantep",
+     "kahramanmaras": "kahramanmaras"
+    }
+   },
+   "note": {
+    "sv": "Skadade bilar som privatpersoner och gallerier säljer direkt, utan auktion: sökordet 'çekme belgeli' hittar avregistrerade vrak, ej provat.",
+    "tr": "Müzayede olmadan doğrudan bireylerin ve galerilerin sattığı hasarlı araçlar: 'çekme belgeli' araması, denenmedi."
+   },
+   "checked": "2026-10-23"
+  },
+  {
+   "name": "sahibinden.com · kazalı / ağır hasarlı",
+   "kind": "private",
+   "url": "https://www.sahibinden.com/otomobil",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.sahibinden.com/{make-}[-{model-}][/{city}]?sorting=price_asc&query_text=kazal%C4%B1[&a5_min={yearMin}][&a5_max={yearMax}][&price_max={maxPrice}]",
+    "cities": {
+     "hatay": "hatay",
+     "adana": "adana",
+     "osmaniye": "osmaniye",
+     "gaziantep": "gaziantep",
+     "kahramanmaras": "kahramanmaras"
+    }
+   },
+   "note": {
+    "sv": "Privata annonser där säljaren själv skriver 'kazalı' (krockad); lägsta pris först, ej provat.",
+    "tr": "Satıcının kendisinin 'kazalı' yazdığı bireysel ilanlar; en düşük fiyat önce, denenmedi."
+   },
+   "checked": "2026-10-23"
+  },
+  {
+   "name": "arabam.com · çekme belgeli",
+   "kind": "private",
+   "url": "https://www.arabam.com/ikinci-el/otomobil",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.arabam.com/ikinci-el/otomobil[/{make-}][-{model-}]?sort=price.asc&searchText=%C3%A7ekme+belgeli[&city={city!}][&minYear={yearMin}][&maxYear={yearMax}][&maxPrice={maxPrice}]",
+    "cities": {
+     "hatay": "31",
+     "adana": "1",
+     "osmaniye": "80",
+     "gaziantep": "27",
+     "kahramanmaras": "46"
+    },
+    "cityJoin": "&city="
+   },
+   "note": {
+    "sv": "Avregistrerade skadebilar bland vanliga annonser, direkt från ägare och gallerier.",
+    "tr": "Normal ilanlar arasında çekme belgeli hasarlı araçlar; sahibinden ve galeriden."
+   },
+   "checked": "2026-10-23"
+  },
+  {
+   "name": "Facebook Marketplace",
+   "kind": "private",
+   "url": "https://www.facebook.com/marketplace/",
+   "public": false,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.facebook.com/marketplace/search/?query=hasarl%C4%B1[%20{make}][%20{model}]",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Privata säljare och småhandlare, ofta billigare och utan avgifter. Kräver Facebook-inloggning; sorteringen väljer du själv. Var försiktig med förskott: betala först när du sett bilen och handlingarna.",
+    "tr": "Bireysel satıcılar ve küçük esnaf, çoğu zaman daha ucuz. Facebook girişi gerekir; sıralamayı kendiniz seçersiniz. Aracı ve evrakı görmeden ön ödeme yapmayın."
+   },
+   "checked": "2026-10-23"
+  },
+  {
+   "name": "Google · hasarlı satılık Hatay",
+   "kind": "private",
+   "url": "https://www.google.com/",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://www.google.com/search?q=hasarl%C4%B1[+{make+}][+{model+}]+sat%C4%B1l%C4%B1k+Hatay",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Fångar små gallerier, lokala sajter och sociala inlägg som marknadsplatserna missar.",
+    "tr": "Pazar yerlerinin kaçırdığı küçük galerileri, yerel siteleri ve sosyal medya paylaşımlarını yakalar."
+   },
+   "checked": "2026-10-23"
+  },
+  {
+   "name": "Yandex · hasarlı satılık Hatay",
+   "kind": "private",
+   "url": "https://yandex.com.tr/",
+   "public": true,
+   "verified": false,
+   "search": {
+    "pattern": "https://yandex.com.tr/search/?text=hasarl%C4%B1[+{make+}][+{model+}]+sat%C4%B1l%C4%B1k+Hatay",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Samma sökning hos Yandex, som ofta visar andra lokala annonser än Google.",
+    "tr": "Aynı arama Yandex'te; çoğu zaman Google'dan farklı yerel ilanlar çıkar."
+   },
+   "checked": "2026-10-23"
+  }
+ ],
+ "sell": [
+  {
+   "name": "sahibinden.com",
+   "url": "https://www.sahibinden.com/",
+   "verified": true,
+   "compare": {
+    "pattern": "https://www.sahibinden.com/{make-}[-{model-}][/{city}]?sorting=price_asc[&a5_min={yearMin}][&a5_max={yearMax}]",
+    "cities": {
+     "hatay": "hatay",
+     "adana": "adana",
+     "osmaniye": "osmaniye",
+     "gaziantep": "gaziantep",
+     "kahramanmaras": "kahramanmaras"
+    }
+   },
+   "fees": {
+    "sv": "Privat: bilannons 2 999–4 799 ₺ beroende på priset (fler annonser kostar mer), i kategorin skadade bilar 1 579 ₺. Handlare köper butikspaket per provins.",
+    "tr": "Bireysel: vasıta ilanı fiyata göre 2.999-4.799 ₺ (sonraki ilanlar daha pahalı), hasarlı araç kategorisinde 1.579 ₺. Galeriler il bazında mağaza paketi alır."
+   },
+   "note": {
+    "sv": "Ange ağır hasar-registreringen och TRAMER-beloppet ärligt; annars riskerar du klagomål och rättsliga krav. Sökningen för jämförelse är inte provad.",
+    "tr": "Ağır hasar kaydını ve TRAMER tutarını açıkça yazın; aksi halde şikâyet ve hukuki risk doğar. Karşılaştırma araması denenmedi."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "arabam.com",
+   "url": "https://www.arabam.com/",
+   "verified": true,
+   "compare": {
+    "pattern": "https://www.arabam.com/ikinci-el/otomobil[/{make-}][-{model-}]?sort=price.asc[&city={city!}][&minYear={yearMin}][&maxYear={yearMax}]",
+    "cities": {
+     "hatay": "31",
+     "adana": "1",
+     "osmaniye": "80",
+     "gaziantep": "27",
+     "kahramanmaras": "46"
+    },
+    "cityJoin": "&city="
+   },
+   "fees": {
+    "sv": "Gratis annons i upp till 60 dagar (kampanj i oktober 2026). 'Trink': arabam köper bilen samma dag efter besiktning, men under marknadspriset.",
+    "tr": "60 güne kadar ücretsiz ilan (Ekim 2026 kampanyası). 'Trink': arabam aracı ekspertiz sonrası aynı gün alır, ama piyasanın altında."
+   },
+   "note": {
+    "sv": "Annonsen har fältet 'Ağır Hasarlı' ja/nej: fyll i det ärligt.",
+    "tr": "İlanda 'Ağır Hasarlı' Evet/Hayır alanı var: doğru doldurun."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "Facebook Marketplace",
+   "url": "https://www.facebook.com/marketplace/category/vehicles",
+   "verified": false,
+   "compare": {
+    "pattern": "https://www.facebook.com/marketplace/category/vehicles?query={q}&sortBy=price_ascend&exact=false[&minYear={yearMin}][&maxYear={yearMax}]"
+   },
+   "fees": {
+    "sv": "Gratis för privatpersoner.",
+    "tr": "Bireysel için ücretsiz."
+   },
+   "note": {
+    "sv": "Störst risk för bedrägeri: ta aldrig emot eller betala handpenning (kapora) i förskott. Ställ in Hatay som plats på sidan.",
+    "tr": "Dolandırıcılık riski en yüksek: kapora isteklerine dikkat edin. Sayfada konumu Hatay yapın."
+   },
+   "checked": "2026-10-22"
+  },
+  {
+   "name": "letgo",
+   "url": "https://www.letgo.com/",
+   "verified": false,
+   "compare": {
+    "pattern": "https://www.letgo.com/arama?query_text={q+}",
+    "sortAsc": false
+   },
+   "fees": {
+    "sv": "Grundannons gratis, synlighet kostar. letgo oto+ ger ett direktbud efter besiktning.",
+    "tr": "Temel ilan ücretsiz, öne çıkarma ücretli. letgo oto+ ekspertiz sonrası anında teklif verir."
+   },
+   "note": {
+    "sv": "Populärt för billigare bilar; sortera på pris och ställ in Hatay på sidan.",
+    "tr": "Daha ucuz araçlar için popüler; sayfada fiyata göre sıralayın ve konumu Hatay yapın."
+   },
+   "checked": "2026-10-22"
+  }
+ ],
+ "parts": [
+  {
+   "name": "n11",
+   "kind": "new",
+   "url": "https://www.n11.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.n11.com/arama?q={q}&srt=PRICE_LOW",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Lägsta pris först. Billiga tillbehör hamnar överst: sök exakt och filtrera på Otomotiv > Yedek Parça.",
+    "tr": "En düşük fiyat önce. Ucuz aksesuarlar üstte çıkar: tam arayın ve Otomotiv > Yedek Parça filtresini kullanın."
+   },
+   "shipping": {
+    "sv": "Frakt enligt säljaren, ofta gratis; 14 dagars ångerrätt.",
+    "tr": "Kargo satıcıya göre, çoğu ücretsiz; 14 gün cayma hakkı."
+   }
+  },
+  {
+   "name": "Amazon.com.tr",
+   "kind": "new",
+   "url": "https://www.amazon.com.tr/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.amazon.com.tr/s?k={q}&s=price-asc-rank",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Lägsta pris först; sök gärna på OEM-nummer.",
+    "tr": "En düşük fiyat önce; OEM numarasıyla arayın."
+   },
+   "shipping": {
+    "sv": "Snabb leverans och fri retur på det Amazon säljer själv.",
+    "tr": "Amazon'un kendi sattıklarında hızlı teslimat ve ücretsiz iade."
+   }
+  },
+  {
+   "name": "Hepsiburada",
+   "kind": "new",
+   "url": "https://www.hepsiburada.com/oto-yedek-parcalar-c-20003812",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.hepsiburada.com/ara?q={q}&siralama=artanfiyat",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Lägsta pris först. Filtrera på Oto Aksesuar > Oto Yedek Parça.",
+    "tr": "En düşük fiyat önce. Oto Aksesuar > Oto Yedek Parça filtresini kullanın."
+   },
+   "shipping": {
+    "sv": "Frakt enligt säljaren; minst 14 dagars ångerrätt.",
+    "tr": "Kargo satıcıya göre; en az 14 gün cayma hakkı."
+   }
+  },
+  {
+   "name": "Trendyol",
+   "kind": "new",
+   "url": "https://www.trendyol.com/",
+   "verified": false,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.trendyol.com/sr?q={q}&sst=PRICE_BY_ASC",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Sorteringen på lägsta pris accepteras men kunde inte provas från Sverige; öppna från Turkiet.",
+    "tr": "En düşük fiyat sıralaması kabul ediliyor ama Türkiye dışından denenemedi."
+   },
+   "shipping": {
+    "sv": "Frakt enligt säljaren; minst 14 dagars ångerrätt.",
+    "tr": "Kargo satıcıya göre; en az 14 gün cayma hakkı."
+   }
+  },
+  {
+   "name": "Pazarama",
+   "kind": "new",
+   "url": "https://www.pazarama.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.pazarama.com/arama?q={q}&siralama=artan-fiyat",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Lägsta pris först. Färre delar än de stora.",
+    "tr": "Artan fiyata göre. Büyüklere göre daha az parça."
+   },
+   "shipping": {
+    "sv": "Säljarens frakt, ofta gratis.",
+    "tr": "Satıcı kargosu, çoğu ücretsiz."
+   }
+  },
+  {
+   "name": "Akakçe",
+   "kind": "compare",
+   "url": "https://www.akakce.com/",
+   "verified": false,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.akakce.com/arama/?q={q}",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Prisjämförelse: köpet sker hos butiken. Sortera på 'En düşük fiyat' på sidan.",
+    "tr": "Fiyat karşılaştırma: alışveriş bağlantılı mağazada. Sayfada 'En düşük fiyat'a göre sıralayın."
+   }
+  },
+  {
+   "name": "Cimri",
+   "kind": "compare",
+   "url": "https://www.cimri.com/",
+   "verified": false,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.cimri.com/arama?q={q}",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Prisjämförelse med få karossdelar; sortera på pris på sidan.",
+    "tr": "Fiyat karşılaştırma, kaporta parçası az; sayfada fiyata göre sıralayın."
+   }
+  },
+  {
+   "name": "otocikma.com",
+   "kind": "used",
+   "url": "https://www.otocikma.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.otocikma.com/cikma-parca-ilan-ara?kelime={q}&order=priceAsc",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Çıkmacı-firmor i hela Turkiet, lägsta pris först (annonser utan pris, 'Pazarlık', kommer först). Sök på OEM-nummer.",
+    "tr": "Türkiye genelinde çıkmacı firmalar, en düşük fiyat önce ('Pazarlık' ilanlar önce gelir). OEM numarasıyla arayın."
+   },
+   "shipping": {
+    "sv": "Frakt; valfritt spärrkonto (GET): pengarna betalas ut först när delen kommit.",
+    "tr": "Kargo; isteğe bağlı GET güvenli ödeme: para parça ulaşınca satıcıya geçer."
+   }
+  },
+  {
+   "name": "parcailani.com",
+   "kind": "used",
+   "url": "https://www.parcailani.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.parcailani.com/?s={q}&post_type=ilan&sirala=fiyat_artan",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Ny sajt (2025) med färre annonser; kan filtreras på Hatay.",
+    "tr": "Yeni site (2025), ilan sayısı az; Hatay'a göre filtrelenebilir."
+   },
+   "shipping": {
+    "sv": "Frakt och betalning avtalas med säljaren; betala aldrig i förskott utan spärrkonto.",
+    "tr": "Kargo ve ödeme satıcıyla anlaşılır; güvenli ödeme olmadan asla peşin ödemeyin."
+   }
+  },
+  {
+   "name": "otocikma.com · çıkma motor",
+   "kind": "used",
+   "url": "https://www.otocikma.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.otocikma.com/cikma-parca-ilan-ara?kelime={q+}+komple+motor&order=priceAsc",
+    "sortAsc": true,
+    "when": [
+     "engine"
+    ]
+   },
+   "note": {
+    "sv": "Hela motorer, lägsta pris först. Be om video när motorn går, km, motorkod och garanti, och matcha motorkoden. Priser som 170 ₺ är platshållare.",
+    "tr": "Komple motorlar, en düşük fiyat önce. Çalışma videosu, km, motor kodu ve garanti isteyin; motor kodunu eşleştirin. 170 ₺ gibi fiyatlar gerçek değildir."
+   },
+   "shipping": {
+    "sv": "Skickas med fraktfirma eller hämtas; spärrkonto (GET) går att välja.",
+    "tr": "Ambar/nakliye ile gönderilir veya teslim alınır; GET güvenli ödeme seçilebilir."
+   }
+  },
+  {
+   "name": "sahibinden.com · yedek parça",
+   "kind": "used",
+   "url": "https://www.sahibinden.com/yedek-parca-aksesuar-donanim-tuning",
+   "verified": false,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.sahibinden.com/yedek-parca-aksesuar-donanim-tuning?query_text={q}&sorting=price_asc",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Störst utbud av çıkma-delar, lägsta pris först. Kräver inloggning utanför Turkiet, så sökningen kunde inte provas.",
+    "tr": "En geniş çıkma parça seçeneği, en düşük fiyat önce. Türkiye dışından giriş gerektiği için arama denenemedi."
+   },
+   "shipping": {
+    "sv": "Ofta frakt mot postförskott; 'Param Güvende' spärrkonto på vissa annonser.",
+    "tr": "Çoğunlukla alıcı ödemeli kargo; bazı ilanlarda 'Param Güvende'."
+   }
+  },
+  {
+   "name": "arabam.com · yedek parça",
+   "kind": "used",
+   "url": "https://www.arabam.com/ikinci-el/yedek-parca-aksesuar-donanim-tuning-hatay",
+   "verified": false,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.arabam.com/ikinci-el/yedek-parca-aksesuar-donanim-tuning?searchText={q}&sort=price.asc",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Annonser från gallerier, çıkmacı och privatpersoner. Sökparametrarna kunde inte provas.",
+    "tr": "Galeri, çıkmacı ve bireysel ilanlar. Arama parametreleri denenemedi."
+   },
+   "shipping": {
+    "sv": "Frakt avtalas med säljaren.",
+    "tr": "Kargo satıcıyla anlaşılır."
+   }
+  },
+  {
+   "name": "letgo",
+   "kind": "used",
+   "url": "https://www.letgo.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.letgo.com/arama?query_text={q}",
+    "sortAsc": false
+   },
+   "note": {
+    "sv": "Mest hela bilar, få delar; ställ in Hatay på sidan och träffas personligen.",
+    "tr": "Çoğunlukla araç ilanı, parça az; konumu Hatay yapın, yüz yüze buluşun."
+   }
+  },
+  {
+   "name": "Partvendo",
+   "kind": "new",
+   "url": "https://www.partvendo.com/",
+   "verified": true,
+   "checked": "2026-10-22",
+   "search": {
+    "pattern": "https://www.partvendo.com/arama?query={q}&SortMode=PriceAsc",
+    "sortAsc": true
+   },
+   "note": {
+    "sv": "Mest mekaniska och elektriska delar (Bosch m.fl.), lägsta pris först, priser inklusive moms.",
+    "tr": "Çoğunlukla mekanik ve elektrik parçalar (Bosch vb.), en düşük fiyat önce, fiyatlara KDV dahil."
+   },
+   "shipping": {
+    "sv": "Frakt i hela Turkiet; lagerstatus per vara.",
+    "tr": "Türkiye geneli kargo; stok durumu ürün başına."
+   }
+  },
+  {
+   "name": "Otoparçasan",
+   "kind": "new",
+   "url": "https://otoparcasan.com/",
+   "verified": false,
+   "checked": "2026-10-22",
+   "note": {
+    "sv": "Ingen fast söklänk: sök med chassinummer (şasi) på sajten.",
+    "tr": "Sabit arama bağlantısı yok: sitede şasi numarasıyla arayın."
+   },
+   "shipping": {
+    "sv": "Frakt i hela Turkiet.",
+    "tr": "Türkiye geneli kargo."
+   }
+  },
+  {
+   "name": "Aloparça",
+   "kind": "new",
+   "url": "https://www.aloparca.com/",
+   "verified": false,
+   "checked": "2026-10-22",
+   "note": {
+    "sv": "Sök på registreringsnummer eller modell på sajten.",
+    "tr": "Sitede plaka veya modelle arayın."
+   },
+   "shipping": {
+    "sv": "Frakt i hela Turkiet.",
+    "tr": "Türkiye geneli kargo."
+   }
+  }
+ ],
+ "repair": [
+  {
+   "name": "Antakya Yeni Sanayi Sitesi",
+   "district": "Antakya (Güzelburç Mah.)",
+   "url": "https://www.google.com/maps/search/?api=1&query=Antakya+Yeni+Sanayi+Sitesi+G%C3%BCzelbur%C3%A7+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "Antakyas största område för verkstäder och çıkma (Güzelburç). Çıkmacı här är bland andra Taç Oto Çıkma, Erpa Otomotiv och Örnek Otomotiv.",
+    "tr": "Antakya'nın en büyük tamir ve çıkma bölgesi (Güzelburç). Buradaki çıkmacılar arasında Taç Oto Çıkma, Erpa Otomotiv ve Örnek Otomotiv var."
+   }
+  },
+  {
+   "name": "Antakya Merkez Sanayi Sitesi (1. Etap)",
+   "district": "Antakya",
+   "url": "https://www.google.com/maps/search/?api=1&query=Antakya+Sanayi+Sitesi+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "51 verkstäder återuppbyggda efter jordbävningen; överlämningen dröjer (augusti 2026). Kolla på plats vilka som är öppna.",
+    "tr": "Depremden sonra yeniden yapılan 51 işyeri; teslim süreci sürüyor (Ağustos 2026). Hangilerinin açık olduğunu yerinde kontrol edin."
+   }
+  },
+  {
+   "name": "Narlıca / Antakya–Reyhanlı yolu çıkmacıları",
+   "district": "Antakya (Narlıca Mah.)",
+   "url": "https://www.google.com/maps/search/?api=1&query=oto+%C3%A7%C4%B1kma+Narl%C4%B1ca+Antakya+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "Dirlik Oto Çıkma, Antakya–Reyhanlı Cad. nr 246.",
+    "tr": "Dirlik Oto Çıkma, Antakya-Reyhanlı Cad. No:246."
+   }
+  },
+  {
+   "name": "İskenderun Oto Sanayi Sitesi",
+   "district": "İskenderun",
+   "url": "https://www.google.com/maps/search/?api=1&query=%C4%B0skenderun+Oto+Sanayi+Sitesi",
+   "verified": true,
+   "note": {
+    "sv": "Plåt- och lackverkstäder med lackugn. Çıkmacı i Muradiye: Onur Turan Otomotiv och Naziroğlu Oto Çıkma.",
+    "tr": "Kaporta ve fırınlı boya atölyeleri. Muradiye'deki çıkmacılar: Onur Turan Otomotiv ve Naziroğlu Oto Çıkma."
+   }
+  },
+  {
+   "name": "Kırıkhan Sanayi Sitesi",
+   "district": "Kırıkhan",
+   "url": "https://www.google.com/maps/search/?api=1&query=K%C4%B1r%C4%B1khan+Sanayi+Sitesi+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "Omkring 450–500 mekaniker; servicebyggnaden skadades svårt i jordbävningen och ett nytt område planeras.",
+    "tr": "Yaklaşık 450-500 usta; hizmet binası depremde ağır hasar gördü, yeni sanayi sitesi planlanıyor."
+   }
+  },
+  {
+   "name": "Antakya Mansurlu Küçük Sanayi Sitesi",
+   "district": "Antakya (Mansurlu)",
+   "url": "https://www.google.com/maps/search/?api=1&query=Mansurlu+Antakya+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "Planerat nytt industriområde för verkstäder som drabbades av jordbävningen; inte i drift än.",
+    "tr": "Depremzede esnaf için planlanan yeni küçük sanayi sitesi; henüz faaliyette değil."
+   }
+  },
+  {
+   "name": "Belen çıkmacı",
+   "district": "Belen",
+   "url": "https://www.google.com/maps/search/?api=1&query=Haber+Otomotiv+Belen+Hatay",
+   "verified": true,
+   "note": {
+    "sv": "Haber Otomotiv, Halilbey Mah.: japanska och koreanska originaldelar (çıkma).",
+    "tr": "Haber Otomotiv, Halilbey Mah.: Japon ve Kore orijinal çıkma parçaları."
+   }
+  },
+  {
+   "name": "Samandağ çıkmacı",
+   "district": "Samandağ",
+   "url": "https://www.google.com/maps/search/?api=1&query=Seyhan+Oto+%C3%87%C4%B1kma+Samanda%C4%9F",
+   "verified": true,
+   "note": {
+    "sv": "Seyhan Oto Çıkma, Atatürk Mh. 4487 Sk. nr 5A.",
+    "tr": "Seyhan Oto Çıkma, Atatürk Mh. 4487 Sk. No:5A."
+   }
+  },
+  {
+   "name": "Dörtyol sanayi sitesi",
+   "district": "Dörtyol",
+   "url": "https://www.google.com/maps/search/?api=1&query=D%C3%B6rtyol+oto+sanayi+sitesi+Hatay",
+   "verified": false,
+   "note": {
+    "sv": "Ingen publicerad källa: sök på kartan och läs omdömen.",
+    "tr": "Yayınlanmış kaynak yok: haritada arayın ve yorumları okuyun."
+   }
+  },
+  {
+   "name": "Defne oto sanayi",
+   "district": "Defne",
+   "url": "https://www.google.com/maps/search/?api=1&query=Defne+oto+sanayi+Hatay",
+   "verified": false,
+   "note": {
+    "sv": "Ingen publicerad källa; gränsar till Antakyas Yeni Sanayi. Sök på kartan.",
+    "tr": "Yayınlanmış kaynak yok; Antakya Yeni Sanayi'ye komşu. Haritada arayın."
+   }
+  },
+  {
+   "name": "Reyhanlı sanayi sitesi",
+   "district": "Reyhanlı",
+   "url": "https://www.google.com/maps/search/?api=1&query=Reyhanl%C4%B1+sanayi+sitesi+Hatay",
+   "verified": false,
+   "note": {
+    "sv": "Ej kontrollerat: sök på kartan.",
+    "tr": "Doğrulanmadı: haritada arayın."
+   }
+  },
+  {
+   "name": "Armut · kaporta boya Hatay",
+   "district": "Hatay (all)",
+   "url": "https://armut.com/hatay-oto-kaporta-boya",
+   "verified": true,
+   "note": {
+    "sv": "Gratis offertförfrågan: beskriv jobbet på två minuter och få svar inom 30–240 minuter. 52 plåt- och lackverkstäder i Hatay, 1 500–80 000 ₺.",
+    "tr": "Ücretsiz teklif: işi iki dakikada anlatın, 30-240 dakikada teklif gelir. Hatay'da 52 kaporta-boya ustası, 1.500-80.000 ₺."
+   }
+  },
+  {
+   "name": "Armut · kaporta İskenderun",
+   "district": "İskenderun",
+   "url": "https://armut.com/iskenderun-kaporta-tamiri",
+   "verified": true,
+   "note": {
+    "sv": "86 plåtverkstäder kring İskenderun, 1 250–65 000 ₺.",
+    "tr": "İskenderun çevresinde 86 kaporta ustası, 1.250-65.000 ₺."
+   }
+  },
+  {
+   "name": "otocikma.com · çıkmacılar i Hatay",
+   "district": "Hatay (all)",
+   "url": "https://www.otocikma.com/oto-cikma/hatay",
+   "verified": true,
+   "note": {
+    "sv": "Lista med adresser till çıkmacı i Antakya, İskenderun, Belen och Samandağ; ring och fråga om delen finns.",
+    "tr": "Antakya, İskenderun, Belen ve Samandağ çıkmacılarının adresli listesi; parça var mı diye önceden arayın."
+   }
+  },
+  {
+   "name": "Motor rektifiye · Antakya och İskenderun",
+   "district": "Antakya, İskenderun",
+   "url": "https://www.google.com/maps/search/?api=1&query=motor+rektifiye+Antakya+Hatay",
+   "verified": false,
+   "note": {
+    "sv": "Motorverkstäder (rektifiye) finns på industriområdena i Antakya och İskenderun.",
+    "tr": "Rektifiyeciler Antakya ve İskenderun sanayi sitelerindedir."
+   }
+  }
+ ],
+ "repairPrices": [
+  {
+   "job": "Komple boya",
+   "sv": "Helomlackering",
+   "price": "35.000–60.000 TL (snitt i Turkiet)",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-boya_740",
+   "date": "2026"
+  },
+  {
+   "job": "Parça boya / lokal boya",
+   "sv": "Lackering per del",
+   "price": "4.000–20.000 TL per del",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-boya_740",
+   "date": "2026"
+  },
+  {
+   "job": "Tampon boyama",
+   "sv": "Lackering stötfångare",
+   "price": "5.000–15.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-boya_740",
+   "date": "2026"
+  },
+  {
+   "job": "Kaput / tavan / bagaj kapağı boyama",
+   "sv": "Lackering motorhuv/tak/baklucka",
+   "price": "6.000–22.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-boya_740",
+   "date": "2026"
+  },
+  {
+   "job": "Çamurluk boyama",
+   "sv": "Lackering framskärm",
+   "price": "5.000–25.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/camurluk-boyama_7376",
+   "date": "2026"
+  },
+  {
+   "job": "Kaporta tamiri",
+   "sv": "Plåtreparation",
+   "price": "1.230–65.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/kaporta-tamiri_2158",
+   "date": "2026"
+  },
+  {
+   "job": "Kaporta boya – Hatay",
+   "sv": "Plåt och lack – Hatay",
+   "price": "1.500–80.000 TL (52 providers in Hatay)",
+   "src": "Armut Hatay page",
+   "url": "https://armut.com/hatay-oto-kaporta-boya",
+   "date": "checked 2026-10-22"
+  },
+  {
+   "job": "Kaporta tamiri – İskenderun",
+   "sv": "Plåtreparation – İskenderun",
+   "price": "1.250–65.000 TL (86 providers)",
+   "src": "Armut İskenderun page",
+   "url": "https://armut.com/iskenderun-kaporta-tamiri",
+   "date": "checked 2026-10-22"
+  },
+  {
+   "job": "Plastik tampon tamiri",
+   "sv": "Reparation plaststötfångare",
+   "price": "2.000–10.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/plastik-tampon-tamiri_2197",
+   "date": "2026"
+  },
+  {
+   "job": "Boyasız göçük düzeltme",
+   "sv": "Bucklagning utan lack",
+   "price": "1.230–35.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/boyasiz-gocuk-duzeltme_162",
+   "date": "2026"
+  },
+  {
+   "job": "Marşpiyel düzeltme",
+   "sv": "Riktning av tröskel",
+   "price": "5.000–15.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/marspiyel-duzeltme_4134",
+   "date": "2026"
+  },
+  {
+   "job": "Şasi / podye çekme",
+   "sv": "Riktning av kaross/balk (riktbänk)",
+   "price": {
+    "sv": "Inget publicerat pris 2025–2026; plåtverkstäderna ger pris per jobb. Ta två–tre offerter med bilder.",
+    "tr": "2025-2026 için yayınlanmış fiyat yok; kaportacılar işe göre fiyat verir. Fotoğraflarla 2-3 teklif alın."
+   },
+   "src": "—",
+   "url": "",
+   "date": "checked 2026-10-22"
+  },
+  {
+   "job": "Airbag tamiri",
+   "sv": "Krockkuddereparation (styrenhet)",
+   "price": "1.000–18.000 TL; new airbag units and dashboards cost extra",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/airbag-tamiri_67537",
+   "date": "2026"
+  },
+  {
+   "job": "Ön cam değişimi",
+   "sv": "Byte av vindruta",
+   "price": {
+    "sv": "Ingen publicerad prislista; pris = glas (original eller kopia) + montering. Lagning av stenskott: 1 500–6 700 ₺.",
+    "tr": "Yayınlanmış fiyat listesi yok; fiyat = cam (orijinal/muadil) + montaj. Taş çatlağı tamiri: 1.500-6.700 ₺."
+   },
+   "src": "Armut oto cam çatlak tamiri",
+   "url": "https://armut.com/fiyatlari/oto-cam-catlak-tamiri_8360",
+   "date": "2026"
+  },
+  {
+   "job": "Far restorasyonu",
+   "sv": "Strålkastarrenovering",
+   "price": "750–3.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/sararmis-far-parlatma_5977",
+   "date": "2026"
+  },
+  {
+   "job": "Oto ekspertiz",
+   "sv": "Besiktning / skadeexpertis (privat)",
+   "price": "6.500 / 8.000 / 9.500 TL efter servicenivå",
+   "src": "Eleman.net, 2026 Oto Servis İşçilik Ücretleri",
+   "url": "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/oto-servis-iscilik-ucretleri-ne-kadar-h20670",
+   "date": "2026-04-16"
+  },
+  {
+   "job": "TÜVTÜRK araç muayenesi",
+   "sv": "Kontrollbesiktning (bil)",
+   "price": "3.288 TL (2026 tariff)",
+   "src": "2026 TÜVTÜRK muayene ücretleri (news, e.g. Allianz)",
+   "url": "https://www.allianz.com.tr/tr_TR/seninle-guzel/arac-muayene-ucreti.html",
+   "date": "2026"
+  },
+  {
+   "job": "Çekici",
+   "sv": "Bärgning",
+   "price": "4.000–23.000 TL typical; overall 1.750–60.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-cekici_56534",
+   "date": "2026"
+  },
+  {
+   "job": "Çekici per km",
+   "sv": "Bärgning per km",
+   "price": {
+    "sv": "Ingen allmän kilometertaxa; Istanbuls taxa för polisbärgning 2025: 1 215 ₺ för 5 km + 45 ₺ per km.",
+    "tr": "Genel km tarifesi yok; İstanbul yediemin tarifesi 2025: 5 km'ye kadar 1.215 ₺ + km başı 45 ₺."
+   },
+   "src": "Milliyet (İstanbul otopark ve araç çekme ücretleri 2025)",
+   "url": "https://www.milliyet.com.tr/galeri/otopark-ucretleri-zammi-2025-istanbul-otopark-ucretleri-ve-arac-cekme-ucretleri-ne-kadar-oldu-7283086",
+   "date": "2025"
+  },
+  {
+   "job": "Motor rektifiye",
+   "sv": "Motorrenovering (maskinbearbetning)",
+   "price": "10.000–120.000 TL (example Ankara 8 Oct 2026: 10.000–110.000 TL quotes)",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/motor-rektifiye_2485",
+   "date": "2026"
+  },
+  {
+   "job": "Motor yenileme / revizyon",
+   "sv": "Motorrenovering",
+   "price": "1.000–85.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/motor-yenileme_4019",
+   "date": "2026"
+  },
+  {
+   "job": "Silindir kapak contası değişimi",
+   "sv": "Byte av topplockspackning",
+   "price": "5.000–30.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/silindir-kapak-contasi-degisimi_2188",
+   "date": "2026"
+  },
+  {
+   "job": "Triger seti değişimi",
+   "sv": "Byte av kamremssats",
+   "price": "9.500 / 12.500 / 15.500 TL efter nivå (Eleman.net); Armut 1.000–18.000 TL",
+   "src": "Eleman.net + Armut",
+   "url": "https://armut.com/fiyatlari/triger-seti-degisimi_51612",
+   "date": "2026-04-16 / 2026"
+  },
+  {
+   "job": "Debriyaj seti değişimi",
+   "sv": "Byte av kopplingssats",
+   "price": "10.000 / 13.000 / 15.000 TL efter nivå (Eleman.net); Armut 3.000–20.000 TL",
+   "src": "Eleman.net + Armut",
+   "url": "https://armut.com/fiyatlari/debriyaj-seti-degisimi_7373",
+   "date": "2026-04-16 / 2026"
+  },
+  {
+   "job": "Turbo revizyon",
+   "sv": "Turborenovering",
+   "price": "1.000–15.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/turbo-revizyon_4388",
+   "date": "2026"
+  },
+  {
+   "job": "Manuel şanzıman tamiri",
+   "sv": "Reparation manuell växellåda",
+   "price": "1.000–25.000 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/manuel-sanziman-tamiri_67009",
+   "date": "2026"
+  },
+  {
+   "job": "Radyatör tamiri",
+   "sv": "Kylarreparation",
+   "price": "1.000–5.500 TL",
+   "src": "Armut fiyat sayfası",
+   "url": "https://armut.com/fiyatlari/oto-radyator-tamiri_138148",
+   "date": "2026"
+  },
+  {
+   "job": "Çıkma komple motor – Fiat Doblo 1.3 Multijet",
+   "sv": "Begagnad komplett motor – Doblo 1.3 Multijet",
+   "price": "48.000–90.000 TL (İzmir 48.000, Ankara 'garantili' 90.000; most listings 'Pazarlık')",
+   "src": "otocikma.com listings",
+   "url": "https://www.otocikma.com/cikma-parca-ilan-ara?kelime=doblo+1.3+multijet+komple+motor",
+   "date": "2026-09/10"
+  },
+  {
+   "job": "Çıkma komple motor – Renault Clio 1.5 dCi",
+   "sv": "Begagnad komplett motor – Clio 1.5 dCi",
+   "price": "85.000–125.000 TL",
+   "src": "otocikma.com listings",
+   "url": "https://www.otocikma.com/cikma-parca-ilan-ara?kelime=clio+1.5+dci+komple+motor",
+   "date": "2026-09/10"
+  },
+  {
+   "job": "Çıkma komple motor – small petrol",
+   "sv": "Begagnad komplett motor – liten bensinmotor",
+   "price": "37.500–45.000 TL; Hyundai Accent 1.5 diesel 90.000 TL",
+   "src": "otocikma.com listings",
+   "url": "https://www.otocikma.com/cikma-parca-ilan-ara?kelime=egea+1.4+fire+komple+motor",
+   "date": "2026-10-22"
+  }
+ ],
+ "glossary": [
+  {
+   "sv": "stötfångare (fram)",
+   "tr": "ön tampon",
+   "en": "front bumper",
+   "group": "kaross"
+  },
+  {
+   "sv": "stötfångare (bak)",
+   "tr": "arka tampon",
+   "en": "rear bumper",
+   "group": "kaross"
+  },
+  {
+   "sv": "stötfångarbalk, krockbalk",
+   "tr": "tampon demiri / ön travers",
+   "en": "bumper reinforcement beam",
+   "group": "kaross"
+  },
+  {
+   "sv": "tvärbalk",
+   "tr": "travers",
+   "en": "cross member",
+   "group": "kaross"
+  },
+  {
+   "sv": "motorhuv",
+   "tr": "kaput",
+   "en": "bonnet / hood",
+   "group": "kaross"
+  },
+  {
+   "sv": "framskärm",
+   "tr": "ön çamurluk",
+   "en": "front wing / fender",
+   "group": "kaross"
+  },
+  {
+   "sv": "bakskärm",
+   "tr": "arka çamurluk",
+   "en": "rear quarter panel",
+   "group": "kaross"
+  },
+  {
+   "sv": "dörr",
+   "tr": "kapı",
+   "en": "door",
+   "group": "kaross"
+  },
+  {
+   "sv": "baklucka / bagagelucka",
+   "tr": "bagaj kapağı",
+   "en": "tailgate / boot lid",
+   "group": "kaross"
+  },
+  {
+   "sv": "tak",
+   "tr": "tavan",
+   "en": "roof",
+   "group": "kaross"
+  },
+  {
+   "sv": "tröskel",
+   "tr": "marşpiyel",
+   "en": "sill / rocker panel",
+   "group": "kaross"
+  },
+  {
+   "sv": "A-stolpe",
+   "tr": "A direği",
+   "en": "A-pillar",
+   "group": "kaross"
+  },
+  {
+   "sv": "B-stolpe",
+   "tr": "B direği",
+   "en": "B-pillar",
+   "group": "kaross"
+  },
+  {
+   "sv": "frontpanel / låshållare",
+   "tr": "ön panel",
+   "en": "front panel / radiator support",
+   "group": "kaross"
+  },
+  {
+   "sv": "innerskärm / fjädertorn (främre balkparti)",
+   "tr": "podye",
+   "en": "inner wing / apron with strut tower",
+   "group": "kaross"
+  },
+  {
+   "sv": "längsgående balk, chassibalk",
+   "tr": "şasi",
+   "en": "chassis rail / frame rail",
+   "group": "kaross"
+  },
+  {
+   "sv": "hjulhusinnerskärm (plast)",
+   "tr": "davlumbaz",
+   "en": "wheel arch liner",
+   "group": "kaross"
+  },
+  {
+   "sv": "kylargrill",
+   "tr": "ön panjur / ızgara",
+   "en": "radiator grille",
+   "group": "kaross"
+  },
+  {
+   "sv": "bakre panel / bakstycke",
+   "tr": "arka panel",
+   "en": "rear panel",
+   "group": "kaross"
+  },
+  {
+   "sv": "bagagerumsgolv (reservhjulsbrunn)",
+   "tr": "bagaj havuzu",
+   "en": "boot floor / spare-wheel well",
+   "group": "kaross"
+  },
+  {
+   "sv": "kaross / plåt",
+   "tr": "kaporta",
+   "en": "body / bodywork",
+   "group": "kaross"
+  },
+  {
+   "sv": "strålkastare",
+   "tr": "far",
+   "en": "headlamp",
+   "group": "ljus"
+  },
+  {
+   "sv": "baklykta",
+   "tr": "stop lambası",
+   "en": "tail lamp",
+   "group": "ljus"
+  },
+  {
+   "sv": "dimljus",
+   "tr": "sis farı",
+   "en": "fog lamp",
+   "group": "ljus"
+  },
+  {
+   "sv": "blinkers",
+   "tr": "sinyal lambası",
+   "en": "indicator / turn signal",
+   "group": "ljus"
+  },
+  {
+   "sv": "vindruta",
+   "tr": "ön cam",
+   "en": "windscreen / windshield",
+   "group": "glas"
+  },
+  {
+   "sv": "bakruta",
+   "tr": "arka cam",
+   "en": "rear window",
+   "group": "glas"
+  },
+  {
+   "sv": "sidoruta",
+   "tr": "kapı camı / yan cam",
+   "en": "side window",
+   "group": "glas"
+  },
+  {
+   "sv": "sidobackspegel",
+   "tr": "yan ayna (dış dikiz aynası)",
+   "en": "door mirror / wing mirror",
+   "group": "glas"
+  },
+  {
+   "sv": "innerbackspegel",
+   "tr": "iç dikiz aynası",
+   "en": "interior rear-view mirror",
+   "group": "glas"
+  },
+  {
+   "sv": "fönsterhiss",
+   "tr": "cam krikosu",
+   "en": "window regulator",
+   "group": "glas"
+  },
+  {
+   "sv": "kylare",
+   "tr": "radyatör",
+   "en": "radiator",
+   "group": "mekanik"
+  },
+  {
+   "sv": "AC-kondensor",
+   "tr": "klima radyatörü (kondenser)",
+   "en": "A/C condenser",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kylfläkt",
+   "tr": "radyatör fanı",
+   "en": "radiator fan",
+   "group": "mekanik"
+  },
+  {
+   "sv": "motor",
+   "tr": "motor",
+   "en": "engine",
+   "group": "mekanik"
+  },
+  {
+   "sv": "komplett motor",
+   "tr": "komple motor",
+   "en": "complete engine",
+   "group": "mekanik"
+  },
+  {
+   "sv": "motorblock",
+   "tr": "motor bloğu",
+   "en": "engine block",
+   "group": "mekanik"
+  },
+  {
+   "sv": "topplock",
+   "tr": "silindir kapağı",
+   "en": "cylinder head",
+   "group": "mekanik"
+  },
+  {
+   "sv": "topplockspackning",
+   "tr": "silindir kapak contası",
+   "en": "head gasket",
+   "group": "mekanik"
+  },
+  {
+   "sv": "packning",
+   "tr": "conta",
+   "en": "gasket",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kamrem",
+   "tr": "triger kayışı",
+   "en": "timing belt",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kamkedja",
+   "tr": "triger zinciri",
+   "en": "timing chain",
+   "group": "mekanik"
+  },
+  {
+   "sv": "vevaxel",
+   "tr": "krank mili",
+   "en": "crankshaft",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kamaxel",
+   "tr": "eksantrik mili",
+   "en": "camshaft",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kolv",
+   "tr": "piston",
+   "en": "piston",
+   "group": "mekanik"
+  },
+  {
+   "sv": "kolvring",
+   "tr": "segman",
+   "en": "piston ring",
+   "group": "mekanik"
+  },
+  {
+   "sv": "vevstake",
+   "tr": "biyel kolu",
+   "en": "connecting rod",
+   "group": "mekanik"
+  },
+  {
+   "sv": "ventil",
+   "tr": "supap",
+   "en": "valve",
+   "group": "mekanik"
+  },
+  {
+   "sv": "oljetråg",
+   "tr": "karter",
+   "en": "oil sump / oil pan",
+   "group": "mekanik"
+  },
+  {
+   "sv": "turbo",
+   "tr": "turbo",
+   "en": "turbocharger",
+   "group": "mekanik"
+  },
+  {
+   "sv": "insprutare",
+   "tr": "enjektör",
+   "en": "injector",
+   "group": "mekanik"
+  },
+  {
+   "sv": "motorfäste",
+   "tr": "motor takozu",
+   "en": "engine mount",
+   "group": "mekanik"
+  },
+  {
+   "sv": "växellåda",
+   "tr": "şanzıman",
+   "en": "gearbox / transmission",
+   "group": "mekanik"
+  },
+  {
+   "sv": "koppling",
+   "tr": "debriyaj",
+   "en": "clutch",
+   "group": "mekanik"
+  },
+  {
+   "sv": "svänghjul",
+   "tr": "volan",
+   "en": "flywheel",
+   "group": "mekanik"
+  },
+  {
+   "sv": "drivaxel",
+   "tr": "aks",
+   "en": "drive shaft",
+   "group": "mekanik"
+  },
+  {
+   "sv": "stötdämpare",
+   "tr": "amortisör",
+   "en": "shock absorber",
+   "group": "mekanik"
+  },
+  {
+   "sv": "bärarm",
+   "tr": "salıncak",
+   "en": "control arm / wishbone",
+   "group": "mekanik"
+  },
+  {
+   "sv": "styrväxel",
+   "tr": "direksiyon kutusu",
+   "en": "steering rack",
+   "group": "mekanik"
+  },
+  {
+   "sv": "bromsskiva",
+   "tr": "fren diski",
+   "en": "brake disc",
+   "group": "mekanik"
+  },
+  {
+   "sv": "bromsbelägg",
+   "tr": "fren balatası",
+   "en": "brake pad",
+   "group": "mekanik"
+  },
+  {
+   "sv": "fälg",
+   "tr": "jant",
+   "en": "wheel rim",
+   "group": "mekanik"
+  },
+  {
+   "sv": "däck",
+   "tr": "lastik",
+   "en": "tyre / tire",
+   "group": "mekanik"
+  },
+  {
+   "sv": "avgassystem",
+   "tr": "egzoz",
+   "en": "exhaust",
+   "group": "mekanik"
+  },
+  {
+   "sv": "motorrenovering (maskinbearbetning)",
+   "tr": "motor rektifiye",
+   "en": "engine machining / rebuild",
+   "group": "mekanik"
+  },
+  {
+   "sv": "motorrenovering (översyn)",
+   "tr": "motor revizyonu",
+   "en": "engine overhaul",
+   "group": "mekanik"
+  },
+  {
+   "sv": "krockkudde",
+   "tr": "airbag (hava yastığı)",
+   "en": "airbag",
+   "group": "el"
+  },
+  {
+   "sv": "krockkuddestyrenhet",
+   "tr": "airbag beyni / airbag modülü",
+   "en": "airbag control unit (SRS module)",
+   "group": "el"
+  },
+  {
+   "sv": "motorstyrenhet",
+   "tr": "motor beyni (ECU)",
+   "en": "engine control unit",
+   "group": "el"
+  },
+  {
+   "sv": "batteri",
+   "tr": "akü",
+   "en": "battery",
+   "group": "el"
+  },
+  {
+   "sv": "generator",
+   "tr": "şarj dinamosu (alternatör)",
+   "en": "alternator",
+   "group": "el"
+  },
+  {
+   "sv": "startmotor",
+   "tr": "marş motoru",
+   "en": "starter motor",
+   "group": "el"
+  },
+  {
+   "sv": "kabelstam",
+   "tr": "kablo tesisatı",
+   "en": "wiring harness",
+   "group": "el"
+  },
+  {
+   "sv": "parkeringssensor",
+   "tr": "park sensörü",
+   "en": "parking sensor",
+   "group": "el"
+  },
+  {
+   "sv": "instrumentbräda",
+   "tr": "torpido / gösterge paneli",
+   "en": "dashboard",
+   "group": "interiör"
+  },
+  {
+   "sv": "ratt",
+   "tr": "direksiyon simidi",
+   "en": "steering wheel",
+   "group": "interiör"
+  },
+  {
+   "sv": "säkerhetsbälte",
+   "tr": "emniyet kemeri",
+   "en": "seat belt",
+   "group": "interiör"
+  },
+  {
+   "sv": "säte",
+   "tr": "koltuk",
+   "en": "seat",
+   "group": "interiör"
+  },
+  {
+   "sv": "innertak",
+   "tr": "tavan döşemesi",
+   "en": "headliner",
+   "group": "interiör"
+  },
+  {
+   "sv": "begagnad del (från skrotbil)",
+   "tr": "çıkma parça",
+   "en": "used / salvage part",
+   "group": "övrigt"
+  },
+  {
+   "sv": "bildemontering / skrot",
+   "tr": "çıkmacı",
+   "en": "car dismantler / breaker",
+   "group": "övrigt"
+  },
+  {
+   "sv": "eftermarknadsdel",
+   "tr": "yan sanayi / muadil parça",
+   "en": "aftermarket part",
+   "group": "övrigt"
+  },
+  {
+   "sv": "originaldel",
+   "tr": "orijinal parça (OEM)",
+   "en": "original (OEM) part",
+   "group": "övrigt"
+  },
+  {
+   "sv": "plåtslagare",
+   "tr": "kaportacı",
+   "en": "panel beater",
+   "group": "övrigt"
+  },
+  {
+   "sv": "lackerare",
+   "tr": "boyacı",
+   "en": "car painter",
+   "group": "övrigt"
+  },
+  {
+   "sv": "verkstadsområde",
+   "tr": "oto sanayi sitesi",
+   "en": "auto-repair industrial estate",
+   "group": "övrigt"
+  },
+  {
+   "sv": "skadebesiktning (privat)",
+   "tr": "ekspertiz",
+   "en": "pre-purchase / damage inspection",
+   "group": "övrigt"
+  },
+  {
+   "sv": "totalskadad (inlöst av försäkringsbolag)",
+   "tr": "pert / pert kayıtlı araç",
+   "en": "written-off / total-loss vehicle",
+   "group": "övrigt"
+  },
+  {
+   "sv": "skadehistorik",
+   "tr": "hasar kaydı (Tramer)",
+   "en": "damage record (insurance database)",
+   "group": "övrigt"
+  },
+  {
+   "sv": "utbytt del",
+   "tr": "değişen parça",
+   "en": "replaced part",
+   "group": "övrigt"
+  },
+  {
+   "sv": "lackerad del / spotlackerad",
+   "tr": "boyalı / lokal boyalı",
+   "en": "painted / spot-painted panel",
+   "group": "övrigt"
+  },
+  {
+   "sv": "riktning av kaross/balk",
+   "tr": "şasi çekme / podye çekme",
+   "en": "chassis / frame straightening",
+   "group": "övrigt"
+  },
+  {
+   "sv": "bärgningsbil",
+   "tr": "çekici",
+   "en": "tow truck",
+   "group": "övrigt"
+  }
+ ],
+ "rules": [
+  {
+   "topic": {
+    "sv": "Vad gäller vid cirka en bil i månaden",
+    "tr": "Ayda yaklaşık bir araçta ne geçerli"
+   },
+   "group": "handel",
+   "sv": "Med cirka tolv försäljningar per år är du handlare enligt lag: du behöver skatteregistrerad firma, kammarmedlemskap, Seviye 5-bevis och yetki belgesi (40 000 TRY/år i Antakya/İskenderun), ekspertisrapport före varje försäljning, moms och inkomstskatt; utan belge stoppar notarien försäljningen när gränsen nås (fler än tre per år enligt förordningen) under året och böter kan bli upp till 858 620 TRY per överträdelse.",
+   "tr": "Yılda yaklaşık on iki satışla ticari faaliyet söz konusudur: vergi kaydı, oda kaydı, Seviye 5 belgesi ve yetki belgesi (Antakya/İskenderun'da yıllık 40.000 TL), her satış öncesi ekspertiz, KDV ve gelir vergisi gerekir; belgesiz satışta noter sınır aşıldığında satışı engeller (yönetmeliğe göre yılda üçten fazla), ceza aykırılık başına 858.620 TL'ye kadar çıkabilir.",
+   "value": {
+    "sv": "Du räknas som handlare",
+    "tr": "Galerici sayılırsınız"
+   },
+   "src": "Yönetmelik md. 5, 6, 16; 6585 md. 18; 492 (2) ve (8) sayılı tarifeler; GVK md. 37, 103",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-10-23",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Yetki belgesi: när räknas man som handlare",
+    "tr": "Yetki belgesi: ne zaman galerici sayılırsınız"
+   },
+   "group": "handel",
+   "sv": "Säljer du fler än tre begagnade fordon under ett kalenderår (direkt eller som mellanhand) räknas varje försäljning som handel och du måste ha yetki belgesi.",
+   "tr": "Bir takvim yılında doğrudan veya aracılıkla üçten fazla ikinci el taşıt satışı yapılırsa, aksi tespit edilmedikçe her satış ticari faaliyet sayılır ve yetki belgesi gerekir.",
+   "value": {
+    "sv": "Fler än 3 bilar per år",
+    "tr": "Yılda 3'ten fazla araç"
+   },
+   "src": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik md. 5(1) (RG 27/8/2024-32645, consolidated incl. RG 29/4/2026-33238)",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Yetki belgesi: villkor och ansökan",
+    "tr": "Yetki belgesi: şartlar ve başvuru"
+   },
+   "group": "handel",
+   "sv": "Belgen söks via Handelsministeriets informationssystem (İETTS) och kräver skatteregistrering, medlemskap i meslek odası, rätt verksamhetskod, 18 år, grundskola och Seviye 5-yrkesbevis (MYK); beslut inom tio dagar.",
+   "tr": "Başvuru Bilgi Sistemi (İETTS) üzerinden yapılır; gelir/kurumlar vergisi mükellefiyeti, meslek odası kaydı, faaliyet kodu, 18 yaş, ilköğretim mezuniyeti ve Seviye 5 mesleki yeterlilik belgesi gerekir; belge on gün içinde düzenlenir.",
+   "value": {
+    "sv": "Skatteregistrering, kammare, Seviye 5",
+    "tr": "Vergi kaydı, oda, Seviye 5"
+   },
+   "src": "Yönetmelik md. 6-7 (ilköğretim şartı RG 29/4/2026-33238)",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Yetki belgesi: årlig avgift (harç) 2026",
+    "tr": "Yetki belgesi: yıllık harç 2026"
+   },
+   "group": "handel",
+   "sv": "Från 2026 kostar belgen en årlig avgift på 20 000 TRY, dubbelt (40 000 TRY) i distrikt med över 30 000 invånare i storstadskommuner som Hatay.",
+   "tr": "2026'dan itibaren yetki belgesi için yıllık 20.000 TL harç alınır; Hatay gibi büyükşehir illerinde nüfusu 30.000'i aşan ilçelerde bir kat artırımlı (40.000 TL) uygulanır.",
+   "value": {
+    "sv": "20 000 ₺/år, 40 000 ₺ i Antakya, İskenderun, Defne",
+    "tr": "Yıllık 20.000 ₺; Antakya, İskenderun, Defne'de 40.000 ₺"
+   },
+   "src": "492 sayılı Harçlar Kanunu (8) sayılı tarife V-1-b, Law 7566 md. 9 (RG 19/12/2025-33112); Aydın Ticaret İl Müdürlüğü notice",
+   "url": "https://aydin.ticaret.gov.tr/yayinlar/kurum-islemleri/ikinci-el-motorlu-kara-tasiti-ticareti-yetki-belgesi-islemleri",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "6 månader / 6 000 km-regeln",
+    "tr": "6 ay / 6.000 km kuralı"
+   },
+   "group": "handel",
+   "sv": "Handlare (och den som säljer tre eller fler bilar per år utan belge) får inte sälja eller marknadsföra bilar, motorcyklar och terrängbilar förrän sex månader och 6 000 km gått sedan första registrering; regeln gäller till 1 januari 2027.",
+   "tr": "İkinci el ticaretiyle iştigal edenler otomobil, motosiklet ve arazi taşıtlarını ilk tescilden itibaren altı ay ve altı bin km geçmedikçe satamaz; yönetmelikteki 1/7/2026 tarihi Bakanlıkça 1 Ocak 2027'ye uzatılmıştır.",
+   "value": {
+    "sv": "Gäller till 1 januari 2027",
+    "tr": "1 Ocak 2027'ye kadar geçerli"
+   },
+   "src": "Yönetmelik geçici md. 2 (RG 27/12/2025-33120); Aydın Ticaret İl Müdürlüğü page states extension to 1 Ocak 2027",
+   "url": "https://aydin.ticaret.gov.tr/yayinlar/kurum-islemleri/ikinci-el-motorlu-kara-tasiti-ticareti-yetki-belgesi-islemleri",
+   "date": "2026-10-22",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Böter för handel utan yetki belgesi",
+    "tr": "Yetki belgesiz ticaret cezası"
+   },
+   "group": "handel",
+   "sv": "Handel utan belge bestraffas enligt lag 6585 art. 18(1)(i) med 28 620–858 620 TRY per överträdelse under 2026; ministeriet har rapporterat bötesbelopp på 400 680–1 402 380 TRY per person.",
+   "tr": "Yetki belgesiz ticaret 6585 sayılı Kanun md. 18/1-(i) kapsamında 2026 yılında her bir aykırılık için 28.620–858.620 TL idari para cezasına tabidir.",
+   "value": {
+    "sv": "28 620–858 620 ₺ per överträdelse",
+    "tr": "Aykırılık başına 28.620-858.620 ₺"
+   },
+   "src": "6585 sayılı Kanun md. 18 + 2026 table (Ticaret Bakanlığı Tebliği, RG 20/12/2025-33113); Yönetmelik md. 31(5)",
+   "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6585.pdf",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Tunga skador (ağır hasar) och försäkringsbolagets utbetalning",
+    "tr": "Ağır hasar ve sigorta ödemesi"
+   },
+   "group": "pert",
+   "sv": "Från 1 juli 2026 betalar trafikförsäkringen ut ersättning för en bil som expert bedömt som tungt skadad först när registreringsbeviset bär stämpeln \"trafikten çekilmiştir\" (avregistrerad); totalskadad bil kräver skrotningsbevis.",
+   "tr": "1 Temmuz 2026'dan itibaren eksper raporuyla ağır hasarlı tespit edilen araçta \"trafikten çekilmiştir\" kaşeli tescil belgesi, tam hasarlı araçta hurda tescil belgesi sigortacıya ibraz edilmeden tazminat ödenmez.",
+   "value": {
+    "sv": "Avregistrerad (çekme belgeli) från 1 juli 2026",
+    "tr": "1 Temmuz 2026'dan itibaren trafikten çekilmiş"
+   },
+   "src": "Karayolları Motorlu Araçlar Zorunlu Mali Sorumluluk Sigortası Genel Şartları B.2.3 (Değişik: RG 12/6/2026-33278, yürürlük 1/7/2026)",
+   "url": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=20752&mevzuatTur=Teblig&mevzuatTertip=5",
+   "date": "2026-07-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Ağır hasar-tröskel (60 %)",
+    "tr": "Ağır hasar eşiği (%60)"
+   },
+   "group": "pert",
+   "sv": "Sekundära källor anger att en bil räknas som tungt skadad när reparationskostnaden överstiger 60 % av marknadsvärdet (tidigare 70 %) eller när en kritisk del i bilaga 1 inte får repareras; SEDDK:s cirkulär är inte verifierat i original.",
+   "tr": "İkincil kaynaklara göre onarım bedeli rayiç değerin %60'ını aşarsa veya Ek-1'deki kritik parçalarda onarım kabul etmeyen hasar varsa araç ağır hasarlı sayılır (SEDDK 2025/12 genelgesi, asıl metin doğrulanamadı).",
+   "value": {
+    "sv": "Över 60 % av marknadsvärdet (ej kontrollerat)",
+    "tr": "Piyasa değerinin %60'ından fazla (doğrulanmadı)"
+   },
+   "src": "SEDDK 2025/12 (per law-firm summaries); Genel Şartlar refers to 'Kurumca belirlenen usul ve esaslar'",
+   "url": "https://otosec.com.tr/blog/satin-alma/agir-hasarli-arac-nedir-1-temmuz-2026-duzenlemesiyle-degisen-kurallar",
+   "date": "2026-07-01",
+   "verified": false
+  },
+  {
+   "topic": {
+    "sv": "Tillbaka i trafik efter reparation (çekme belgeli)",
+    "tr": "Onarımdan sonra tekrar trafiğe çıkış (çekme belgeli)"
+   },
+   "group": "pert",
+   "sv": "En avregistrerad bil ställs på igen hos valfri notarie: kräver giltig besiktning gjord efter avregistreringen, trafikförsäkring och papper på eventuella tekniska ändringar; bilen får sin gamla skylt tillbaka.",
+   "tr": "Trafikten çekilen araç herhangi bir noterde yeniden trafiğe çıkarılır; çekme tarihinden sonra yapılmış geçerli muayene, zorunlu trafik sigortası ve varsa tadilat belgeleri gerekir, önceki plaka tahsis edilir.",
+   "value": {
+    "sv": "Reparation, besiktning, försäkring, notarie",
+    "tr": "Onarım, muayene, sigorta, noter"
+   },
+   "src": "Araçların Satış, Devir ve Tescil Hizmetlerinin Yürütülmesi Hakkında Yönetmelik md. 43(2), md. 26(2), md. 12(1)",
+   "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24356.pdf",
+   "date": "2026-10-22",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Skadehistorik följer bilen (TRAMER)",
+    "tr": "Hasar geçmişi araçla kalır (TRAMER)"
+   },
+   "group": "pert",
+   "sv": "Ağır hasar-registreringen ligger kvar i TRAMER och syns för köparen; handlare måste ange skadehistorik (hasar kaydı) i annonsen.",
+   "tr": "Ağır hasar kaydı TRAMER'de kalır ve alıcı tarafından sorgulanabilir; işletmeler ilanlarda niteliği belirtilerek hasar kaydını göstermek zorundadır.",
+   "value": {
+    "sv": "Ska anges i annonsen",
+    "tr": "İlanda belirtilmeli"
+   },
+   "src": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik md. 20-21",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Notarieavgift vid bilförsäljning 2026",
+    "tr": "Araç satışında noter ücreti 2026"
+   },
+   "group": "kostnad",
+   "sv": "Sedan 1 januari 2026 tar notarien en avgift (harç) på 2 promille av köpesumman, minst 1 000 TRY, plus notariearvode 30 % av avgiften (minst 58,82 TRY), 80,68 TRY per sida och 25,21 TRY registreringsavgift; försäljning TILL en handlare med yetki belgesi är befriad från harcen.",
+   "tr": "1 Ocak 2026'dan itibaren tescilli araç satış ve devirlerinde satış bedelinin binde 2'si (en az 1.000 TL) harç, harcın %30'u noter ücreti (en az 58,82 TL), sayfa başı 80,68 TL yazı ücreti ve 25,21 TL tescil ücreti alınır; yetki belgesi sahiplerine yapılan satışlar harçtan muaftır.",
+   "value": {
+    "sv": "0,2 % (minst 1 000 ₺) + 30 % arvode + sidor + 1 511 ₺ ruhsat",
+    "tr": "%0,2 harç (en az 1.000 ₺) + %30 noter ücreti + sayfa + 1.511 ₺ ruhsat"
+   },
+   "src": "492 sayılı Harçlar Kanunu (2) sayılı tarife I-5 (Law 7566, RG 4/12/2025); 2026 Yılı Noterlik Ücret Tarifesi md. 1, 3, 6 (RG 30/12/2025-33123)",
+   "url": "https://higm.adalet.gov.tr/Resimler/SayfaDokuman/202512301701273242026%20YILI%20NOTERL%C4%B0K%20%C3%9CCRET%20TAR%C4%B0FES%C4%B0.pdf",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Registreringsbevis (ruhsat) 2026",
+    "tr": "Ruhsat (tescil belgesi) 2026"
+   },
+   "group": "kostnad",
+   "sv": "Ett nytt registreringsbevis (motorlu araç tescil belgesi) kostar 1 511 TRY under 2026 och tas ut av notarien vid varje ägarbyte; skyltar tillkommer från auktoriserad skylttillverkare.",
+   "tr": "2026 yılında motorlu araç tescil belgesi bedeli 1.511 TL'dir ve devirde noter tarafından tahsil edilir; plaka basımı ayrıca ödenir.",
+   "value": {
+    "sv": "1 511 ₺",
+    "tr": "1.511 ₺"
+   },
+   "src": "Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 97), RG 24/12/2025-33117",
+   "url": "https://ms.hmb.gov.tr/uploads/sites/3/2025/12/2026-Degerli-Kagitlar-Tebligi-a3f95f2236d8ad45.pdf",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Ekspertisrapport för handlare",
+    "tr": "Galeriler için ekspertiz raporu"
+   },
+   "group": "kostnad",
+   "sv": "En handlare med yetki belgesi måste ta en ekspertisrapport från en TSE-godkänd verkstad inom tio dagar före försäljning av personbil/lätt lastbil (M1, N1) och lämna den till notarien; handlaren betalar.",
+   "tr": "Yetki belgeli işletme M1, M1G, N1 ve N1G sınıfı taşıtların satışından önceki on gün içinde TSE hizmet yeterlilik belgeli ekspertiz işletmesinden rapor alır ve notere ibraz eder; ücreti kural olarak işletme öder.",
+   "value": {
+    "sv": "Obligatorisk för handlare, inom 10 dagar före försäljning",
+    "tr": "Galericiler için zorunlu, satıştan önceki 10 gün içinde"
+   },
+   "src": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik md. 16, 15(1)(c)",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Ekspertiz: marknadspris 2026",
+    "tr": "Ekspertiz: 2026 piyasa fiyatı"
+   },
+   "group": "kostnad",
+   "sv": "Ekspertispriset är fritt; lokala prislistor 2026 visar cirka 2 000–3 000 TRY för grundpaket, 3 000–6 500 TRY för standard/omfattande och upp till 9 000–13 500 TRY för premiumpaket.",
+   "tr": "Ekspertiz ücreti serbesttir; 2026 yerel fiyat listelerinde temel paket 2.000–3.000 TL, standart/kapsamlı 3.000–6.500 TL, premium paketler 9.000–13.500 TL'ye kadar görülmektedir.",
+   "value": {
+    "sv": "2 000–13 500 ₺, oftast 3 000–6 500 ₺",
+    "tr": "2.000-13.500 ₺, çoğunlukla 3.000-6.500 ₺"
+   },
+   "src": "Market price lists (webtekno Tekirdağ, habergazetesi Samsun) — not an official tariff",
+   "url": "https://www.webtekno.com/tekirdag-en-iyi-oto-expertiz-firmalari-h217276.html",
+   "date": "2026",
+   "verified": false
+  },
+  {
+   "topic": {
+    "sv": "Moms (KDV) när du köper vrak av försäkringsbolag",
+    "tr": "Sigortadan sovtaj alımında KDV"
+   },
+   "group": "skatt",
+   "sv": "Begagnade personbilar ligger i KDV-lista I med 1 %, men 20 % gäller när säljaren hade avdragsrätt eller säljer i handel; vilken sats försäkringsbolaget sätter på fakturan för ett vrak (oftast 20 % enligt praxis) måste läsas på fakturan, ingen GİB-förhandsbesked verifierades.",
+   "tr": "Kullanılmış binek otomobiller (I) sayılı listede %1'e tabidir; KDV indirimi yapılmış veya ticareti yapılan araçlarda genel oran %20 uygulanır; sigorta şirketinin sovtaj faturasındaki oran faturada kontrol edilmelidir (resmî özelge doğrulanamadı).",
+   "value": {
+    "sv": "1 % eller 20 %: läs fakturan",
+    "tr": "%1 veya %20: faturaya bakın"
+   },
+   "src": "GİB KDV oranları tablosu, (I) sayılı liste sıra 9 (CK 5359, 29/3/2022) and genel oran %20 (CK 7346, RG 7/7/2023-32241)",
+   "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf",
+   "date": "2023-07-10",
+   "verified": false
+  },
+  {
+   "topic": {
+    "sv": "Moms vid återförsäljning: özel matrah (marginalmoms)",
+    "tr": "Satışta KDV: özel matrah"
+   },
+   "group": "skatt",
+   "sv": "Marginalmoms (20 % på skillnaden mellan sälj- och inköpspris) får bara en registrerad bilhandlare använda för bilar köpta från icke momsregistrerade och sålda utan väsentlig förändring; bilar köpta med momsfaktura från ett försäkringsbolag säljs med moms på hela priset (avdrag för ingående moms).",
+   "tr": "Özel matrah (alış bedeli düşüldükten sonra kalan tutar üzerinden %20) yalnızca ikinci el taşıt ticareti yapan mükelleflerce KDV mükellefi olmayanlardan alınıp vasfında esaslı değişiklik yapılmadan satılan taşıtlara uygulanır; sigorta şirketinden faturayla alınan araç tam bedel üzerinden KDV'lendirilir, yüklenilen KDV indirilir.",
+   "value": {
+    "sv": "20 % på hela priset med avdrag för ingående moms",
+    "tr": "Bedelin tamamına %20, yüklenilen KDV indirilir"
+   },
+   "src": "3065 sayılı KDV Kanunu md. 23(f) (Ek: 7104/6); 2007/13033 BKK (I) sayılı liste sıra 9 as amended by CK 5359",
+   "url": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=3065&mevzuatTur=Kanun&mevzuatTertip=5",
+   "date": "2026-10-22",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Inkomstskatt vid upprepad bilhandel",
+    "tr": "Düzenli araç alım satımında gelir vergisi"
+   },
+   "group": "skatt",
+   "sv": "Den som köper, reparerar och säljer bilar regelbundet med vinstsyfte driver handel (ticari kazanç) och måste registrera sig hos skattekontoret, föra bok, moms-redovisa och betala progressiv inkomstskatt 15–40 % (2026); med cirka en bil i månaden är man klart över gränsen.",
+   "tr": "Kâr amacıyla düzenli araç alıp onarıp satan kişi ticari kazanç elde eder; vergi dairesine kayıt, defter tutma, KDV beyanı ve 2026 tarifesine göre %15–40 gelir vergisi gerekir; ayda bir araç bu sınırı açıkça aşar.",
+   "value": {
+    "sv": "15–40 % efter årets vinst (2026)",
+    "tr": "Yıllık kâra göre %15-40 (2026)"
+   },
+   "src": "193 sayılı GVK md. 37 (ticari kazanç), md. 103; GİB Gelir Vergisi Tarifesi 2026; Yönetmelik md. 5 (>3 sales/yr = ticari)",
+   "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Behövs ett enskilt företag (şahıs şirketi)?",
+    "tr": "Şahıs şirketi gerekir mi?"
+   },
+   "group": "skatt",
+   "sv": "Ja i praktiken: yetki belgesi kräver inkomst- eller bolagsskatteregistrering och medlemskap i handels- eller hantverkskammare, så en enskild firma (şahıs işletmesi) eller ett bolag är förutsättningen för laglig handel i den här volymen.",
+   "tr": "Uygulamada evet: yetki belgesi için gelir/kurumlar vergisi mükellefiyeti ve meslek odası kaydı şarttır; bu hacimde yasal ticaret için şahıs işletmesi veya şirket gerekir.",
+   "value": {
+    "sv": "Ja, i praktiken",
+    "tr": "Pratikte evet"
+   },
+   "src": "Yönetmelik md. 6(1)(a)-(c)",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "TRAMER-kontroll via SMS 5664",
+    "tr": "SMS 5664 ile TRAMER sorgusu"
+   },
+   "group": "kontroll",
+   "sv": "Skicka registreringsnumret som SMS till 5664 (Turkcell, Türk Telekom, Vodafone) för bilens skadehistorik sedan 2003; \"PARCA <regnr> <datum>\" visar utbytta delar; det kostar 275 TRY per fråga.",
+   "tr": "Plakayı 5664'e SMS ile göndererek 2003'ten bu yana kasko ve trafik hasar geçmişi sorgulanır; değişen parçalar için \"PARCA 34ABC123 01/01/2020\" formatı kullanılır; ücret sorgu başına 275 TL'dir.",
+   "value": {
+    "sv": "275 ₺ per fråga",
+    "tr": "Sorgu başına 275 ₺"
+   },
+   "src": "SBM – SMS ile Sorgulama",
+   "url": "https://www.sbm.org.tr/tr/sms-sorgulamalari",
+   "date": "2026-10-22",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "TÜVTÜRK besiktning personbil 2026",
+    "tr": "TÜVTÜRK otomobil muayenesi 2026"
+   },
+   "group": "kostnad",
+   "sv": "Periodisk besiktning för personbil kostar 3 288,84 TRY inkl. moms 2026 (2025-priset 2 620,80 TRY höjt med omvärderingssatsen 25,49 %); avgasmätning cirka 460 TRY tillkommer och omprövning inom en månad är gratis.",
+   "tr": "2026 yılında otomobil periyodik muayene ücreti KDV dahil 3.288,84 TL'dir (2025'teki 2.620,80 TL'nin %25,49 yeniden değerleme ile artırılmış hali); egzoz emisyon ölçümü (~460 TL) ayrıca alınır, bir ay içinde tekrar muayene ücretsizdir.",
+   "value": {
+    "sv": "3 288,84 ₺",
+    "tr": "3.288,84 ₺"
+   },
+   "src": "tuvturk.com.tr fiyat listesi (2025: 2,620.80) × VUK 585 Genel Tebliği oranı 25.49 % (RG 27/11/2025-33090); matches 2026 press figures. tuvturk.com.tr refused connections from here, so the 2026 page itself was not opened",
+   "url": "https://www.tuvturk.com.tr/arac-muayene-fiyat-listesi.aspx",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Obligatorisk trafikförsäkring (zorunlu trafik sigortası)",
+    "tr": "Zorunlu trafik sigortası"
+   },
+   "group": "kostnad",
+   "sv": "Priset styrs av ett statligt maxpris per provins, fordonstyp och ägarens skadefria steg 0–8 (steg 4 är normalsteg); maxpriserna höjs varje månad av SEDDK och en bil måste ha försäkring innan den ställs på igen.",
+   "tr": "Prim, SEDDK'nın il, araç türü ve 0–8 hasarsızlık basamağına göre belirlediği azami tarifeye bağlıdır (başlangıç 4. basamak); azami primler aylık güncellenir ve yeniden trafiğe çıkış için poliçe şarttır.",
+   "value": {
+    "sv": "Statligt maxpris per provins och skadefritt steg",
+    "tr": "İl ve basamağa göre devlet tavan fiyatı"
+   },
+   "src": "SEDDK azami prim genelgeleri (via press); Tescil Yönetmeliği md. 43(2)(b)",
+   "url": "https://www.alomaliye.com/2026/08/07/zorunlu-trafik-sigortasi-primlerine-eylul-zammi-yuzde-1-75/amp/",
+   "date": "2026-09-01",
+   "verified": false
+  },
+  {
+   "topic": {
+    "sv": "Fordonsskatt (MTV)",
+    "tr": "Motorlu Taşıtlar Vergisi (MTV)"
+   },
+   "group": "kostnad",
+   "sv": "MTV betalas i januari och juli och beror på motorvolym och ålder, och för bilar registrerade från 2018 även på fordonets värde; beloppen höjdes 18,95 % för 2026 och skulden måste vara betald före ägarbyte eller avregistrering.",
+   "tr": "MTV ocak ve temmuzda iki taksitte ödenir; motor hacmi ve yaşa, 1/1/2018 sonrası tescilli araçlarda ayrıca taşıt değerine bağlıdır; 2026 için %18,95 artırılmıştır; devir ve trafikten çekme öncesi borç bulunmamalıdır.",
+   "value": {
+    "sv": "Beräknas hos GİB; höjd 18,95 % för 2026",
+    "tr": "GİB'de hesaplanır; 2026'da %18,95 artış"
+   },
+   "src": "GİB 2026 MTV ve TPC Rehberi; 58 Seri No.lu MTV Genel Tebliği; CK 10783 (%18.95)",
+   "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026MtvTpcRehberi.pdf",
+   "date": "2026-01-01",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Hur försäkringsbolagen säljer vrak (sovtaj-auktioner)",
+    "tr": "Sigortalar sovtaj araçları nasıl satar"
+   },
+   "group": "pert",
+   "sv": "Försäkringsbolagen säljer vrak via auktionsplattformar (ihale platformları) som måste annonsera minst två timmar i förväg, visa bilder, chassinummer, målade/utbytta delar och spärrar, och bara låta registrerade medlemmar buda.",
+   "tr": "Sigorta şirketleri hasarlı araçları ihale platformları üzerinden satar; platform ihaleyi en az iki saat önce ilan etmek, görsel, şasi no, boyalı/değişen parça ve kısıt bilgilerini vermek ve yalnızca üyelerin teklif vermesini sağlamak zorundadır.",
+   "value": {
+    "sv": "Via auktionsplattformar med regler",
+    "tr": "Kurallara tabi ihale platformları üzerinden"
+   },
+   "src": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik md. 2(2), md. 23",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  },
+  {
+   "topic": {
+    "sv": "Annonser som privatperson",
+    "tr": "Bireysel ilanlar"
+   },
+   "group": "handel",
+   "sv": "Annonsplattformar måste verifiera privatannonsörers identitet och får bara publicera en bil som ägs av annonsören, dennes make/maka eller släkting i första/andra led, eller som annonsören har fullmakt för; handlare utan belge får inte ens registrera sig som företag.",
+   "tr": "İlan platformları gerçek kişi ilan verenin kimliğini doğrular; ilana konu taşıt ilan verene, eşine veya birinci/ikinci derece kan hısımına ait olmalı ya da ilan veren taşıt sahibince yetkilendirilmiş olmalıdır; yetki belgesiz işletmeler platforma kaydedilemez.",
+   "value": {
+    "sv": "Bara egen eller nära släktings bil, eller med fullmakt",
+    "tr": "Sadece kendi veya yakın akrabanın aracı, ya da vekâletle"
+   },
+   "src": "Yönetmelik md. 22(1)(a)-(ç)",
+   "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+   "date": "2026-04-29",
+   "verified": true
+  }
+ ],
+ "defaults": {
+  "inspection": 3288.84,
+  "vatSalvagePct": 20,
+  "fixedYear": 40000,
+  "commissionPct": null,
+  "ekspertiz": null,
+  "notarySale": null
+ }
+}

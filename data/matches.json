@@ -1,0 +1,772 @@
+{
+ "updated": "2026-10-23",
+ "about": {
+  "sv": "Sidans egen databas för matchningen: vanliga bilar i försäkringsbolagens vrakförsäljning, typiska skador och vad delarna (çıkma) och arbetet kostar. Marknadspriserna är ungefärliga, ankrade i din Corsa 2016 (1 000 000 ₺), och vrakpriserna är typiska andelar av marknadspriset. Kontrollera alltid med de riktiga annonserna innan du bjuder. Belägg: bara Corsa 2016 är jämförd med en riktig annons (875 000 ₺ för 156 000 km, alltså under uppskattningen); övriga priser är obekräftade och märkta så i varje alternativ.",
+  "tr": "Eşleştirme için sitenin kendi veritabanı: sigorta şirketlerinin hasarlı satışlarında sık görülen araçlar, tipik hasarlar ve parçaların (çıkma) ile işçiliğin maliyeti. Piyasa fiyatları yaklaşıktır, sizin 2016 Corsa'nıza (1.000.000 ₺) göre ayarlandı; hasarlı fiyatları piyasa fiyatının tipik oranlarıdır. Teklif vermeden önce her zaman gerçek ilanlarla kontrol edin. Kanıt: yalnızca 2016 Corsa gerçek bir ilanla karşılaştırıldı (156.000 km için 875.000 ₺, yani tahminin altında); diğer fiyatlar doğrulanmadı ve her seçenekte öyle işaretlidir."
+ },
+ "fees": {
+  "tow": 6000,
+  "ekspertizBuy": 8000,
+  "notaryBuy": 3800,
+  "inspection": 3289,
+  "insurance": 9000,
+  "mtv": 4000,
+  "listing": 1500,
+  "notarySell": 3800,
+  "ekspertizSell": 8000
+ },
+ "classes": {
+  "B": {
+   "parts": 1.0,
+   "labor": 1.0
+  },
+  "C": {
+   "parts": 1.2,
+   "labor": 1.05
+  },
+  "D": {
+   "parts": 1.6,
+   "labor": 1.2
+  },
+  "SUV": {
+   "parts": 1.5,
+   "labor": 1.15
+  },
+  "VAN": {
+   "parts": 1.1,
+   "labor": 1.0
+  },
+  "PICKUP": {
+   "parts": 1.5,
+   "labor": 1.15
+  },
+  "PREMIUM": {
+   "parts": 2.6,
+   "labor": 1.6
+  }
+ },
+ "models": [
+  {
+   "id": "egea-mj",
+   "make": "Fiat",
+   "model": "Egea",
+   "engine": "1.3 Multijet",
+   "year": 2019,
+   "body": "sedan",
+   "class": "B",
+   "market": 1050000,
+   "sell": 0.4,
+   "motor": 60000,
+   "hue": 4
+  },
+  {
+   "id": "egea-fire",
+   "make": "Fiat",
+   "model": "Egea",
+   "engine": "1.4 Fire",
+   "year": 2018,
+   "body": "sedan",
+   "class": "B",
+   "market": 900000,
+   "sell": 0.4,
+   "motor": 42000,
+   "hue": 210
+  },
+  {
+   "id": "linea",
+   "make": "Fiat",
+   "model": "Linea",
+   "engine": "1.3 Multijet",
+   "year": 2014,
+   "body": "sedan",
+   "class": "B",
+   "market": 600000,
+   "sell": 0.6,
+   "motor": 60000,
+   "hue": 30
+  },
+  {
+   "id": "doblo",
+   "make": "Fiat",
+   "model": "Doblo",
+   "engine": "1.3 Multijet",
+   "year": 2016,
+   "body": "van",
+   "class": "VAN",
+   "market": 750000,
+   "sell": 0.5,
+   "motor": 65000,
+   "hue": 0
+  },
+  {
+   "id": "clio",
+   "make": "Renault",
+   "model": "Clio",
+   "engine": "1.5 dCi",
+   "year": 2017,
+   "body": "hatch",
+   "class": "B",
+   "market": 1000000,
+   "sell": 0.4,
+   "motor": 105000,
+   "hue": 50
+  },
+  {
+   "id": "megane",
+   "make": "Renault",
+   "model": "Megane",
+   "engine": "1.5 dCi",
+   "year": 2017,
+   "body": "sedan",
+   "class": "C",
+   "market": 1200000,
+   "sell": 0.5,
+   "motor": 110000,
+   "hue": 220
+  },
+  {
+   "id": "fluence",
+   "make": "Renault",
+   "model": "Fluence",
+   "engine": "1.5 dCi",
+   "year": 2014,
+   "body": "sedan",
+   "class": "C",
+   "market": 780000,
+   "sell": 0.6,
+   "motor": 100000,
+   "hue": 260
+  },
+  {
+   "id": "sandero",
+   "make": "Dacia",
+   "model": "Sandero Stepway",
+   "engine": "0.9 TCe",
+   "year": 2018,
+   "body": "hatch",
+   "class": "B",
+   "market": 800000,
+   "sell": 0.5,
+   "motor": 50000,
+   "hue": 25
+  },
+  {
+   "id": "duster",
+   "make": "Dacia",
+   "model": "Duster",
+   "engine": "1.5 dCi",
+   "year": 2018,
+   "body": "suv",
+   "class": "SUV",
+   "market": 1250000,
+   "sell": 0.5,
+   "motor": 110000,
+   "hue": 140
+  },
+  {
+   "id": "corsa",
+   "make": "Opel",
+   "model": "Corsa",
+   "engine": "1.4",
+   "year": 2016,
+   "body": "hatch",
+   "class": "B",
+   "market": 1000000,
+   "sell": 0.5,
+   "motor": 45000,
+   "hue": 355,
+   "anchor": true,
+   "check": {
+    "price": 875000,
+    "km": 156000,
+    "desc": "1.4 Design otomatik, 156 000 km",
+    "src": "arabam, annons aug 2026",
+    "url": "https://www.arabam.com/ilan/sahibinden-satilik-opel-corsa-1-4-design/sahibinden-opel-corsa-1-4-design-2016-model/30868635",
+    "date": "2026-10-23"
+   }
+  },
+  {
+   "id": "astra",
+   "make": "Opel",
+   "model": "Astra",
+   "engine": "1.6 CDTI",
+   "year": 2016,
+   "body": "sedan",
+   "class": "C",
+   "market": 1100000,
+   "sell": 0.6,
+   "motor": 95000,
+   "hue": 200
+  },
+  {
+   "id": "polo",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "engine": "1.4 TDI",
+   "year": 2017,
+   "body": "hatch",
+   "class": "B",
+   "market": 1050000,
+   "sell": 0.5,
+   "motor": 90000,
+   "hue": 190
+  },
+  {
+   "id": "golf",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "engine": "1.6 TDI",
+   "year": 2016,
+   "body": "hatch",
+   "class": "C",
+   "market": 1400000,
+   "sell": 0.6,
+   "motor": 110000,
+   "hue": 215
+  },
+  {
+   "id": "passat",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "engine": "1.6 TDI",
+   "year": 2016,
+   "body": "sedan",
+   "class": "D",
+   "market": 1750000,
+   "sell": 0.8,
+   "motor": 120000,
+   "hue": 225
+  },
+  {
+   "id": "corolla",
+   "make": "Toyota",
+   "model": "Corolla",
+   "engine": "1.6",
+   "year": 2018,
+   "body": "sedan",
+   "class": "C",
+   "market": 1300000,
+   "sell": 0.4,
+   "motor": 70000,
+   "hue": 0
+  },
+  {
+   "id": "auris",
+   "make": "Toyota",
+   "model": "Auris",
+   "engine": "1.4 D-4D",
+   "year": 2016,
+   "body": "hatch",
+   "class": "C",
+   "market": 1050000,
+   "sell": 0.6,
+   "motor": 85000,
+   "hue": 180
+  },
+  {
+   "id": "i20",
+   "make": "Hyundai",
+   "model": "i20",
+   "engine": "1.4",
+   "year": 2018,
+   "body": "hatch",
+   "class": "B",
+   "market": 950000,
+   "sell": 0.5,
+   "motor": 55000,
+   "hue": 330
+  },
+  {
+   "id": "accent",
+   "make": "Hyundai",
+   "model": "Accent Blue",
+   "engine": "1.6 CRDi",
+   "year": 2016,
+   "body": "sedan",
+   "class": "B",
+   "market": 850000,
+   "sell": 0.5,
+   "motor": 90000,
+   "hue": 205
+  },
+  {
+   "id": "tucson",
+   "make": "Hyundai",
+   "model": "Tucson",
+   "engine": "1.6",
+   "year": 2017,
+   "body": "suv",
+   "class": "SUV",
+   "market": 1750000,
+   "sell": 0.8,
+   "motor": 120000,
+   "hue": 165
+  },
+  {
+   "id": "focus",
+   "make": "Ford",
+   "model": "Focus",
+   "engine": "1.6 TDCi",
+   "year": 2016,
+   "body": "sedan",
+   "class": "C",
+   "market": 1000000,
+   "sell": 0.6,
+   "motor": 85000,
+   "hue": 215
+  },
+  {
+   "id": "fiesta",
+   "make": "Ford",
+   "model": "Fiesta",
+   "engine": "1.4 TDCi",
+   "year": 2016,
+   "body": "hatch",
+   "class": "B",
+   "market": 800000,
+   "sell": 0.6,
+   "motor": 75000,
+   "hue": 10
+  },
+  {
+   "id": "courier",
+   "make": "Ford",
+   "model": "Transit Courier",
+   "engine": "1.5 TDCi",
+   "year": 2018,
+   "body": "van",
+   "class": "VAN",
+   "market": 850000,
+   "sell": 0.5,
+   "motor": 80000,
+   "hue": 0
+  },
+  {
+   "id": "connect",
+   "make": "Ford",
+   "model": "Transit Connect",
+   "engine": "1.5 TDCi",
+   "year": 2017,
+   "body": "van",
+   "class": "VAN",
+   "market": 950000,
+   "sell": 0.5,
+   "motor": 85000,
+   "hue": 210
+  },
+  {
+   "id": "ranger",
+   "make": "Ford",
+   "model": "Ranger",
+   "engine": "2.2 TDCi",
+   "year": 2016,
+   "body": "pickup",
+   "class": "PICKUP",
+   "market": 1700000,
+   "sell": 1.0,
+   "motor": 150000,
+   "hue": 30
+  },
+  {
+   "id": "p301",
+   "make": "Peugeot",
+   "model": "301",
+   "engine": "1.6 HDi",
+   "year": 2017,
+   "body": "sedan",
+   "class": "B",
+   "market": 800000,
+   "sell": 0.6,
+   "motor": 75000,
+   "hue": 235
+  },
+  {
+   "id": "p208",
+   "make": "Peugeot",
+   "model": "208",
+   "engine": "1.2 PureTech",
+   "year": 2018,
+   "body": "hatch",
+   "class": "B",
+   "market": 900000,
+   "sell": 0.6,
+   "motor": 60000,
+   "hue": 45
+  },
+  {
+   "id": "celysee",
+   "make": "Citroën",
+   "model": "C-Elysée",
+   "engine": "1.6 HDi",
+   "year": 2017,
+   "body": "sedan",
+   "class": "B",
+   "market": 780000,
+   "sell": 0.6,
+   "motor": 75000,
+   "hue": 240
+  },
+  {
+   "id": "civic",
+   "make": "Honda",
+   "model": "Civic",
+   "engine": "1.6",
+   "year": 2017,
+   "body": "sedan",
+   "class": "C",
+   "market": 1350000,
+   "sell": 0.5,
+   "motor": 85000,
+   "hue": 0
+  },
+  {
+   "id": "qashqai",
+   "make": "Nissan",
+   "model": "Qashqai",
+   "engine": "1.5 dCi",
+   "year": 2016,
+   "body": "suv",
+   "class": "SUV",
+   "market": 1500000,
+   "sell": 0.8,
+   "motor": 110000,
+   "hue": 20
+  },
+  {
+   "id": "sportage",
+   "make": "Kia",
+   "model": "Sportage",
+   "engine": "1.6 CRDi",
+   "year": 2017,
+   "body": "suv",
+   "class": "SUV",
+   "market": 1700000,
+   "sell": 0.8,
+   "motor": 130000,
+   "hue": 195
+  },
+  {
+   "id": "c200",
+   "make": "Mercedes-Benz",
+   "model": "C 200 d",
+   "engine": "1.6",
+   "year": 2015,
+   "body": "sedan",
+   "class": "PREMIUM",
+   "market": 2300000,
+   "sell": 1.2,
+   "motor": 250000,
+   "hue": 220
+  },
+  {
+   "id": "bmw320",
+   "make": "BMW",
+   "model": "320d",
+   "engine": "2.0",
+   "year": 2015,
+   "body": "sedan",
+   "class": "PREMIUM",
+   "market": 2200000,
+   "sell": 1.2,
+   "motor": 230000,
+   "hue": 212
+  }
+ ],
+ "damages": [
+  {
+   "id": "front",
+   "zone": "front",
+   "kind": "kaza",
+   "salvage": 0.58,
+   "months": 0.4,
+   "buffer": 10,
+   "sv": "Lätt frontskada",
+   "tr": "Hafif ön hasar",
+   "what": {
+    "sv": "Stötfångare, lampa och kylare; krockkuddarna hela",
+    "tr": "Tampon, far ve radyatör; airbagler sağlam"
+   },
+   "search": "ön tampon",
+   "parts": [
+    [
+     "ön tampon",
+     "främre stötfångare",
+     3500
+    ],
+    [
+     "ön tampon demiri",
+     "stötfångarbalk fram",
+     2000
+    ],
+    [
+     "sol far",
+     "vänster strålkastare",
+     5500
+    ],
+    [
+     "radyatör",
+     "kylare",
+     2500
+    ],
+    [
+     "klima radyatörü (kondenser)",
+     "AC-kondensor",
+     3000
+    ],
+    [
+     "panjur",
+     "grill",
+     1500
+    ]
+   ],
+   "labor": 15000,
+   "paint": 12000
+  },
+  {
+   "id": "airbag",
+   "zone": "front",
+   "kind": "kaza",
+   "salvage": 0.47,
+   "months": 0.75,
+   "buffer": 20,
+   "sv": "Frontskada med utlösta krockkuddar",
+   "tr": "Airbag açmış ön hasar",
+   "what": {
+    "sv": "Hela fronten, krockkuddar, styrenhet och instrumentbräda",
+    "tr": "Komple ön, airbagler, airbag beyni ve torpido"
+   },
+   "search": "airbag seti",
+   "parts": [
+    [
+     "ön tampon",
+     "främre stötfångare",
+     3500
+    ],
+    [
+     "ön tampon demiri",
+     "stötfångarbalk fram",
+     2000
+    ],
+    [
+     "sol far",
+     "vänster strålkastare",
+     5500
+    ],
+    [
+     "sağ far",
+     "höger strålkastare",
+     5500
+    ],
+    [
+     "radyatör",
+     "kylare",
+     2500
+    ],
+    [
+     "klima radyatörü (kondenser)",
+     "AC-kondensor",
+     3000
+    ],
+    [
+     "kaput",
+     "motorhuv",
+     6000
+    ],
+    [
+     "sol ön çamurluk",
+     "vänster framskärm",
+     3000
+    ],
+    [
+     "ön panel",
+     "frontpanel",
+     4000
+    ],
+    [
+     "sürücü airbag",
+     "förarens krockkudde",
+     7000
+    ],
+    [
+     "yolcu airbag",
+     "passagerarens krockkudde",
+     8000
+    ],
+    [
+     "airbag beyni",
+     "krockkuddestyrenhet",
+     5000
+    ],
+    [
+     "torpido",
+     "instrumentbräda",
+     9000
+    ],
+    [
+     "emniyet kemeri",
+     "säkerhetsbälte",
+     5000
+    ]
+   ],
+   "labor": 35000,
+   "paint": 25000
+  },
+  {
+   "id": "rear",
+   "zone": "rear",
+   "kind": "kaza",
+   "salvage": 0.6,
+   "months": 0.5,
+   "buffer": 10,
+   "sv": "Bakskada",
+   "tr": "Arka hasar",
+   "what": {
+    "sv": "Stötfångare, baklucka, lyktor och bakpanel",
+    "tr": "Tampon, bagaj kapağı, stoplar ve arka panel"
+   },
+   "search": "bagaj kapağı",
+   "parts": [
+    [
+     "arka tampon",
+     "bakre stötfångare",
+     3500
+    ],
+    [
+     "arka tampon demiri",
+     "stötfångarbalk bak",
+     2000
+    ],
+    [
+     "bagaj kapağı",
+     "baklucka",
+     6000
+    ],
+    [
+     "sol stop lambası",
+     "vänster baklykta",
+     2500
+    ],
+    [
+     "sağ stop lambası",
+     "höger baklykta",
+     2500
+    ],
+    [
+     "arka panel",
+     "bakpanel",
+     3500
+    ]
+   ],
+   "labor": 18000,
+   "paint": 15000
+  },
+  {
+   "id": "side",
+   "zone": "side",
+   "kind": "kaza",
+   "salvage": 0.57,
+   "months": 0.6,
+   "buffer": 15,
+   "sv": "Sidoskada",
+   "tr": "Yan hasar",
+   "what": {
+    "sv": "Två dörrar, skärm, spegel och tröskel",
+    "tr": "İki kapı, çamurluk, ayna ve marşpiyel"
+   },
+   "search": "ön kapı",
+   "parts": [
+    [
+     "ön kapı",
+     "framdörr",
+     7000
+    ],
+    [
+     "arka kapı",
+     "bakdörr",
+     7000
+    ],
+    [
+     "çamurluk",
+     "skärm",
+     3000
+    ],
+    [
+     "yan ayna",
+     "sidospegel",
+     3000
+    ],
+    [
+     "kapı camı",
+     "sidoruta",
+     2000
+    ]
+   ],
+   "labor": 25000,
+   "paint": 20000
+  },
+  {
+   "id": "engine",
+   "zone": "engine",
+   "kind": "motor",
+   "salvage": 0.55,
+   "months": 0.5,
+   "buffer": 25,
+   "sv": "Motorskada, karossen hel",
+   "tr": "Motor arızalı, kaporta sağlam",
+   "what": {
+    "sv": "Begagnad komplett motor, kamrem, olja och montering",
+    "tr": "Çıkma komple motor, triger, yağ ve montaj"
+   },
+   "search": "komple motor",
+   "parts": [
+    [
+     "çıkma motor (komple)",
+     "begagnad motor (komplett)",
+     "motor"
+    ],
+    [
+     "triger seti",
+     "kamremssats",
+     4000
+    ],
+    [
+     "motor yağı ve filtre",
+     "motorolja och filter",
+     3000
+    ],
+    [
+     "su pompası",
+     "vattenpump",
+     1500
+    ]
+   ],
+   "labor": 15000,
+   "paint": 0
+  },
+  {
+   "id": "hail",
+   "zone": "hail",
+   "kind": "kaza",
+   "salvage": 0.7,
+   "months": 0.4,
+   "buffer": 10,
+   "discount": 10,
+   "sv": "Haglskada",
+   "tr": "Dolu hasarı",
+   "what": {
+    "sv": "Bucklor utan lack (PDR) och en ny vindruta",
+    "tr": "Boyasız göçük düzeltme ve ön cam"
+   },
+   "search": "ön cam",
+   "parts": [
+    [
+     "ön cam (muadil)",
+     "vindruta (kopia)",
+     4500
+    ]
+   ],
+   "labor": 30000,
+   "paint": 0
+  }
+ ]
+}
