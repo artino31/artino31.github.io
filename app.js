@@ -553,7 +553,7 @@
   }
   const evl = (a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
   const adLink = (url, label) => { const a = evl(Object.assign(el("a", "", label || t("topp.ev.ad")), { href: url })); if (DEAD[url]) { a.classList.add("ad-dead"); a.title = t("ad.gone"); } return a; };
-  const adThumb = (ad, alt) => { if (!ad || !ad.img) return null; const a = adLink(ad.url, ""); a.className = "pt-thumb"; const im = el("img"); im.src = ad.img.replace("/thumbs/", "/view/"); const t0 = ad.img; im.addEventListener("error", () => { if (im.src !== t0) im.src = t0; else a.remove(); }, { once: false }); im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; a.append(im); return a; };
+  const adThumb = (ad, alt) => { if (!ad || !ad.img) return null; const a = adLink(ad.url, ""); a.textContent = ""; a.className = "pt-thumb"; const im = el("img"); im.src = ad.img.replace("/thumbs/", "/view/"); const t0 = ad.img; im.addEventListener("error", () => { if (im.src !== t0) im.src = t0; else a.remove(); }, { once: false }); im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; a.append(im); return a; };
   function dialog() {
     let dlg = $("#mDlg");
     if (!dlg) {
