@@ -637,7 +637,17 @@
       const ul = el("ul", "m-ev-parts");
       for (const p of x.parts) {
         const li2 = el("li", p.ev ? "" : "m-ev-no"), nm2 = lang === "tr" ? p.tr : p.sv + " (" + p.tr + ")";
-        if (p.ev && p.ev.ad) li2.append(...[adThumb(p.ev.ad, nm2)].filter(Boolean), document.createTextNode(t(p.ev.n > 1 ? "topp.ev.needAd" : "topp.ev.needAd1", { part: nm2, v: tl(p.p), n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max), d: p.ev.ad.title, c: p.ev.ad.city || "–" }) + " "), adLink(p.ev.ad.url), ...(p.ev.ad.ok ? [el("small", "m-okat", " " + t("ad.okAt", { v: when(p.ev.ad.ok) }))] : []));
+        if (p.ev && p.ev.ad) {
+          li2.className = "pc";
+          const ad = p.ev.ad, th = adThumb(ad, nm2), tx2 = el("div", "pc-t");
+          const hd = el("div", "pc-h"); hd.append(el("span", "pc-n", lang === "tr" ? p.tr : p.sv), el("b", "pc-p", tl(p.p)));
+          const meta = el("div", "pc-m", (p.ev.n > 1 ? t("topp.ev.cm", { n: p.ev.n, lo: tl(p.ev.min), hi: tl(p.ev.max) }) : t("topp.ev.c1")) + " · " + (ad.city || "–"));
+          const ttl = el("div", "pc-d", ad.title);
+          tx2.append(hd, meta, ttl);
+          const ft = el("div", "pc-f"); ft.append(adLink(ad.url, t("topp.ev.ad") + " ↗"), ...(ad.ok ? [el("small", "m-okat", t("ad.okAt", { v: when(ad.ok) }))] : []));
+          tx2.append(ft);
+          li2.append(...[th].filter(Boolean), tx2);
+        }
         else li2.textContent = t("topp.ev.needNo", { part: nm2, v: tl(p.p) });
         ul.append(li2);
       }

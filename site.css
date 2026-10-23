@@ -391,3 +391,23 @@ a.ad-dead { color: var(--muted) !important; text-decoration: line-through; }
 .pt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-parts li, .m-ev-parts li { list-style: none; }
 .m-parts, .m-ev-parts { padding-left: 0; }
+
+/* Reservdelar: kompakta kort med bild, Outfit-rubrik och en rad metadata */
+.m-ev-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; margin-top: 8px; }
+.m-ev-parts li { margin: 0; }
+.m-ev-parts li.m-ev-no { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.m-ev-parts li.pc { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface-2); }
+.m-ev-parts .pt-thumb { flex: none; margin: 0; width: 72px; height: 72px; border-radius: 9px; }
+.pc-t { min-width: 0; flex: 1; font-size: 12px; line-height: 1.35; }
+.pc-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.pc-n { font-family: var(--f-soft); font-weight: 500; font-size: 14px; letter-spacing: 0.01em; text-transform: capitalize; }
+.pc-p { font-family: var(--f-soft); font-weight: 600; font-size: 14px; color: var(--amber-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pc-m { color: var(--muted); font-size: 11.5px; }
+.pc-d { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .8; }
+.pc-f { display: flex; gap: 8px; align-items: baseline; margin-top: 2px; font-size: 11.5px; }
+.pc-f a { color: var(--amber-2); text-decoration: none; }
+.pc-f a:hover { text-decoration: underline; }
+/* kortets chips */
+.m-parts li { display: flex; align-items: center; gap: 6px; font-family: var(--f-soft); font-size: 11.5px; padding: 3px 8px 3px 3px; border-radius: 10px; }
+.m-parts li:not(:has(.pt-thumb)) { padding-left: 8px; }
+.m-parts .pt-thumb { margin: 0; width: 34px; height: 26px; border-radius: 6px; }
