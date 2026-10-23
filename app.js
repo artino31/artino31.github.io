@@ -265,6 +265,8 @@
   }
   async function openAd(url, from) {
     if (DEAD[url]) { notice(t("ad.gone")); return; }
+    // (fönstret öppnas direkt vid klicket, så att webbläsaren inte stoppar det efter kontrollen)
+    const win = window.open("", "_blank");
     if (from) from.classList.add("ad-checking");
     let ok = null;
     try {
@@ -277,9 +279,10 @@
       try { localStorage.setItem("hb-dead", JSON.stringify(DEAD)); } catch (_) {}
       if (from) from.classList.add("ad-dead");
       notice(t("ad.gone"));
+      if (win) win.close();
       return;
     }
-    window.open(url, "_blank", "noopener");
+    if (win) { try { win.opener = null; } catch (_) {} win.location.href = url; } else window.open(url, "_blank", "noopener");
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
