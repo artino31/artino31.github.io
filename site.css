@@ -311,3 +311,8 @@ textarea.msg:focus-visible { outline: 2px solid var(--amber); outline-offset: 0;
 .m-ev-phs .m-ev-ph { margin: 0; }
 .m-ev-phs .m-ev-ph img { height: 200px; max-height: none; }
 .m-r-ev td:first-child { color: var(--good); }
+.m-photo.m-link { cursor: pointer; }
+.m-photo.m-link img { transition: filter 0.2s, transform 0.3s; }
+.m-photo.m-link:hover img { filter: brightness(1.12); transform: scale(1.03); }
+.m-photo.m-link:hover figcaption { background: var(--amber); color: #111; }
+.m-ev-ph:hover img { filter: brightness(1.1); }

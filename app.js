@@ -264,7 +264,7 @@
     const r = PARTS && PARTS.m && PARTS.m[m.id] && PARTS.m[m.id][d.id];
     if (!r) return null;
     const a = (PARTS.ads || {})[r[2]];
-    return { med: r[0], n: r[1], min: r[3], max: r[4], src: PARTS.src || "otocikma", date: PARTS.date, ad: a ? { title: a[0], url: a[1], img: a[2], price: a[3], date: a[4], city: a[5] } : null };
+    return { med: r[0], n: r[1], min: r[3], max: r[4], yr: !!r[5], src: PARTS.src || "otocikma", date: PARTS.date, ad: a ? { title: a[0], url: a[1], img: a[2], price: a[3], date: a[4], city: a[5] } : null };
   }
   function deal(m, d) {
     const cls = (MATCH.classes || {})[m.class] || { parts: 1, labor: 1 }, f = MATCH.fees || {};
@@ -375,17 +375,19 @@
   const carName = (m) => m.make + " " + m.model + " " + m.year;
 
   // Annonsens egen bild (länkad från annonsen, inte kopierad hit); faller tillbaka på ritningen om den inte går att visa
-  function photo(img, src, alt, fallback) {
+  // (ett tryck på bilden öppnar just den annonsen; resten av rutan söker som förut)
+  function photo(img, src, alt, fallback, url) {
     if (!img) return fallback();
-    const f = el("figure", "m-photo"), i = el("img");
+    const f = el("figure", "m-photo" + (url ? " m-link" : "")), i = el("img");
     i.src = img; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; i.referrerPolicy = "no-referrer";
     i.addEventListener("error", () => f.replaceWith(fallback()));
-    f.append(i, el("figcaption", "", src));
-    f.title = t("topp.photo", { s: src });
+    f.append(i, el("figcaption", "", src + (url ? " ↗" : "")));
+    f.title = url ? t("topp.photoOpen", { s: src }) : t("topp.photo", { s: src });
+    if (url) f.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.open(url, "_blank", "noopener"); });
     return f;
   }
-  const carPhoto = (x) => photo(x.m.check && x.m.check.img, x.m.check && x.m.check.src, carName(x.m), () => carSvg(x.m, x.d));
-  const partPhoto = (x) => photo(x.pe && x.pe.ad && x.pe.ad.img, x.pe && x.pe.src, x.pe && x.pe.ad ? x.pe.ad.title : "", () => partSvg(x.d));
+  const carPhoto = (x) => photo(x.m.check && x.m.check.img, x.m.check && x.m.check.src, carName(x.m), () => carSvg(x.m, x.d), x.m.check && x.m.check.url);
+  const partPhoto = (x) => photo(x.pe && x.pe.ad && x.pe.ad.img, x.pe && x.pe.src, x.pe && x.pe.ad ? x.pe.ad.title : "", () => partSvg(x.d), x.pe && x.pe.ad && x.pe.ad.url);
   // Stor bild med länk till annonsen, i belägget
   function evPhoto(img, url, alt, src) {
     const pa = Object.assign(el("a", "m-ev-ph"), { href: url, target: "_blank", rel: "noopener noreferrer" }), pi = el("img");
@@ -449,7 +451,7 @@
     const pe = x.pe, lp = x.parts.find((p) => p.ev), pn = lp ? (lang === "tr" ? lp.tr : lp.sv) : "";
     const prow = el("p", pe ? "m-ev-ok" : "m-ev-no");
     if (pe && pe.ad) {
-      prow.append(document.createTextNode(t(pe.n > 1 ? "topp.ev.part" : "topp.ev.part1", { part: pn, v: tl(pe.med), n: pe.n, lo: tl(pe.min), hi: tl(pe.max), d: pe.ad.title, p: tl(pe.ad.price), c: pe.ad.city, s: pe.src }) + " "), evl(Object.assign(el("a", "", t("topp.ev.ad")), { href: pe.ad.url })));
+      prow.append(document.createTextNode(t(pe.n > 1 ? "topp.ev.part" : "topp.ev.part1", { fit: t(pe.yr ? "topp.ev.fitY" : "topp.ev.fitN"), part: pn, v: tl(pe.med), n: pe.n, lo: tl(pe.min), hi: tl(pe.max), d: pe.ad.title, p: tl(pe.ad.price), c: pe.ad.city, s: pe.src }) + " "), evl(Object.assign(el("a", "", t("topp.ev.ad")), { href: pe.ad.url })));
     } else prow.textContent = t("topp.ev.partNo");
     const row2 = el("p", "m-ev-no", t(pe ? "topp.ev.rest2" : "topp.ev.rest"));
     const fm = el("form", "m-ev-f"), inp = el("input");
@@ -470,7 +472,7 @@
     ev.append(el("h4", "", t("topp.ev.h")));
     const phs = el("div", "m-ev-phs");
     if (ck && ck.img) phs.append(evPhoto(ck.img, ck.url, carName(x.m), ck.src));
-    if (pe && pe.ad && pe.ad.img) phs.append(evPhoto(pe.ad.img, pe.ad.url, pe.ad.title, pe.src));
+    if (pe && pe.ad && pe.ad.img) phs.append(evPhoto(pe.ad.img.replace("/thumbs/", "/view/"), pe.ad.url, pe.ad.title, pe.src));
     if (phs.childNodes.length) ev.append(phs);
     ev.append(row1, prow, row2, ls, fm);
     dlg.append(head, pics, tb, ev, row, el("p", "note", t("topp.d.est")));
