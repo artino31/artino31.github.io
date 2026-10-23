@@ -387,7 +387,7 @@ a.ad-dead { color: var(--muted) !important; text-decoration: line-through; }
 .cmp-p { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cmp-ok { color: var(--good); }
 
-.pt-thumb { display: inline-block; vertical-align: middle; margin: 0 8px 2px 0; width: 56px; height: 42px; border-radius: 6px; overflow: hidden; background: rgba(128,128,128,.15); }
+.pt-thumb { display: inline-block; vertical-align: middle; margin: 0 8px 2px 0; width: 96px; height: 72px; border-radius: 6px; overflow: hidden; background: rgba(128,128,128,.15); }
 .pt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-parts li, .m-ev-parts li { list-style: none; }
 .m-parts, .m-ev-parts { padding-left: 0; }
