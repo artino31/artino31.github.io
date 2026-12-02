@@ -175,6 +175,10 @@ const I18N = {
     "cmp.orig": "originallack, inga bytta delar",
     "cmp.severe": "tung skada i historiken",
     "cmp.since": "ute i {n} dagar",
+    "topp.q": "Sök i listan", "topp.q.ph": "Sök: märke, modell, år eller stad", "topp.q.hits": "{n} vrak passar ”{q}”.", "topp.q.none": "Inga vrak i listan passar ”{q}” just nu.", "topp.q.web": "Sök ”{q}” hos alla källor ↗",
+    "topp.new": "Ny", "topp.newTitle": "Kom med i den senaste hämtningen från nätet", "topp.newN": "{n} nya vrak sedan sist. Listan hämtades {v}.", "topp.newN1": "1 nytt vrak sedan sist. Listan hämtades {v}.",
+    "topp.noNewIn": "Listan hämtades på nytt {v}, utan nya vrak sedan sist.", "topp.noNew": "Inga nya vrak än: listan hämtades {v} och hämtas igen var tredje timme.", "topp.fresh": "Listan hämtas från nätet var tredje timme, senast {v}.",
+    "kopa.hits": "{n} vrak i den hämtade listan passar sökningen.", "kopa.hits1": "1 vrak i den hämtade listan passar sökningen.", "kopa.hits0": "Inget vrak i listan som hämtades {v} passar sökningen; länkarna nedan söker hos varje källa.", "kopa.showHits": "Visa i listan ↑",
   },
   tr: {
     brand: "Hatay Hasar",
@@ -350,5 +354,9 @@ const I18N = {
     "cmp.orig": "boyasız, değişensiz",
     "cmp.severe": "ağır hasar kayıtlı",
     "cmp.since": "{n} gündür ilanda",
+    "topp.q": "Listede ara", "topp.q.ph": "Ara: marka, model, yıl veya şehir", "topp.q.hits": "“{q}” ile eşleşen {n} araç.", "topp.q.none": "Şu anda listede “{q}” ile eşleşen araç yok.", "topp.q.web": "Tüm kaynaklarda “{q}” ara ↗",
+    "topp.new": "Yeni", "topp.newTitle": "İnternetten yapılan son taramada eklendi", "topp.newN": "Son bakışınızdan beri {n} yeni hasarlı araç. Liste {v} tarihinde alındı.", "topp.newN1": "Son bakışınızdan beri 1 yeni hasarlı araç. Liste {v} tarihinde alındı.",
+    "topp.noNewIn": "Liste {v} tarihinde yenilendi; son bakışınızdan beri yeni araç yok.", "topp.noNew": "Henüz yeni araç yok: liste {v} tarihinde alındı ve her üç saatte bir yenilenir.", "topp.fresh": "Liste her üç saatte bir internetten yenilenir, son güncelleme {v}.",
+    "kopa.hits": "Alınan listede bu aramaya uyan {n} hasarlı araç var.", "kopa.hits1": "Alınan listede bu aramaya uyan 1 hasarlı araç var.", "kopa.hits0": "{v} tarihinde alınan listede bu aramaya uyan araç yok; aşağıdaki bağlantılar her kaynakta arar.", "kopa.showHits": "Listede göster ↑",
   },
 };

@@ -331,6 +331,14 @@ textarea.msg:focus-visible { outline: 2px solid var(--amber); outline-offset: 0;
 .topp-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--axis); cursor: pointer; transition: background 0.2s, transform 0.2s; }
 .topp-dot:hover { background: var(--muted); transform: scale(1.25); }
 .topp-dot.on { background: var(--amber); width: 22px; border-radius: 5px; }
+/* Sökrutan i topplistan, märket för nya vrak och träffarna i Köpa */
+.topp-q { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin: -4px 0 16px; }
+.topp-q input { flex: 0 1 360px; min-width: 0; width: 100%; background: var(--surface-2); border: 1px solid var(--hair); border-radius: 10px; padding: 8px 12px; color: var(--ink); }
+.topp-q input::placeholder { color: var(--muted); }
+.topp-q input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255, 179, 64, 0.14); }
+.topp-q-n { color: var(--ink-2); font-size: 13px; }
+.m-new { display: inline-block; margin-left: 7px; padding: 1px 7px; border-radius: 999px; background: var(--amber); color: var(--amber-ink); font-size: 10.5px; font-weight: 650; letter-spacing: 0.03em; vertical-align: 2px; }
+.kopa-hits { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 12px; color: var(--ink-2); }
 .go-next .match { animation: m-next 0.38s ease-out both; animation-delay: calc(var(--i) * 18ms); }
 .go-prev .match { animation: m-prev 0.38s ease-out both; animation-delay: calc(var(--i) * 18ms); }
 @keyframes m-next { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }

@@ -378,8 +378,11 @@
   const PD_FEES = 12000;
   const goal = () => n(ST.bud && ST.bud.target) || 100000;
   const SRCN = { otocikma: "otocikma", pertdunyasi: "Pert Dünyası", otosor: "otosor" };
-  const endsAt = (w) => (w.end ? Date.parse(w.end.replace(" ", "T") + ":00+03:00") : NaN);
-  const live = (w) => !w.auction || !(endsAt(w) <= Date.now());
+  // (sluttiden i turkisk tid, "2026-12-03 10:29"; äldre data skriver den utan nollor, "2026-12-3 10:29:0")
+  const endsAt = (w) => { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{1,2})/.exec(w.end || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 3, +m[5]) : NaN; };
+  const live = (w) => !w.auction || endsAt(w) > Date.now();
+  // Nytt i den senaste hämtningen från nätet (data/wrecks.json: first, när vraket kom med; since, den första hämtningen)
+  const isNew = (w) => !!(w && w.first && WRECKS && WRECKS.since && w.first > WRECKS.since && Date.now() - Date.parse(w.first) < 36 * 36e5);
   const nameOf = (x) => carName(x.m, x.w ? x.w.year : x.upg ? x.u.year : null);
   // (annonsen säger inte var skadan sitter: då står det så, fast den räknas som en frontskada)
   const dmgLabel = (x) => (x.w && !x.w.dmgKnown ? t("topp.dmgUnknown") : x.w && x.w.sum ? t("zone." + (x.w.nodmg ? "none" : x.w.dmg)) : tx(x.d));
@@ -468,13 +471,48 @@
   const toppMode = () => (TP.mode === "upg" ? "upg" : "vrak");
   // (insatsen väljs för varje läge för sig: uppgraderingarna börjar med Alla, eftersom bilarna där är hela bilar i trafik)
   const maxOf = (mode) => n(mode === "upg" ? TP.maxU : TP.max);
-  const pool = (mode) => { const all = mode === "upg" ? upgList() : wreckList(), mx = maxOf(mode); return mx > 0 ? all.filter((x) => x.capital <= mx) : all; };
+  /* Sökningen i listan: varje ord ska finnas hos bilen (märke, modell, motor, stad, annonsens titel, källan, skadan); ett årtal
+     som 2016 eller ett spann som 2014-2017 jämförs med årsmodellen. Stora och små bokstäver och turkiska tecken räknas lika. */
+  const fold = (s) => String(s == null ? "" : s).toLocaleLowerCase("tr").replace(/[çğıöşüâåäë]/g, (c) => TRMAP[c] || c);
+  const YR = /^((?:19|20)\d\d)(?:-((?:19|20)\d\d))?$/;
+  function hayOf(x) {
+    const w = x.w || {}, a = x.upg && x.u.ad ? x.u.ad : {};
+    return fold([x.m.make, x.m.model, x.m.engine, w.city, w.title, w.src && (SRCN[w.src] || w.src), w.tag, x.d ? tx(x.d) : "", x.upg ? x.pk.name : "", a.city, a.title, x.heavy ? t("topp.heavy") : ""].filter(Boolean).join(" "));
+  }
+  function matchQ(x, q) {
+    const ws = fold(q).split(/[\s,;]+/).filter(Boolean);
+    if (!ws.length) return true;
+    const y = x.w ? x.w.year : x.upg ? x.u.year : x.m.year;
+    let h = null;
+    return ws.every((wd) => {
+      const r = YR.exec(wd);
+      if (r) return r[2] ? y >= +r[1] && y <= +r[2] : y === +r[1];
+      if (h == null) h = hayOf(x);
+      return h.includes(wd);
+    });
+  }
+  const pool = (mode) => { const all = mode === "upg" ? upgList() : wreckList(), mx = maxOf(mode), q = TP.q || ""; return all.filter((x) => (!(mx > 0) || x.capital <= mx) && matchQ(x, q)); };
+  // Samma sökning hos alla källor (Köpa): märket och modellen ur rutan, ett årtal som årsmodell
+  function toScanQ(q) {
+    const ws = String(q || "").trim().split(/\s+/).filter(Boolean), yr = ws.map((w) => YR.exec(w)).find(Boolean), rest = ws.filter((w) => !YR.test(w));
+    const models = (MATCH && MATCH.models) || [], makes = new Map(models.map((m) => [fold(m.make), m.make]));
+    let make = "", i0 = 0;
+    if (rest.length > 1 && makes.has(fold(rest[0] + " " + rest[1]))) { make = makes.get(fold(rest[0] + " " + rest[1])); i0 = 2; }
+    else if (rest.length && makes.has(fold(rest[0]))) { make = makes.get(fold(rest[0])); i0 = 1; }
+    const model = rest.slice(i0).join(" ");
+    // (bara en modell: märket ur marknadsdatan)
+    if (!make && model) { const m = models.find((m) => fold(m.model).split(/\s+/)[0] === fold(rest[0])); if (m) make = m.make; }
+    Object.assign(ST.scan, { make, model, yearMin: yr ? yr[1] : "", yearMax: yr ? yr[2] || yr[1] : "", maxPrice: "" });
+    save();
+    go("kopa");
+  }
   const MAXES = [0, 400000, 600000, 800000, 1000000, 1500000, 2000000, 3000000];
   // Sidorna: elva i taget i rangordning, högst två av samma märke och modell på en sida (en tredje flyttar till nästa sida med plats)
   function paginate(list) {
-    const pages = [], key = (x) => x.m.make + " " + x.m.model;
+    // (när du söker visas alla träffar i rangordning, utan gränsen per modell)
+    const pages = [], key = (x) => x.m.make + " " + x.m.model, per = (TP.q || "").trim() ? TOPN : 2;
     for (const x of list) {
-      let p = pages.find((pg) => pg.length < TOPN && pg.filter((y) => key(y) === key(x)).length < 2);
+      let p = pages.find((pg) => pg.length < TOPN && pg.filter((y) => key(y) === key(x)).length < per);
       if (!p) { p = []; pages.push(p); }
       p.push(x);
     }
@@ -837,7 +875,9 @@
   function matchCard(x, i, rank) {
     const w = x.w, li = cardShell(x, i, nameOf(x) + ", " + dmgLabel(x));
     const head = el("div", "m-head"), nm = el("div", "m-name"), pr = el("div", "m-profit");
-    nm.append(el("b", "", nameOf(x)), el("small", "", dmgLabel(x) + (x.heavy ? " · " + t("topp.heavy") : "") + (w && w.city ? " · " + w.city.split(" / ")[0] : "")));
+    const b0 = el("b", "", nameOf(x));
+    if (isNew(w)) { const nw = el("span", "m-new", t("topp.new")); nw.title = t("topp.newTitle"); b0.append(nw); }
+    nm.append(b0, el("small", "", dmgLabel(x) + (x.heavy ? " · " + t("topp.heavy") : "") + (w && w.city ? " · " + w.city.split(" / ")[0] : "")));
     if (x.auction) pr.append(el("b", "", tl(x.ceil)), el("small", "", t("topp.ceil")));
     else pr.append(el("b", "", tl(x.r.left)), el("small", "", t("topp.profit")));
     head.append(el("span", "m-rank", String(rank)), nm, pr);
@@ -967,7 +1007,7 @@
     TP.pg = TP.pg || {};
     const at = Math.min(Math.max(0, TP.pg[mode] | 0), count - 1);
     TP.pg[mode] = at;
-    const date = upg ? (UPG && UPG.date) || "" : (WRECKS && WRECKS.date) || "";
+    const date = upg ? (UPG && UPG.date) || "" : (WRECKS && (WRECKS.fetched ? when(WRECKS.fetched) : WRECKS.date)) || "";
     if (upg) info.append(h, el("p", "", t("upg.s", { n: list.length })));
     else info.append(h, el("p", "", t("topp.s", { n: WSTAT.priced + WSTAT.auct, p: WSTAT.priced, a: WSTAT.auct, d: date, g: tl(goal()) })));
     info.append(el("p", "topp-round", t("topp.page", { p: at + 1, n: count, all: list.length, d: date })));
@@ -985,16 +1025,24 @@
     nav.append(prev, el("span", "topp-pn", (at + 1) + " / " + count), next);
     const more = button(t("topp.more"), "btn", async () => {
       more.disabled = true;
-      // (datan läses igen, så en ändring i den syns på en gång; sedan nästa sida, runt till den första)
+      // (datan läses igen: har hämtningen från nätet gett nya vrak sägs det och listan börjar om, annars nästa sida, runt till den första)
+      const before = WRECKS && WRECKS.fetched, had = new Set(wrecksAll().map((w) => w.id));
       const [mt, pj, wj, uj, cj] = await Promise.all([getText("matches.json"), getText("parts.json"), getText("wrecks.json"), getText("upgrades.json"), getText("comps.json")]);
       try { if (cj) COMPS = JSON.parse(cj); } catch (_) {}
       try { if (mt) MATCH = JSON.parse(mt); } catch (_) {}
       try { if (pj) PARTS = JSON.parse(pj); } catch (_) {}
       try { if (wj) WRECKS = JSON.parse(wj); } catch (_) {}
       try { if (uj) UPG = JSON.parse(uj); } catch (_) {}
-      const c2 = Math.max(1, paginate(pool(mode)).length);
+      const c2 = Math.max(1, paginate(pool(mode)).length), got = WRECKS && WRECKS.fetched;
       pushTopp();
-      TP.pg[mode] = ((TP.pg[mode] | 0) + 1) % c2;
+      if (!upg && got && got !== before) {
+        const nn = wreckList().filter((x) => !had.has(x.w.id)).length;
+        TP.pg[mode] = 0;
+        notice(nn ? t(nn === 1 ? "topp.newN1" : "topp.newN", { n: nn, v: when(got) }) : t("topp.noNewIn", { v: when(got) }));
+      } else {
+        TP.pg[mode] = ((TP.pg[mode] | 0) + 1) % c2;
+        if (!upg && got) notice(t("topp.noNew", { v: when(got) }));
+      }
       saveTopp();
       drawTopp(false, 1);
     });
@@ -1011,12 +1059,31 @@
     up.title = t(upg ? "upg.off" : "upg.on");
     acts.append(mx, nav, more, undo, up);
     bar.append(info, acts);
+    if (WRECKS && WRECKS.fetched) more.title = t("topp.fresh", { v: when(WRECKS.fetched) });
+    // Sök i listan (märke, modell, år, stad …): listan följer rutan medan du skriver; tom ruta visar allt
+    const qrow = el("div", "topp-q"), qi = el("input"), q = (TP.q || "").trim();
+    qi.type = "search"; qi.id = "toppQ"; qi.value = TP.q || ""; qi.placeholder = t("topp.q.ph"); qi.autocomplete = "off"; qi.spellcheck = false;
+    qi.setAttribute("aria-label", t("topp.q"));
+    qi.addEventListener("input", () => {
+      clearTimeout(drawTopp.qt);
+      drawTopp.qt = setTimeout(() => {
+        const pos = qi.selectionStart;
+        TP.q = qi.value; TP.pg = TP.pg || {}; TP.pg[mode] = 0; saveTopp(); drawTopp(false);
+        const q2 = $("#toppQ");
+        if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (_) {} }
+      }, 220);
+    });
+    qrow.append(qi);
+    if (q) {
+      qrow.append(el("span", "topp-q-n", list.length ? t("topp.q.hits", { n: list.length, q }) : t("topp.q.none", { q })));
+      if (!upg) qrow.append(button(t("topp.q.web", { q }), "btn ghost small", () => toScanQ(q)));
+    }
     const ol = el("ol", "topp-grid" + (dir > 0 ? " go-next" : dir < 0 ? " go-prev" : fresh ? " fresh" : ""));
     ol.tabIndex = 0;
     ol.setAttribute("aria-label", t("topp.swipe"));
     const page = pages[at] || [];
     page.forEach((x, i) => ol.append((upg ? upgCard : matchCard)(x, i, at * TOPN + i + 1)));
-    inner.append(bar);
+    inner.append(bar, qrow);
     if (!page.length) inner.append(el("p", "empty", t(!MATCH ? "topp.none" : upg ? "upg.none" : "topp.none2")));
     else inner.append(ol);
     // Prickarna under listan: en per sida, ett tryck går dit
@@ -1062,6 +1129,7 @@
       const dq = DAMAGE_Q[sc.damage] || "";
       const vals = { make: sc.make, model: sc.model, damage: dq, damageKind: sc.damage, q: [base, dq].filter(Boolean).join(" "), yearMin: sc.yearMin, yearMax: sc.yearMax, maxPrice: sc.maxPrice };
       linkList(res, ["insurer", "aggregator", "marketplace", "private"].map((k) => [t("kind." + k), searches((SRC.buy || []).filter((s) => s.kind === k), vals, sc.region)]));
+      kopaHits(res, sc, base);
     };
     f.append(button(t("search"), "btn", run));
     f.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
@@ -1071,6 +1139,22 @@
     c.lastChild.append(toBid);
     if (sc.make || sc.model) run();
     channels(g, SRC && SRC.buy, ["insurer", "aggregator", "marketplace", "private"], t("kopa.channels"));
+  }
+  // Vraken i listan som hämtas från nätet och passar sökningen (märke, modell, år, pris): ett tryck visar dem i topplistan
+  function kopaHits(host, sc, base) {
+    if (!MATCH || !WRECKS) return;
+    const y0 = n(sc.yearMin), y1 = n(sc.yearMax), mp = n(sc.maxPrice), mx = maxOf("vrak");
+    const hits = wreckList().filter((x) => matchQ(x, base) && (!y0 || x.w.year >= y0) && (!y1 || x.w.year <= y1) && (!mp || n(x.c.bid) <= mp) && (!(mx > 0) || x.capital <= mx));
+    const p = el("p", "kopa-hits");
+    if (!hits.length) p.textContent = t("kopa.hits0", { v: WRECKS.fetched ? when(WRECKS.fetched) : WRECKS.date || "" });
+    else {
+      p.append(el("span", "", t(hits.length === 1 ? "kopa.hits1" : "kopa.hits", { n: hits.length })));
+      p.append(button(t("kopa.showHits"), "btn small", () => {
+        pushTopp(); TP.mode = "vrak"; TP.q = base; TP.pg = TP.pg || {}; TP.pg.vrak = 0; saveTopp(); drawTopp(true);
+        const b = $("#topp"); if (b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+    }
+    host.prepend(p);
   }
   function channels(g, list, kinds, title) {
     if (!list || !list.length) { card(g, "w12", title, t("noData")); return; }
